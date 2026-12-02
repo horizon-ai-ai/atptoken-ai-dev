@@ -117,9 +117,9 @@
 | `gemini-3-5-flash-lite` | 0.3 | 0.03 | 2.5 |
 | `gemini-3-6-flash` | 1.5 | — | 7.5 |
 | `gemini-4-neon` | 3 | 0.15 | 15 |
-| `gemini-4-carbon` | 2 | 0.1 | 10 |
+| `gemini-4-carbon` | 4 | 0.2 | 20 |
 | `gemini-4-hydrogen` | 1.5 | 0.075 | 7.5 |
-| `gemini-4-argon` | 2 | 0.1 | 10 |
+| `gemini-4-argon` | 4 | 0.2 | 20 |
 | `deepseek-v4-1-flash` | 0.3 | 0.006 | 1.2 |
 | `glm-5-3-flash` | 0.15 | 0.03 | 0.5 |
 | `minimax-m3` (档位 ≤512K) | 0.3 | 0.06 | 1.2 |
