@@ -1,7 +1,7 @@
-1:I[27680,["/_next/static/chunks/3_e733twgt0-3.js","/_next/static/chunks/0dp3ir28jp1o8.js","/_next/static/chunks/3qjn3v5c_noyy.js"],"LoadingBoundaryProvider"]
-2:I[35651,["/_next/static/chunks/3_e733twgt0-3.js","/_next/static/chunks/0dp3ir28jp1o8.js","/_next/static/chunks/3qjn3v5c_noyy.js","/_next/static/chunks/3a8qiktj1i9_v.js","/_next/static/chunks/1ymwyajmpxz_b.js","/_next/static/chunks/2f1-kof-qobym.js","/_next/static/chunks/0loyhw125xx8u.js","/_next/static/chunks/34mb8vzqd--n0.js","/_next/static/chunks/0ajuqzq-bv7sj.js"],"StudioHubSkeleton"]
+1:I[39756,["/_next/static/chunks/1dlezax1u6x36.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/373cd56vs8nda.js"],"LoadingBoundaryProvider"]
+2:I[45948,["/_next/static/chunks/1dlezax1u6x36.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/373cd56vs8nda.js","/_next/static/chunks/0uwg-__varjb_.js","/_next/static/chunks/16aekt4_xi60t.js","/_next/static/chunks/4412ec0vlo5gp.js","/_next/static/chunks/3am4tw006a-7y.js","/_next/static/chunks/1djx2ecipper6.js","/_next/static/chunks/36uy2oqg73t6x.js"],"StudioHubSkeleton"]
 3:"$Sreact.fragment"
-4:I[27680,["/_next/static/chunks/3_e733twgt0-3.js","/_next/static/chunks/0dp3ir28jp1o8.js","/_next/static/chunks/3qjn3v5c_noyy.js"],"default"]
-5:I[11582,["/_next/static/chunks/3_e733twgt0-3.js","/_next/static/chunks/0dp3ir28jp1o8.js","/_next/static/chunks/3qjn3v5c_noyy.js"],"default"]
+4:I[39756,["/_next/static/chunks/1dlezax1u6x36.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/373cd56vs8nda.js"],"default"]
+5:I[37457,["/_next/static/chunks/1dlezax1u6x36.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/373cd56vs8nda.js"],"default"]
 6:[]
-0:{"rsc":["$","$L1",null,{"loading":[["$","$L2","l",{}],[],[]],"children":["$","$3","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}]}],"isPartial":false,"staleTime":300,"varyParams":"$W6","buildId":"DFsLY-LA3KVRYN2I8K7u8"}
+0:{"rsc":["$","$L1",null,{"loading":[["$","$L2","l",{}],[],[]],"children":["$","$3","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}]}],"isPartial":false,"staleTime":300,"varyParams":"$W6","buildId":"frpZylhbhPW765lSdsEfg"}
