@@ -15,7 +15,7 @@ curl https://api.atptoken.ai/typesafe/v1/systemone \
   -H "Authorization: Bearer $ATP_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "jev-latest",
+    "model": "jev",
     "state": "Every request returns 500 and we cannot take orders.",
     "questions": {
       "is_urgent": { "type": "noul", "instructions": "The message conveys urgency" }
@@ -31,7 +31,7 @@ r = requests.post(
     "https://api.atptoken.ai/typesafe/v1/systemone",
     headers={"Authorization": f"Bearer {os.environ['ATP_API_KEY']}"},
     json={
-        "model": "jev-latest",
+        "model": "jev",
         "state": "Every request returns 500 and we cannot take orders.",
         "questions": {"is_urgent": {"type": "noul", "instructions": "The message conveys urgency"}},
     },
@@ -44,7 +44,7 @@ const r = await fetch("https://api.atptoken.ai/typesafe/v1/systemone", {
   method: "POST",
   headers: { Authorization: `Bearer ${process.env.ATP_API_KEY}`, "Content-Type": "application/json" },
   body: JSON.stringify({
-    model: "jev-latest",
+    model: "jev",
     state: "Every request returns 500 and we cannot take orders.",
     questions: { is_urgent: { type: "noul", instructions: "The message conveys urgency" } },
   }),
@@ -64,7 +64,7 @@ from typesafe_sdk import Noul, TypeSafeClient
 client = TypeSafeClient(
     api_key=os.environ["ATP_API_KEY"],
     base_url="https://api.atptoken.ai/typesafe",
-    model="jev-latest",
+    model="jev",
 )
 r = client.system_one(
     state="Every request returns 500 and we cannot take orders.",
@@ -80,7 +80,7 @@ import { TypeSafeClient, noul } from "@typesafe-ai/sdk";
 const client = new TypeSafeClient({
   apiKey: process.env.ATP_API_KEY,
   baseURL: "https://api.atptoken.ai/typesafe",
-  defaultModel: "jev-latest",
+  defaultModel: "jev",
 });
 const r = await client.systemOne({
   state: "Every request returns 500 and we cannot take orders.",
