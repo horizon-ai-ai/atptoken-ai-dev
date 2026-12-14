@@ -49,7 +49,7 @@ What these two lists leave out:
 - **Most `claude-*` models.** They are called on [/v1/messages](https://atptoken.ai/docs/messages/), and there is no Anthropic list endpoint. The Anthropic SDK's `models.list()` calls `/v1/models`, gets a compatible shape, and returns a shorter list without any error.
 - **Media models** (video, image, audio). They are called on the `/omni/media/v1/...` task routes.
 - **Embedding models.** They are called on [/v1/embeddings](https://atptoken.ai/docs/embeddings/).
-- **Decision models.** They are called on [/v1/decision](https://atptoken.ai/docs/decision/).
+- **Decision models.** They are called on [/typesafe/v1/systemone](https://atptoken.ai/docs/decision/).
 
 A Gemini client pinned to `apiVersion: "v1"` asks for its list at `/v1/models`, which also carries the Gemini `models` list — see [Gemini](https://atptoken.ai/docs/gemini/).
 

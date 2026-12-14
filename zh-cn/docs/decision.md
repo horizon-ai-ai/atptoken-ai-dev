@@ -1,8 +1,8 @@
-# /v1/decision
+# /typesafe/v1/systemone
 
 > Source: https://atptoken.ai/zh-cn/docs/decision/
 
-`POST /v1/decision`
+`POST /typesafe/v1/systemone`
 
 对一段文字提出具型别的问题，一次同步呼叫拿回答案与机率。请求内容照你送的原样转给决策模型，回应也原样传回。决策呼叫**只按输入 token** 计费。
 
@@ -11,7 +11,7 @@
 `state` 是要判断的内容。`questions` 每一项是一个你想知道的事，key 由你自己命名。
 
 ```curl
-curl https://api.atptoken.ai/v1/decision \
+curl https://api.atptoken.ai/typesafe/v1/systemone \
   -H "Authorization: Bearer $ATP_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -28,7 +28,7 @@ import os
 import requests
 
 r = requests.post(
-    "https://api.atptoken.ai/v1/decision",
+    "https://api.atptoken.ai/typesafe/v1/systemone",
     headers={"Authorization": f"Bearer {os.environ['ATP_API_KEY']}"},
     json={
         "model": "jev-latest",
@@ -40,7 +40,7 @@ print(r.json()["answers"])
 ```
 
 ```Node.js
-const r = await fetch("https://api.atptoken.ai/v1/decision", {
+const r = await fetch("https://api.atptoken.ai/typesafe/v1/systemone", {
   method: "POST",
   headers: { Authorization: `Bearer ${process.env.ATP_API_KEY}`, "Content-Type": "application/json" },
   body: JSON.stringify({
@@ -54,7 +54,7 @@ console.log((await r.json()).answers);
 
 ## TypeSafe SDK
 
-官方的 TypeSafe SDK 只要换掉 base URL 和密钥就能用。base URL 填网域加上 `/typesafe`：SDK 会自己接上 `/v1/systemone`，它和 `/v1/decision` 是同一个端点。压缩过的请求内容可以直接送。
+官方的 TypeSafe SDK 只要换掉 base URL 和密钥就能用。base URL 填网域加上 `/typesafe`：SDK 会自己接上 `/v1/systemone`，也就是上面这个端点。压缩过的请求内容可以直接送。
 
 ```Python
 # pip install typesafe-sdk   (Python 3.10+)

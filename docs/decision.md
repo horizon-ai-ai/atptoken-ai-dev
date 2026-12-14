@@ -1,8 +1,8 @@
-# /v1/decision
+# /typesafe/v1/systemone
 
 > Source: https://atptoken.ai/docs/decision/
 
-`POST /v1/decision`
+`POST /typesafe/v1/systemone`
 
 Ask typed questions about a piece of text and get answers with probabilities, in one synchronous call. The body is forwarded to the decision model as you send it, and its response comes back unchanged. Decision calls bill on **input tokens only**.
 
@@ -11,7 +11,7 @@ Ask typed questions about a piece of text and get answers with probabilities, in
 `state` is what to judge. `questions` holds one entry per thing you want to know, keyed by your own ids.
 
 ```curl
-curl https://api.atptoken.ai/v1/decision \
+curl https://api.atptoken.ai/typesafe/v1/systemone \
   -H "Authorization: Bearer $ATP_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -28,7 +28,7 @@ import os
 import requests
 
 r = requests.post(
-    "https://api.atptoken.ai/v1/decision",
+    "https://api.atptoken.ai/typesafe/v1/systemone",
     headers={"Authorization": f"Bearer {os.environ['ATP_API_KEY']}"},
     json={
         "model": "jev-latest",
@@ -40,7 +40,7 @@ print(r.json()["answers"])
 ```
 
 ```Node.js
-const r = await fetch("https://api.atptoken.ai/v1/decision", {
+const r = await fetch("https://api.atptoken.ai/typesafe/v1/systemone", {
   method: "POST",
   headers: { Authorization: `Bearer ${process.env.ATP_API_KEY}`, "Content-Type": "application/json" },
   body: JSON.stringify({
@@ -54,7 +54,7 @@ console.log((await r.json()).answers);
 
 ## TypeSafe SDK
 
-The official TypeSafe SDKs work by changing the base URL and key. Set the base URL to the host plus `/typesafe`: the SDK adds `/v1/systemone`, which is the same endpoint as `/v1/decision`. Compressed request bodies are accepted.
+The official TypeSafe SDKs work by changing the base URL and key. Set the base URL to the host plus `/typesafe`: the SDK adds `/v1/systemone`, which is the endpoint above. Compressed request bodies are accepted.
 
 ```Python
 # pip install typesafe-sdk   (Python 3.10+)

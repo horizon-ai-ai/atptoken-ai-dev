@@ -49,7 +49,7 @@ curl https://api.atptoken.ai/v1/project/models \
 - **大部分 `claude-*` 模型。** 它們在 [/v1/messages](https://atptoken.ai/zh-tw/docs/messages/) 呼叫，而 Anthropic 沒有自己的清單端點。Anthropic SDK 的 `models.list()` 會去打 `/v1/models`，格式剛好相容，所以不會報錯，只會少東西。
 - **媒體模型**（影片、圖像、語音）。它們在 `/omni/media/v1/...` 的任務路由呼叫。
 - **向量模型。** 它們在 [/v1/embeddings](https://atptoken.ai/zh-tw/docs/embeddings/) 呼叫。
-- **決策模型。** 它們在 [/v1/decision](https://atptoken.ai/zh-tw/docs/decision/) 呼叫。
+- **決策模型。** 它們在 [/typesafe/v1/systemone](https://atptoken.ai/zh-tw/docs/decision/) 呼叫。
 
 Gemini 客戶端如果釘在 `apiVersion: "v1"`，會去 `/v1/models` 拿清單；那份回應也帶 Gemini 的 `models` 清單，見 [Gemini](https://atptoken.ai/zh-tw/docs/gemini/)。
 
