@@ -4,7 +4,7 @@
 
 `GET /api/video/models`
 
-五个按模态分流的目录端点，各自回传平台上 active 的 `unifiedModelName` 清单（去重、字母排序）。
+六个按模态分流的目录端点，各自回传平台上 active 的 `unifiedModelName` 清单（去重、字母排序）。
 
 ## 各模态的目录端点
 
@@ -15,6 +15,7 @@
 | `GET /api/video/models` | 影片生成 |
 | `GET /api/audio/models` | 语音（TTS） |
 | `GET /api/embedding/models` | Embeddings |
+| `GET /api/decision/models` | Decision |
 
 ## 平台目录 vs 你的项目可用模型
 

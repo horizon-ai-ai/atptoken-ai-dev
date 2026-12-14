@@ -26,7 +26,7 @@ Anthropic 与 Gemini 格式用 `https://api.atptoken.ai`（Gemini 另外要设 `
 
 ### 我的密钥能呼叫哪些模型？
 
-只有它所属项目允许清单上的模型。完整清单用同一把密钥打 `GET /v1/project/models`，文字、媒体、向量模型都在里面。`GET /v1/models` 只是 OpenAI 的清单：只列 `/v1/chat/completions` 与 `/v1/responses` 收的 chat 模型，所以多数 `claude-*`（走 `/v1/messages`）、Gemini（在 `/v1beta/models`）、媒体与向量模型都不在上面。清单上没有，不代表不能用；项目真的没开权限时，建立请求会回 `403`，不收费。见 [模型查询](https://atptoken.ai/zh-cn/docs/models/)。
+只有它所属项目允许清单上的模型。完整清单用同一把密钥打 `GET /v1/project/models`，文字、媒体、向量、决策模型都在里面。`GET /v1/models` 只是 OpenAI 的清单：只列 `/v1/chat/completions` 与 `/v1/responses` 收的 chat 模型，所以多数 `claude-*`（走 `/v1/messages`）、Gemini（在 `/v1beta/models`）、媒体与向量模型都不在上面。清单上没有，不代表不能用；项目真的没开权限时，建立请求会回 `403`，不收费。见 [模型查询](https://atptoken.ai/zh-cn/docs/models/)。
 
 ### 某个供应商挂掉会怎样？
 

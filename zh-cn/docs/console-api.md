@@ -56,7 +56,7 @@ curl -sS "https://admin.atptoken.ai/api/projects?workspace=<workspace_id>" -H "A
 
 - [用量与余额](https://atptoken.ai/zh-cn/docs/console-api-usage/)——即时余额、每月用量、各密钥用量、趋势、钱包
 - [帐务与充值](https://atptoken.ai/zh-cn/docs/console-api-billing/)——计费活动、充值记录、结帐连结、点数调整历史
-- [模型目录](https://atptoken.ai/zh-cn/docs/console-api-models/)——各模态平台级模型清单（chat／image／video／audio／embedding）
+- [模型目录](https://atptoken.ai/zh-cn/docs/console-api-models/)——各模态平台级模型清单（chat／image／video／audio／embedding／decision）
 - [资源与成员](https://atptoken.ai/zh-cn/docs/console-api-resources/)——组织、工作区、项目、成员、我的账号
 - [请求记录](https://atptoken.ai/zh-cn/docs/console-api-logs/)——逐请求观测记录（保留 7 天）
 

@@ -30,7 +30,7 @@ curl https://api.atptoken.ai/v1/chat/completions \
 
 ## What you get
 
-- **One endpoint, many models.** `GET /v1/project/models` lists every model your project allows — chat, media and embeddings. See [Model discovery](https://atptoken.ai/docs/models/).
+- **One endpoint, many models.** `GET /v1/project/models` lists every model your project allows — chat, media, embeddings and decision models. See [Model discovery](https://atptoken.ai/docs/models/).
 - **Three wire formats.** Use the official OpenAI, Anthropic, or Google GenAI SDK unchanged — only the base URL changes. Each model is served on one of them; call it on the wrong one and you get `422` naming the right one.
 - **Automatic fallback.** Each model is served by a provider pool, so a single model id keeps working when one provider is degraded. See [Provider routing](https://atptoken.ai/docs/provider-routing/).
 - **One bill.** Usage across every model and provider is metered in credits. See [How credits work](https://atptoken.ai/docs/credits/).

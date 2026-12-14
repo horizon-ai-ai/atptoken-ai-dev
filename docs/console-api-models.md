@@ -4,7 +4,7 @@
 
 `GET /api/video/models`
 
-Five modality-scoped catalog endpoints, each returning the deduplicated, alphabetically sorted list of active `unifiedModelName` values on the platform.
+Six modality-scoped catalog endpoints, each returning the deduplicated, alphabetically sorted list of active `unifiedModelName` values on the platform.
 
 ## Endpoints by modality
 
@@ -15,6 +15,7 @@ Five modality-scoped catalog endpoints, each returning the deduplicated, alphabe
 | `GET /api/video/models` | Video generation |
 | `GET /api/audio/models` | Speech (TTS) |
 | `GET /api/embedding/models` | Embeddings |
+| `GET /api/decision/models` | Decision |
 
 ## Platform catalog vs. your project's models
 

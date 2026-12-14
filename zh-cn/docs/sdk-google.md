@@ -33,10 +33,6 @@ print(r.text)
 
 `generateContent` 与 `streamGenerateContent` 路由在 `/v1` 与 `/v1beta` 底下皆可用。模型放在网址里，不放在 body。这里没有 `stream` 栏位：要串流就改打 `:streamGenerateContent`。完整端点规格：[/v1/models/{model}:generateContent](https://atptoken.ai/zh-cn/docs/gemini/)。
 
-> **apiVersion 要维持 v1beta**
->
-> 钉在 `v1` 的客户端会去 `/v1/models` 拿模型清单，那是 OpenAI 的端点、回 OpenAI 的格式，SDK 会解析出 0 个模型，而且不会报错。聊天呼叫不受影响，受影响的只有清单。
-
 用 Gemini 上传协定（`/upload/v1beta/files`）传的文件，这个入口的模型拿不到——引用它会回错。图片和音讯请改用 `inlineData` 直接内嵌。
 
 ## 下一步

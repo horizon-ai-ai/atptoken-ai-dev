@@ -33,10 +33,6 @@ print(r.text)
 
 The `generateContent` and `streamGenerateContent` routes work under both `/v1` and `/v1beta`. The model goes in the URL, not the body. There is no `stream` field: to stream, call `:streamGenerateContent`. Full endpoint reference: [/v1/models/{model}:generateContent](https://atptoken.ai/docs/gemini/).
 
-> **Keep apiVersion on v1beta**
->
-> A client pinned to `v1` fetches its model list from `/v1/models`, which is OpenAI's endpoint and answers in OpenAI's shape. The SDK then parses zero models — without any error. Chat calls are not affected; only the list is.
-
 Files uploaded through the Gemini upload protocol (`/upload/v1beta/files`) can't be used by models on this entrypoint — referencing one returns an error. Send images and audio inline (`inlineData`) instead.
 
 ## Next steps

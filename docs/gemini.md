@@ -8,9 +8,7 @@ Gemini REST-style `generateContent` and `streamGenerateContent` routes are suppo
 
 Use the `google-genai` SDK (Python or Node), not the deprecated `google-generativeai`. Point its base URL at `https://api.atptoken.ai` and set `apiVersion` to `"v1beta"`.
 
-> **Set apiVersion to v1beta**
->
-> A client pinned to `apiVersion: "v1"` asks for its model list at `/v1/models`. That is OpenAI's list endpoint and answers in OpenAI's shape, so the Gemini SDK parses **zero** models — without an error. Chat calls are not affected: `/v1/models/{model}:generateContent` and `/v1beta/models/{model}:generateContent` are both Gemini routes and both work.
+A client pinned to `apiVersion: "v1"` works too: `/v1/models` carries the Gemini `models` list next to OpenAI's `data`, and `/v1/models/{model}:generateContent` is a Gemini route like the `/v1beta` one.
 
 ## Routes
 

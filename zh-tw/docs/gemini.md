@@ -8,9 +8,7 @@ Gemini REST 風格的 `generateContent` 與 `streamGenerateContent` 路由，在
 
 請用 `google-genai` SDK（Python 或 Node），不是已棄用的 `google-generativeai`。把 base URL 指到 `https://api.atptoken.ai`，`apiVersion` 設成 `"v1beta"`。
 
-> **apiVersion 要設成 v1beta**
->
-> 釘在 `apiVersion: "v1"` 的客戶端會去 `/v1/models` 拿模型清單。那是 OpenAI 的清單端點、回 OpenAI 格式，所以 Gemini SDK 會解析出 **0 個**模型，而且不會報錯。聊天呼叫不受影響：`/v1/models/{model}:generateContent` 和 `/v1beta/models/{model}:generateContent` 都是 Gemini 路由，兩條都能用。
+釘在 `apiVersion: "v1"` 的客戶端也能用：`/v1/models` 在 OpenAI 的 `data` 旁邊另附 Gemini 的 `models` 清單，`/v1/models/{model}:generateContent` 和 `/v1beta` 那條一樣是 Gemini 路由。
 
 ## 路由
 
