@@ -135,7 +135,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 ## Changelog
 Dated updates to models, API behavior, docs and console, newest first. Full list: [Changelog](https://atptoken.ai/changelog/)
 
-No entries yet.
+- [2026-12-15 · Decision model `jev` is now supported](https://atptoken.ai/docs/decision/)
 
 ## Articles
 Long-form pieces on AI cost governance, key management, and gateway architecture.
