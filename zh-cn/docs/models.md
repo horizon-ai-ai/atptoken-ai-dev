@@ -4,7 +4,7 @@
 
 `GET /v1/project/models`
 
-`GET /v1/project/models` 列出这把密钥所属项目能放进 `body.model` 的每一个模型 ID。文字、图像、影片、语音、向量模型都在同一份清单。这是唯一一份完整清单。用它取得正确的模型 ID，不需要从行销页或供应商 dashboard 复制名称。
+`GET /v1/project/models` 列出这把密钥所属项目能放进 `body.model` 的每一个模型 ID。文字、图像、影片、语音、向量、决策模型都在同一份清单。这是唯一一份完整清单。用它取得正确的模型 ID，不需要从行销页或供应商 dashboard 复制名称。
 
 > **能用哪些模型，看项目**
 >

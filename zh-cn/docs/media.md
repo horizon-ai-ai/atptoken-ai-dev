@@ -10,7 +10,7 @@
 
 ## 先确认能用哪些模型
 
-用你的密钥呼叫 `GET https://api.atptoken.ai/v1/project/models`，这是项目能用的完整清单，文字、图像、影片、语音、embedding 都在里面。`GET /v1/models` 只列 OpenAI 格式的 chat 模型，媒体模型不在上面。清单上没有不代表不能用；没有权限时，建立任务会回 `403`，不收费。
+用你的密钥呼叫 `GET https://api.atptoken.ai/v1/project/models`，这是项目能用的完整清单，文字、图像、影片、语音、embedding、决策模型都在里面。`GET /v1/models` 只列 OpenAI 格式的 chat 模型，媒体模型不在上面。清单上没有不代表不能用；没有权限时，建立任务会回 `403`，不收费。
 
 ## 图像、影片、语音都是非同步的
 

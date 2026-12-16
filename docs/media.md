@@ -10,7 +10,7 @@ Beyond text, the catalog includes **image, video, audio (text-to-speech) and emb
 
 ## Check which models you can use
 
-Call `GET https://api.atptoken.ai/v1/project/models` with your key. It is the project's complete list: text, image, video, audio and embedding models together. `GET /v1/models` lists only OpenAI-dialect chat models; media models are not on it. A model missing from a list is not necessarily unusable; without permission, create returns `403` and nothing is billed.
+Call `GET https://api.atptoken.ai/v1/project/models` with your key. It is the project's complete list: text, image, video, audio, embedding and decision models together. `GET /v1/models` lists only OpenAI-dialect chat models; media models are not on it. A model missing from a list is not necessarily unusable; without permission, create returns `403` and nothing is billed.
 
 ## Image, video and audio are all asynchronous
 

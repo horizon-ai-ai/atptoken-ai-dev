@@ -69,7 +69,7 @@ for (const m of models.data) console.log(m.id);
 
 `GET /v1/models` 是 OpenAI 自己的清单端点，所以只列 `/v1/chat/completions` 与 `/v1/responses` 收的 chat 模型——刚好就是下一步能呼叫的。从这份清单挑一个模型 ID。
 
-它不是项目的完整清单：多数 `claude-*` 走 `/v1/messages`，Gemini 在 `/v1beta/models`，媒体与向量模型也不在里面。要看项目允许的全部模型，用同一把密钥打 `GET /v1/project/models`。两份都是空的，才表示项目还没开通模型：到控制台的「资源」替项目加上模型。
+它不是项目的完整清单：多数 `claude-*` 走 `/v1/messages`，Gemini 在 `/v1beta/models`，媒体、向量与决策模型也不在里面。要看项目允许的全部模型，用同一把密钥打 `GET /v1/project/models`。两份都是空的，才表示项目还没开通模型：到控制台的「资源」替项目加上模型。
 
 ## 5. 送出第一个请求
 

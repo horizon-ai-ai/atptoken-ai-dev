@@ -4,7 +4,7 @@
 
 `GET /v1/project/models`
 
-`GET /v1/project/models` returns every model id your key's project may put in `body.model` — text, image, video, audio and embedding models in one list. It is the only complete list. Use it to get exact model ids instead of copying names from a marketing page or provider dashboard.
+`GET /v1/project/models` returns every model id your key's project may put in `body.model` — text, image, video, audio, embedding and decision models in one list. It is the only complete list. Use it to get exact model ids instead of copying names from a marketing page or provider dashboard.
 
 > **Availability is per project**
 >

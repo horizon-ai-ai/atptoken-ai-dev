@@ -107,7 +107,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 
 ### Models · Catalog
 
-- [Model discovery](https://atptoken.ai/docs/models.md): GET /v1/project/models returns every model id your key's project may put in body.model — text, image, video, audio and embedding models in one list.…
+- [Model discovery](https://atptoken.ai/docs/models.md): GET /v1/project/models returns every model id your key's project may put in body.model — text, image, video, audio, embedding and decision models in…
 - [Media models](https://atptoken.ai/docs/media.md): Beyond text, the catalog includes image, video, audio (text-to-speech) and embedding models. They share the same account, credits and project scoping…
 
 ### Models · Video
@@ -125,6 +125,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 - [OpenAI SDK](https://atptoken.ai/docs/sdk-openai.md): Use the official OpenAI SDK unchanged. Set the base URL to the Gateway, pass a project API key, and call any model returned by GET /v1/models. That l…
 - [Anthropic SDK](https://atptoken.ai/docs/sdk-anthropic.md): Use the official Anthropic SDK unchanged. Set the base URL to the Gateway (no /v1 — the SDK appends /v1/messages itself), pass a project API key, and…
 - [Google GenAI SDK](https://atptoken.ai/docs/sdk-google.md): Use the Google GenAI SDK (google-genai: from google import genai in Python, @google/genai in Node) unchanged. The older google-generativeai package i…
+- [TypeSafe SDK](https://atptoken.ai/docs/sdk-typesafe.md): Use the official TypeSafe SDK (typesafe-sdk for Python, @typesafe-ai/sdk for Node.js) unchanged to ask Jev typed questions about a piece of text. Set…
 
 ### Integrations · Platforms
 
@@ -135,7 +136,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 ## Changelog
 Dated updates to models, API behavior, docs and console, newest first. Full list: [Changelog](https://atptoken.ai/changelog/)
 
-- [2026-12-15 · Decision model `jev` is now supported](https://atptoken.ai/docs/decision/)
+- [2026-12-15 · Decision model jev is now supported](https://atptoken.ai/docs/decision/)
 
 ## Articles
 Long-form pieces on AI cost governance, key management, and gateway architecture.

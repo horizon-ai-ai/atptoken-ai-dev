@@ -16,7 +16,7 @@ Three values, the same everywhere:
 - **API Key** — the `atp-…` project key.
 - **Model** — an id from `GET /v1/models`.
 
-`GET /v1/models` is OpenAI's list endpoint, so it lists only the chat models served on `/v1/chat/completions` and `/v1/responses` — exactly what an OpenAI-compatible provider can call. Your project may allow more: most `claude-*` models (on `/v1/messages`), Gemini-entrypoint models, and media and embedding models are not on it. `GET /v1/project/models` is the complete list.
+`GET /v1/models` is OpenAI's list endpoint, so it lists only the chat models served on `/v1/chat/completions` and `/v1/responses` — exactly what an OpenAI-compatible provider can call. Your project may allow more: most `claude-*` models (on `/v1/messages`), Gemini-entrypoint models, and media, embedding and decision models are not on it. `GET /v1/project/models` is the complete list.
 
 Where the tools differ is whether they can read your model list for you:
 
@@ -51,7 +51,7 @@ The setup is identical on Dify Cloud and self-hosted.
 
 n8n uses its built-in **OpenAI** credential. Create one, then under **Add option** set **Base URL** to `https://api.atptoken.ai/v1` and paste the `atp-…` key into **API Key**.
 
-The model dropdown then reads `GET /v1/models` through that base URL, so your project's OpenAI-format chat models appear without any manual list. Models on other entrypoints — most `claude-*`, Gemini-entrypoint, media and embedding models — will not appear there.
+The model dropdown then reads `GET /v1/models` through that base URL, so your project's OpenAI-format chat models appear without any manual list. Models on other entrypoints — most `claude-*`, Gemini-entrypoint, media, embedding and decision models — will not appear there.
 
 To use it, add an **OpenAI Chat Model** sub-node to an **AI Agent** or **Basic LLM Chain** node and select the credential.
 
