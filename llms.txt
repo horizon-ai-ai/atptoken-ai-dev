@@ -136,7 +136,16 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 ## Changelog
 Dated updates to models, API behavior, docs and console, newest first. Full list: [Changelog](https://atptoken.ai/changelog/)
 
+- [2026-12-16 · TypeSafe SDK page](https://atptoken.ai/docs/sdk-typesafe/)
 - [2026-12-15 · Decision model jev is now supported](https://atptoken.ai/docs/decision/)
+- [2026-11-11 · Failure reasons in request logs and task history](https://atptoken.ai/console/logs/)
+- 2026-11-05 · Task history in Studio
+- [2026-11-01 · Look up the docs from your AI tool (MCP)](https://atptoken.ai/docs/mcp/)
+- [2026-08-23 · Automatic top-up](https://atptoken.ai/console/billing/)
+- [2026-08-10 · Console API reference](https://atptoken.ai/docs/console-api/)
+- [2026-08-02 · Models page](https://atptoken.ai/console/models/)
+- 2026-07-27 · Compare models side by side
+- [2026-07-21 · Speech (text-to-speech) models are supported](https://atptoken.ai/docs/media-audio/)
 
 ## Articles
 Long-form pieces on AI cost governance, key management, and gateway architecture.
