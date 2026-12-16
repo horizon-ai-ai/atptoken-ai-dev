@@ -1,0 +1,132 @@
+1:"$Sreact.fragment"
+a:I[51713,["/_next/static/chunks/17y553cjud93x.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gj7_6xqirafp.js","/_next/static/chunks/16aekt4_xi60t.js","/_next/static/chunks/387xdh_wsii3h.js","/_next/static/chunks/2ji922_yuu5bi.js"],"default"]
+c:I[97367,["/_next/static/chunks/17y553cjud93x.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gj7_6xqirafp.js"],"OutletBoundary"]
+d:"$Sreact.suspense"
+:HL["/_next/static/chunks/1jwevguitou0r.css","style"]
+2:T4f1,{"@context":"https://schema.org","@type":"BlogPosting","headline":"Decision model API: typed questions, probabilities, and how to call Jev (2026)","description":"A decision model API answers typed questions about text with probabilities in one synchronous call. The request, the three question types, SDK setup and billing on ATP Token.","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en","keywords":"decision model API, Jev, typed questions, ATP","url":"https://atptoken.ai/blog/decision-model-api-typed-questions-jev/","mainEntityOfPage":"https://atptoken.ai/blog/decision-model-api-typed-questions-jev/","image":"https://atptoken.ai/og/en/blog/decision-model-api-typed-questions-jev.jpg","author":{"@type":"Person","name":"hung-chien","jobTitle":"AI Growth & Brand Manager","worksFor":{"@id":"https://www.horizon-ai.ai/#organization"}},"publisher":{"@id":"https://www.horizon-ai.ai/#organization"},"isPartOf":{"@type":"Blog","@id":"https://atptoken.ai/#blog","name":"ATP Token Blog","url":"https://atptoken.ai/blog/","description":"Field notes from the ATP Token team on AI governance, usage accounting, and running many models in production with one key.","inLanguage":"en","publisher":{"@id":"https://www.horizon-ai.ai/#organization"}}}3:T57e,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a decision model API?","acceptedAnswer":{"@type":"Answer","text":"It is an API that answers typed questions about a piece of text, such as a yes/no probability, a choice among labelled options or a score on a rubric, in one synchronous call. The answers are structured fields with probabilities, so your code can act on them without parsing prose."}},{"@type":"Question","name":"Which question types does the Jev endpoint accept?","acceptedAnswer":{"@type":"Answer","text":"The request carries a questions object, and each question has a type, instructions and, for choices and scores, criteria. The examples in this post use the yes/no type (noul), a choice and a score, which are the shapes the official TypeSafe SDKs build."}},{"@type":"Question","name":"How is a Jev call billed on ATP Token?","acceptedAnswer":{"@type":"Answer","text":"Only input tokens are billed. The usage.input_tokens field in the response is the billed amount, and the charge goes to the project that owns the API key."}},{"@type":"Question","name":"How do I call Jev from code?","acceptedAnswer":{"@type":"Answer","text":"Send POST /typesafe/v1/systemone with a project key, or point the official TypeSafe SDK at https://api.atptoken.ai/typesafe and set the model to jev. The model has to be on the project's allowed list."}}]}0:{"rsc":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://atptoken.ai/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://atptoken.ai/blog/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Decision model API: typed questions, probabilities, and how to call Jev (2026)\",\"item\":\"https://atptoken.ai/blog/decision-model-api-typed-questions-jev/\"}]}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$3"}}]],"$L4"],["$L5","$L6","$L7","$L8"],"$L9"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"lyezTnjklMlOCMLrDvZ4n"}
+b:T20f8,<p>A decision model API answers typed questions about a piece of text, such as a yes/no probability, a pick from labelled options or a score on a rubric, in one synchronous call. You send the text and the questions; you get back one typed answer per question, each with a probability. Jev, the decision model on ATP Token, is called with <code>POST /typesafe/v1/systemone</code>, and decision calls bill on input tokens only.</p>
+<p>This post covers when a decision model is the right tool, the shape of the request and the response, the three question types, and how to set it up on a <a class="doc-term" href="/docs/resources/" data-def="The unit that permissions and billing hang off — keys, allowed models, and credit budget all belong to one.">project</a>.</p>
+<h2 id="when-a-chat-model-is-the-wrong-tool-for-a-decision">When a chat model is the wrong tool for a decision</h2>
+<p>Most routing and approval logic needs a value, not a paragraph: is this ticket urgent, which team owns it, how risky is this change. A chat model answers in prose, so your code has to parse the reply and guess how sure the model was.</p>
+<p>A decision model returns the value and the probability in fields you name yourself. Your code compares the probability with a threshold and acts: page the on-call engineer above one level, queue for review between two, ignore below. Pick the thresholds from a set of labelled examples from your own traffic, because the right number depends on the cost of a wrong call in your workflow.</p>
+<h2 id="one-request-three-question-types">One request, three question types</h2>
+<p>The request has a <code>model</code>, a <code>state</code> (the text or object to judge) and a <code>questions</code> object. Each key in <code>questions</code> is an id you choose, and the answers come back under the same ids.</p>
+<h3 id="yes-no-question">Yes/no question</h3>
+<p>A single statement to judge. The answer is a number between 0 and 1.</p>
+<pre><code class="language-bash">curl https://api.atptoken.ai/typesafe/v1/systemone \
+  -H &quot;Authorization: Bearer $ATP_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{
+    &quot;model&quot;: &quot;jev&quot;,
+    &quot;state&quot;: &quot;Every request returns 500 and we cannot take orders.&quot;,
+    &quot;questions&quot;: {
+      &quot;is_urgent&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;instructions&quot;: &quot;The message conveys urgency&quot; }
+    }
+  }&#39;
+</code></pre>
+<h3 id="choice-question">Choice question</h3>
+<p>Give the options as <code>criteria</code>, each with a short description. The answer names one option and carries a probability for each.</p>
+<pre><code class="language-json">&quot;questions&quot;: {
+  &quot;team&quot;: {
+    &quot;type&quot;: &quot;choice&quot;,
+    &quot;instructions&quot;: &quot;Which team should handle this message?&quot;,
+    &quot;criteria&quot;: {
+      &quot;billing&quot;: &quot;Invoices, refunds and payment problems&quot;,
+      &quot;outage&quot;: &quot;The service is down or returning errors&quot;
+    }
+  }
+}
+</code></pre>
+<h3 id="score-question">Score question</h3>
+<p>Give an ordered rubric as <code>criteria</code>, from lowest to highest. The answer is a score on that rubric with a probability per level.</p>
+<pre><code class="language-json">&quot;questions&quot;: {
+  &quot;severity&quot;: {
+    &quot;type&quot;: &quot;score&quot;,
+    &quot;instructions&quot;: &quot;How severe is the problem for the customer?&quot;,
+    &quot;criteria&quot;: [&quot;No impact&quot;, &quot;Degraded&quot;, &quot;Cannot do their work&quot;]
+  }
+}
+</code></pre>
+<p>You can put several questions of any type in one request. The model reads <code>state</code> once, so asking three questions costs roughly one pass over the input.</p>
+<h2 id="what-comes-back">What comes back</h2>
+<pre><code class="language-json">{
+  &quot;model&quot;: &quot;jev-1.14.0&quot;,
+  &quot;answers&quot;: { &quot;is_urgent&quot;: { &quot;type&quot;: &quot;noul&quot;, &quot;noul&quot;: 0.99 } },
+  &quot;usage&quot;: { &quot;input_tokens&quot;: 269, &quot;output_tokens&quot;: 20 }
+}
+</code></pre>
+<p><code>answers</code> uses the same ids as your <code>questions</code>. The <code>usage.input_tokens</code> value is the amount billed. ATP Token passes the request to the decision model as you send it and returns its response unchanged, so the fields you see are the model&#39;s own.</p>
+<h2 id="calling-it-from-the-typesafe-sdk">Calling it from the TypeSafe SDK</h2>
+<p>The official TypeSafe SDKs work by changing the base URL and the key. Set the base URL to the host plus <code>/typesafe</code>; the SDK adds <code>/v1/systemone</code> itself, and compressed request bodies are accepted.</p>
+<pre><code class="language-python"># pip install typesafe-sdk   (Python 3.10+)
+import os
+from typesafe_sdk import Noul, TypeSafeClient
+
+client = TypeSafeClient(
+    api_key=os.environ[&quot;ATP_API_KEY&quot;],
+    base_url=&quot;https://api.atptoken.ai/typesafe&quot;,
+    model=&quot;jev&quot;,
+)
+r = client.system_one(
+    state=&quot;Every request returns 500 and we cannot take orders.&quot;,
+    questions={&quot;is_urgent&quot;: Noul(instructions=&quot;The message conveys urgency&quot;)},
+)
+print(r.nouls[&quot;is_urgent&quot;].noul)
+</code></pre>
+<p><code>client.models.list()</code> also works. It returns the decision models your project may call, by the id you send as <code>model</code>. The <a href="/docs/decision/">decision API reference</a> has the Node.js version and every field.</p>
+<h2 id="setting-this-up-in-atp-token">Setting this up in ATP Token</h2>
+<p>Jev is governed like any other model on the platform: a project only reaches it if the project&#39;s allowed list includes it, and the key belongs to one project.</p>
+<ol>
+<li>Open the project in the console and add <code>jev</code> to its allowed models. The <a href="/models/">model catalog</a> shows what exists; the allowed list decides what a project can call, a split explained in <a href="/blog/model-catalog-vs-access-control/">model catalog vs access control</a>.</li>
+<li>Issue a key for that project. One project and one key per workload keeps the spend traceable; the reasoning is in <a href="/blog/one-project-one-key/">one project, one key</a>.</li>
+<li>Send the request above with that key.</li>
+<li>Open the request log for the project and check the input tokens against the bill.</li>
+</ol>
+<p><a href="/docs/decision/">Read the decision API reference</a></p>
+<h2 id="cost-and-access">Cost and access</h2>
+<p>Decision calls bill on input tokens only, so the cost follows the length of <code>state</code> plus your question text, not the answer. Rates are on the <a href="/pricing/">pricing page</a>. To check a charge, the walk-through in <a href="/blog/how-to-read-your-ai-bill/">how to read your AI bill</a> works for decision calls too, because each one is a request in the project&#39;s log with its own input token count.</p>
+<p>Because the allowed list is checked per project, you can let one team call Jev while another cannot, and a key that leaks can only reach the models of its own project.</p>
+<h2 id="errors-to-handle">Errors to handle</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>400</td>
+<td><code>model</code> is missing</td>
+<td>Send a decision model id such as <code>jev</code></td>
+</tr>
+<tr>
+<td>401</td>
+<td>The API key is missing or invalid</td>
+<td>Check the key and its project</td>
+</tr>
+<tr>
+<td>402</td>
+<td>The project has no balance left</td>
+<td>Top up the project&#39;s <a class="doc-term" href="/docs/credits/" data-def="The billing unit. 1 USD = 100 credits; usage converts at each model's list rate.">credits</a></td>
+</tr>
+<tr>
+<td>422</td>
+<td>The model is not a decision model your project can call</td>
+<td>Add it to the allowed list or fix the id</td>
+</tr>
+</tbody></table>
+<p>Errors from the model itself are returned as it sends them. The full list is in the <a href="/docs/errors/">error codes reference</a>.</p>
+<p><a href="/docs/quickstart/">Create a project key and send your first decision request</a></p>
+<h2 id="related-reading">Related reading</h2>
+<ul>
+<li><a href="/blog/model-catalog-vs-access-control/">Model catalog vs access control</a></li>
+<li><a href="/blog/one-project-one-key/">One project, one key</a></li>
+<li><a href="/blog/how-to-read-your-ai-bill/">How to read your AI bill</a></li>
+</ul>4:["$","$La",null,{"data":{"lang":"en","post":{"slug":"decision-model-api-typed-questions-jev","title":"Decision model API: typed questions, probabilities, and how to call Jev (2026)","metaTitle":"Decision Model API: Typed Answers with Jev","description":"A decision model API answers typed questions about text with probabilities in one synchronous call. The request, the three question types, SDK setup and billing on ATP Token.","date":"2026-12-16","tags":["decision model API","Jev","typed questions","ATP"],"author":"hung-chien","authorTitle":"AI Growth & Brand Manager","tldr":["A decision model API takes a piece of text and a set of typed questions and returns one typed answer per question, each with a probability your code can threshold.","On ATP Token you call Jev with POST /typesafe/v1/systemone or the TypeSafe SDK; the body goes to the model as you send it and the response comes back unchanged.","Decision calls bill on input tokens only, and the project's allowed-model list decides who can call Jev."],"faq":[{"q":"What is a decision model API?","a":"It is an API that answers typed questions about a piece of text, such as a yes/no probability, a choice among labelled options or a score on a rubric, in one synchronous call. The answers are structured fields with probabilities, so your code can act on them without parsing prose."},{"q":"Which question types does the Jev endpoint accept?","a":"The request carries a questions object, and each question has a type, instructions and, for choices and scores, criteria. The examples in this post use the yes/no type (noul), a choice and a score, which are the shapes the official TypeSafe SDKs build."},{"q":"How is a Jev call billed on ATP Token?","a":"Only input tokens are billed. The usage.input_tokens field in the response is the billed amount, and the charge goes to the project that owns the API key."},{"q":"How do I call Jev from code?","a":"Send POST /typesafe/v1/systemone with a project key, or point the official TypeSafe SDK at https://api.atptoken.ai/typesafe and set the model to jev. The model has to be on the project's allowed list."}],"readingMinutes":4,"cover":"decision-model-api-typed-questions-jev","html":"$b"},"newer":null,"older":{"slug":"from-seats-to-tokens-ai-budgeting","title":"Token-based pricing vs per-seat AI: a budgeting guide for finance leads (2026)","date":"2026-09-04","cover":"from-seats-to-tokens-ai-budgeting"}}}]
+5:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1jwevguitou0r.css","precedence":"next"}]
+6:["$","script","script-0",{"src":"/_next/static/chunks/16aekt4_xi60t.js","async":true}]
+7:["$","script","script-1",{"src":"/_next/static/chunks/387xdh_wsii3h.js","async":true}]
+8:["$","script","script-2",{"src":"/_next/static/chunks/2ji922_yuu5bi.js","async":true}]
+9:["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]
+e:null
