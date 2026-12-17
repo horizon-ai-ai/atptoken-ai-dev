@@ -26,7 +26,7 @@ Yes, and always set `stream` explicitly. On `/v1/chat/completions` and `/v1/mess
 
 ### Which models can my key call?
 
-Only the models on its project's allowed list. `GET /v1/project/models` with the same key returns that full list — chat, media, embedding and decision models together. `GET /v1/models` is only OpenAI's list: it shows the chat models served on `/v1/chat/completions` and `/v1/responses`, so most `claude-*` models (on `/v1/messages`), Gemini models (on `/v1beta/models`), and media and embedding models are not on it. A model missing from a list is not necessarily unusable; if the project really isn't allowed to call it, the create request returns `403` and nothing is billed. See [Model discovery](https://atptoken.ai/docs/models/).
+Only the models on its project's allowed list. `GET /v1/project/models` with the same key returns that full list — chat, media, embedding, decision and prompt models together. `GET /v1/models` is only OpenAI's list: it shows the chat models served on `/v1/chat/completions` and `/v1/responses`, so most `claude-*` models (on `/v1/messages`), Gemini models (on `/v1beta/models`), and media and embedding models are not on it. A model missing from a list is not necessarily unusable; if the project really isn't allowed to call it, the create request returns `403` and nothing is billed. See [Model discovery](https://atptoken.ai/docs/models/).
 
 ### What happens if a provider is down?
 

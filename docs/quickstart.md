@@ -69,7 +69,7 @@ for (const m of models.data) console.log(m.id);
 
 `GET /v1/models` is OpenAI's list endpoint, so it lists only the chat models served on `/v1/chat/completions` and `/v1/responses` — exactly what the next step can call. Pick a model ID from it.
 
-It is not your project's full list: most `claude-*` models are called on `/v1/messages`, Gemini models on `/v1beta/models`, and media, embedding and decision models are not on it either. For everything the project allows, call `GET /v1/project/models` with the same key. If both lists are empty, the project has no models enabled yet: open "Resources" in the Console and add models to the project.
+It is not your project's full list: most `claude-*` models are called on `/v1/messages`, Gemini models on `/v1beta/models`, and media, embedding, decision and prompt models are not on it either. For everything the project allows, call `GET /v1/project/models` with the same key. If both lists are empty, the project has no models enabled yet: open "Resources" in the Console and add models to the project.
 
 ## 5. Send your first request
 

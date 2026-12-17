@@ -4,7 +4,7 @@
 
 `GET /v1/project/models`
 
-`GET /v1/project/models` 列出这把密钥所属项目能放进 `body.model` 的每一个模型 ID。文字、图像、影片、语音、向量、决策模型都在同一份清单。这是唯一一份完整清单。用它取得正确的模型 ID，不需要从行销页或供应商 dashboard 复制名称。
+`GET /v1/project/models` 列出这把密钥所属项目能放进 `body.model` 的每一个模型 ID。文字、图像、影片、语音、向量、决策、提示词模型都在同一份清单。这是唯一一份完整清单。用它取得正确的模型 ID，不需要从行销页或供应商 dashboard 复制名称。
 
 > **能用哪些模型，看项目**
 >
@@ -50,6 +50,7 @@ curl https://api.atptoken.ai/v1/project/models \
 - **媒体模型**（影片、图像、语音）。它们在 `/omni/media/v1/...` 的任务路由呼叫。
 - **向量模型。** 它们在 [/v1/embeddings](https://atptoken.ai/zh-cn/docs/embeddings/) 呼叫。
 - **决策模型。** 它们在 [/typesafe/v1/systemone](https://atptoken.ai/zh-cn/docs/decision/) 呼叫。
+- **提示词模型。** 它们在 [/omni/media/v1/prompts/generations/tasks](https://atptoken.ai/zh-cn/docs/prompt/) 呼叫。 示例名称：`zimage-1.0-pro-prompt`、`berry-0.2-pro-prompt`。
 
 Gemini 客户端如果钉在 `apiVersion: "v1"`，会去 `/v1/models` 拿清单；那份回应也带 Gemini 的 `models` 清单，见 [Gemini](https://atptoken.ai/zh-cn/docs/gemini/)。
 

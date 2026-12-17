@@ -10,7 +10,7 @@
 
 ## 先確認能用哪些模型
 
-用你的金鑰呼叫 `GET https://api.atptoken.ai/v1/project/models`，這是專案能用的完整清單，文字、圖像、影片、語音、embedding、決策模型都在裡面。`GET /v1/models` 只列 OpenAI 格式的 chat 模型，媒體模型不在上面。清單上沒有不代表不能用；沒有權限時，建立任務會回 `403`，不收費。
+用你的金鑰呼叫 `GET https://api.atptoken.ai/v1/project/models`，這是專案能用的完整清單，文字、圖像、影片、語音、embedding、決策、提示詞模型都在裡面。`GET /v1/models` 只列 OpenAI 格式的 chat 模型，媒體模型不在上面。清單上沒有不代表不能用；沒有權限時，建立任務會回 `403`，不收費。
 
 ## 圖像、影片、語音都是非同步的
 

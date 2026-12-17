@@ -16,7 +16,7 @@
 - **API 密钥**——那把 `atp-…` 开头的项目密钥。
 - **Model**——`GET /v1/models` 回传的其中一个 id。
 
-`GET /v1/models` 是 OpenAI 自己的清单端点，只列 `/v1/chat/completions` 与 `/v1/responses` 收的 chat 模型——刚好就是 OpenAI 相容供应商能呼叫的。你的项目可能允许更多：多数 `claude-*`（走 `/v1/messages`）、走 Gemini 入口的模型、媒体、向量与决策模型都不在上面。完整清单是 `GET /v1/project/models`。
+`GET /v1/models` 是 OpenAI 自己的清单端点，只列 `/v1/chat/completions` 与 `/v1/responses` 收的 chat 模型——刚好就是 OpenAI 相容供应商能呼叫的。你的项目可能允许更多：多数 `claude-*`（走 `/v1/messages`）、走 Gemini 入口的模型、媒体、向量、决策与提示词模型都不在上面。完整清单是 `GET /v1/project/models`。
 
 工具之间的差别，在于它能不能自己去读你的模型清单：
 
@@ -51,7 +51,7 @@ Dify Cloud 与自架版的设定方式相同。
 
 n8n 用它内建的 **OpenAI** credential。建一组，在 **Add option** 里把 **Base URL** 设成 `https://api.atptoken.ai/v1`，**API 密钥** 贴上 `atp-…` 密钥。
 
-之后模型下拉选单就会通过这个 base URL 去读 `GET /v1/models`，你项目的 OpenAI 格式 chat 模型会自己出现，不用手动列。走别的入口的模型——多数 `claude-*`、Gemini 入口、媒体、向量与决策模型——不会出现在选单里。
+之后模型下拉选单就会通过这个 base URL 去读 `GET /v1/models`，你项目的 OpenAI 格式 chat 模型会自己出现，不用手动列。走别的入口的模型——多数 `claude-*`、Gemini 入口、媒体、向量、决策与提示词模型——不会出现在选单里。
 
 使用时，在 **AI Agent** 或 **Basic LLM Chain** 节点底下挂一个 **OpenAI Chat Model** 子节点，选这组 credential。
 

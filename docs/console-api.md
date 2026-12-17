@@ -56,7 +56,7 @@ curl -sS "https://admin.atptoken.ai/api/projects?workspace=<workspace_id>" -H "A
 
 - [Usage & balance](https://atptoken.ai/docs/console-api-usage/) — real-time balance, monthly usage, per-key usage, trends, wallet
 - [Billing & top-ups](https://atptoken.ai/docs/console-api-billing/) — billing events, top-up records, checkout, credit adjustments
-- [Model catalog](https://atptoken.ai/docs/console-api-models/) — platform-wide model lists per modality (chat / image / video / audio / embedding / decision)
+- [Model catalog](https://atptoken.ai/docs/console-api-models/) — platform-wide model lists per modality (chat / image / video / audio / embedding / decision / prompt)
 - [Resources & members](https://atptoken.ai/docs/console-api-resources/) — orgs, workspaces, projects, members, your account
 - [Request logs](https://atptoken.ai/docs/console-api-logs/) — per-request observability records (7-day retention)
 

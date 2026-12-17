@@ -36,7 +36,7 @@ curl https://api.atptoken.ai/v1/project/models \
   -H "Authorization: Bearer $ATP_API_KEY"
 ```
 
-这份清单包含项目允许的所有模型——文字、图像、影片、语音、向量、决策都在里面——每笔只有 `id`，所以它告诉你「能用什么」，不告诉你「打哪个入口」。id 请原样抄过去。
+这份清单包含项目允许的所有模型——文字、图像、影片、语音、向量、决策、提示词都在里面——每笔只有 `id`，所以它告诉你「能用什么」，不告诉你「打哪个入口」。id 请原样抄过去。
 
 `GET /v1/models` 是另一份、比较窄的清单。它是 OpenAI 自己的清单端点，只列 `/v1/chat/completions` 与 `/v1/responses` 收的 chat 模型。多数 `claude-*` 不在上面（它们走 `/v1/messages`），Gemini 的在 `/v1beta/models`，媒体与向量模型两份都没有。会自动读模型清单的工具读的就是这一份，所以它们的选单只会出现 OpenAI 格式的 chat 模型。
 

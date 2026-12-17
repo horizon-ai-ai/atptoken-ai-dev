@@ -4,7 +4,7 @@
 
 `GET /v1/project/models`
 
-`GET /v1/project/models` returns every model id your key's project may put in `body.model` — text, image, video, audio, embedding and decision models in one list. It is the only complete list. Use it to get exact model ids instead of copying names from a marketing page or provider dashboard.
+`GET /v1/project/models` returns every model id your key's project may put in `body.model` — text, image, video, audio, embedding, decision and prompt models in one list. It is the only complete list. Use it to get exact model ids instead of copying names from a marketing page or provider dashboard.
 
 > **Availability is per project**
 >
@@ -50,6 +50,7 @@ What these two lists leave out:
 - **Media models** (video, image, audio). They are called on the `/omni/media/v1/...` task routes.
 - **Embedding models.** They are called on [/v1/embeddings](https://atptoken.ai/docs/embeddings/).
 - **Decision models.** They are called on [/typesafe/v1/systemone](https://atptoken.ai/docs/decision/).
+- **Prompt models.** They are called on [/omni/media/v1/prompts/generations/tasks](https://atptoken.ai/docs/prompt/). Example names: `zimage-1.0-pro-prompt`, `berry-0.2-pro-prompt`.
 
 A Gemini client pinned to `apiVersion: "v1"` asks for its list at `/v1/models`, which also carries the Gemini `models` list — see [Gemini](https://atptoken.ai/docs/gemini/).
 

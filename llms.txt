@@ -95,19 +95,20 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 - [Image generation](https://atptoken.ai/docs/media-image.md): Image generation is asynchronous — there is no synchronous version. It takes three steps: create a task (202 + an img_… task id), poll until the stat…
 - [Video generation](https://atptoken.ai/docs/media-video.md): Video generation is asynchronous, with no synchronous variant: create a task (202 + task id), poll until the status is terminal, then download the si…
 - [Speech (TTS)](https://atptoken.ai/docs/media-audio.md): Text-to-speech is asynchronous — there is no synchronous version. Like image and video, it takes three steps: create a task (202 + an aud_… task id),…
+- [Prompt generation](https://atptoken.ai/docs/prompt.md): Prompt generation turns a short description of a scene or an action into a prompt you can feed to an image or video model. It is asynchronous: create…
 
 ### API reference · Console API
 
 - [Console API overview](https://atptoken.ai/docs/console-api.md): Everything you can see in the ATP Token web console is also available as a REST API at https://admin.atptoken.ai/api — real-time balances, monthly us…
 - [Usage & balance](https://atptoken.ai/docs/console-api-usage.md): Credits flow down the hierarchy Account → Org → Workspace → Project. Only the project (leaf) balance is consumed in real time — the gateway decrement…
 - [Billing & top-ups](https://atptoken.ai/docs/console-api-billing.md): Read billing events and top-up records, poll a checkout session, get a payment link, and list manual credit adjustments.
-- [Model catalog](https://atptoken.ai/docs/console-api-models.md): Six modality-scoped catalog endpoints, each returning the deduplicated, alphabetically sorted list of active unifiedModelName values on the platform.
+- [Model catalog](https://atptoken.ai/docs/console-api-models.md): Seven modality-scoped catalog endpoints, each returning the deduplicated, alphabetically sorted list of active unifiedModelName values on the platfor…
 - [Resources & members](https://atptoken.ai/docs/console-api-resources.md): Read your resource tree — the source of the org_id / workspace_id / project_id values every usage endpoint needs.
 - [Request logs](https://atptoken.ai/docs/console-api-logs.md): Per-request observability records from the gateway — endpoint, model, HTTP status, provider result, token counts and billing status for every call ma…
 
 ### Models · Catalog
 
-- [Model discovery](https://atptoken.ai/docs/models.md): GET /v1/project/models returns every model id your key's project may put in body.model — text, image, video, audio, embedding and decision models in…
+- [Model discovery](https://atptoken.ai/docs/models.md): GET /v1/project/models returns every model id your key's project may put in body.model — text, image, video, audio, embedding, decision and prompt mo…
 - [Media models](https://atptoken.ai/docs/media.md): Beyond text, the catalog includes image, video, audio (text-to-speech) and embedding models. They share the same account, credits and project scoping…
 
 ### Models · Video
@@ -136,6 +137,9 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 ## Changelog
 Dated updates to models, API behavior, docs and console, newest first. Full list: [Changelog](https://atptoken.ai/changelog/)
 
+- [2026-12-17 · Prompt generation models are now supported](https://atptoken.ai/docs/prompt/)
+- [2026-12-17 · Prompt studio in the console](https://atptoken.ai/console/studio/prompt/)
+- [2026-12-17 · Prompt generation page](https://atptoken.ai/docs/prompt/)
 - [2026-12-16 · TypeSafe SDK page](https://atptoken.ai/docs/sdk-typesafe/)
 - [2026-12-15 · Decision model jev is now supported](https://atptoken.ai/docs/decision/)
 - [2026-11-11 · Failure reasons in request logs and task history](https://atptoken.ai/console/logs/)
@@ -143,9 +147,6 @@ Dated updates to models, API behavior, docs and console, newest first. Full list
 - [2026-11-01 · Look up the docs from your AI tool (MCP)](https://atptoken.ai/docs/mcp/)
 - [2026-08-23 · Automatic top-up](https://atptoken.ai/console/billing/)
 - [2026-08-10 · Console API reference](https://atptoken.ai/docs/console-api/)
-- [2026-08-02 · Models page](https://atptoken.ai/console/models/)
-- 2026-07-27 · Compare models side by side
-- [2026-07-21 · Speech (text-to-speech) models are supported](https://atptoken.ai/docs/media-audio/)
 
 ## Articles
 Long-form pieces on AI cost governance, key management, and gateway architecture.

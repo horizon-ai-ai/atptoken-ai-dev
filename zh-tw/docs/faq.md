@@ -26,7 +26,7 @@ Anthropic 與 Gemini 格式用 `https://api.atptoken.ai`（Gemini 另外要設 `
 
 ### 我的金鑰能呼叫哪些模型？
 
-只有它所屬專案允許清單上的模型。完整清單用同一把金鑰打 `GET /v1/project/models`，文字、媒體、向量、決策模型都在裡面。`GET /v1/models` 只是 OpenAI 的清單：只列 `/v1/chat/completions` 與 `/v1/responses` 收的 chat 模型，所以多數 `claude-*`（走 `/v1/messages`）、Gemini（在 `/v1beta/models`）、媒體與向量模型都不在上面。清單上沒有，不代表不能用；專案真的沒開權限時，建立請求會回 `403`，不收費。見 [模型查詢](https://atptoken.ai/zh-tw/docs/models/)。
+只有它所屬專案允許清單上的模型。完整清單用同一把金鑰打 `GET /v1/project/models`，文字、媒體、向量、決策、提示詞模型都在裡面。`GET /v1/models` 只是 OpenAI 的清單：只列 `/v1/chat/completions` 與 `/v1/responses` 收的 chat 模型，所以多數 `claude-*`（走 `/v1/messages`）、Gemini（在 `/v1beta/models`）、媒體與向量模型都不在上面。清單上沒有，不代表不能用；專案真的沒開權限時，建立請求會回 `403`，不收費。見 [模型查詢](https://atptoken.ai/zh-tw/docs/models/)。
 
 ### 某個供應商掛掉會怎樣？
 
