@@ -41,4 +41,5 @@ print(r.text)
 
 - [/v1/models/{model}:generateContent](https://atptoken.ai/zh-tw/docs/gemini/) — 這個端點的參數與回應格式。
 - [列出平台可用模型](https://atptoken.ai/zh-tw/docs/models/) — 取得要填進 `model` 的模型 ID。
+- [Gemini SSE](https://atptoken.ai/zh-tw/docs/sse-gemini/) — `:streamGenerateContent` 逐個 chunk 送回的內容。
 - [驗證方式](https://atptoken.ai/zh-tw/docs/auth/) — 金鑰可以放在哪些位置，包括 `x-goog-api-key`。

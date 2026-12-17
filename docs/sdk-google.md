@@ -41,4 +41,5 @@ Files uploaded through the Gemini upload protocol (`/upload/v1beta/files`) can't
 
 - [/v1/models/{model}:generateContent](https://atptoken.ai/docs/gemini/) — Parameters and response shape for this endpoint.
 - [List available models](https://atptoken.ai/docs/models/) — Get the model IDs to pass as `model`.
+- [Gemini SSE](https://atptoken.ai/docs/sse-gemini/) — What `:streamGenerateContent` sends back, chunk by chunk.
 - [Authentication](https://atptoken.ai/docs/auth/) — Where your key can go, including `x-goog-api-key`.

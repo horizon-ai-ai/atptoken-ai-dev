@@ -187,4 +187,5 @@ data: {"type":"message_delta","usage":{"input_tokens":672,"cache_read_input_toke
 
 - [/v1/messages](https://atptoken.ai/zh-cn/docs/messages/) — 产生这个串流的端点与请求栏位
 - [OpenAI SSE](https://atptoken.ai/zh-cn/docs/sse-openai/) — /v1/chat/completions 的串流区块格式
+- [Gemini SSE](https://atptoken.ai/zh-cn/docs/sse-gemini/) — :streamGenerateContent 的 chunk 格式
 - [错误码](https://atptoken.ai/zh-cn/docs/errors/) — 每个状态码先检查什么

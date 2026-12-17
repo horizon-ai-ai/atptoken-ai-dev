@@ -76,4 +76,5 @@ data: [DONE]
 
 - [/v1/chat/completions](https://atptoken.ai/zh-cn/docs/chat/) — 产生这个串流的端点与请求栏位
 - [Anthropic SSE](https://atptoken.ai/zh-cn/docs/sse-anthropic/) — /v1/messages 的事件序列
+- [Gemini SSE](https://atptoken.ai/zh-cn/docs/sse-gemini/) — :streamGenerateContent 的 chunk 格式
 - [OpenAI SDK](https://atptoken.ai/zh-cn/docs/sdk-openai/) — 用官方 SDK 串流

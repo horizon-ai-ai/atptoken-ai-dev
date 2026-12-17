@@ -55,7 +55,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 ### Guides · Routing & pricing
 
 - [Provider routing](https://atptoken.ai/docs/provider-routing.md): Each model on the platform is served by a pool of one or more upstream providers. You call a single model id; the Gateway chooses a provider for the…
-- [Pricing](https://atptoken.ai/docs/pricing-model.md): Billing is usage-based, measured on input + output tokens. Each model has its own rate; the exact per-model economics are resolved by the gateway's p…
+- [Pricing](https://atptoken.ai/docs/pricing-model.md): Billing is usage-based. Text models are measured on input + output tokens; the other kinds of model each bill on their own unit (below). Each model h…
 
 ### Guides · Console
 
@@ -88,6 +88,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 - [/typesafe/v1/systemone](https://atptoken.ai/docs/decision.md): Ask typed questions about a piece of text and get answers with probabilities, in one synchronous call. The body is forwarded to the decision model as…
 - [OpenAI SSE](https://atptoken.ai/docs/sse-openai.md): When you set stream: true on /v1/chat/completions, the Gateway streams the upstream provider response as OpenAI-format SSE chunks.
 - [Anthropic SSE](https://atptoken.ai/docs/sse-anthropic.md): /v1/messages with stream: true emits the event sequence below regardless of which upstream provider served the request.
+- [Gemini SSE](https://atptoken.ai/docs/sse-gemini.md): :streamGenerateContent always answers with Server-Sent Events (Content-Type: text/event-stream), whichever upstream provider served the request.
 - [Error codes](https://atptoken.ai/docs/errors.md): Look up a status code the Gateway returned to see what it means, what to check first, and what to do next. For a 4xx, read the message, not just the…
 
 ### API reference · Media generation

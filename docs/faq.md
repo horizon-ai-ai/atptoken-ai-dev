@@ -24,7 +24,7 @@ The domain serves only `/v1*` and `/omni/*`; any other path, such as `/api`, ret
 
 Yes, and always set `stream` explicitly. On `/v1/chat/completions` and `/v1/messages` it defaults to `true` (the opposite of OpenAI's and Anthropic's own APIs); on `/v1/responses` it defaults to `false`.
 
-Gemini has no `stream` field — switch to the `:streamGenerateContent` endpoint. See [OpenAI SSE](https://atptoken.ai/docs/sse-openai/) and [Anthropic SSE](https://atptoken.ai/docs/sse-anthropic/).
+Gemini has no `stream` field — switch to the `:streamGenerateContent` endpoint. See [Gemini SSE](https://atptoken.ai/docs/sse-gemini/).
 
 ## Models and availability
 

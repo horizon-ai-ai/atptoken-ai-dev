@@ -6,7 +6,7 @@
 
 > **Preview 狀態**
 >
-> 媒體生成正以 preview 形式陸續開放。價格頁上標示 **Preview** 的模型已在測試中上線，但價格尚未公布。若你的團隊想要規模化搶先使用，[告訴我們你的使用情境](https://atptoken.ai/zh-tw/enterprise-plan/)。
+> 媒體生成正以 preview 形式陸續開放。價格頁上標示 **Preview** 的模型已上線，按價格頁的牌價計費，但開放過程中仍可能調整。若你的團隊想要規模化搶先使用，[告訴我們你的使用情境](https://atptoken.ai/zh-tw/enterprise-plan/)。
 
 ## 先確認能用哪些模型
 
@@ -62,11 +62,11 @@ Seedance 的參數與範例見 [Seedance](https://atptoken.ai/zh-tw/docs/seedanc
 
 ## 圖像
 
-文生圖也是非同步任務：建立任務後輪詢，結果在 `data[].url`。價格將於正式上線時公布；在那之前模型在價格頁標示為 **Preview**。
+文生圖也是非同步任務：建立任務後輪詢，結果在 `data[].url`。按**張數**計費，依尺寸階層（1K、2K、4K）而定；部分模型改按 token 計費。牌價見[價格頁](https://atptoken.ai/zh-tw/pricing/)，也可以用[計費試算](https://atptoken.ai/zh-tw/docs/pricing-model/)估算一次請求。
 
 ## 語音（text-to-speech）
 
-TTS 是非同步任務，結果在 `audio_url`。按輸入文字的**字元數**計費，不是 token。價格將於正式上線時公布。
+TTS 是非同步任務，結果在 `audio_url`。按輸入文字的**字元數**計費，不是 token。牌價見[價格頁](https://atptoken.ai/zh-tw/pricing/)，也可以用[計費試算](https://atptoken.ai/zh-tw/docs/pricing-model/)估算一次請求。
 
 ## 決策（TypeSafe）
 

@@ -187,4 +187,5 @@ If the connection closes before `message_stop`, treat the response as incomplete
 
 - [/v1/messages](https://atptoken.ai/docs/messages/) — request fields for the endpoint that produces this stream
 - [OpenAI SSE](https://atptoken.ai/docs/sse-openai/) — the chunk format on /v1/chat/completions
+- [Gemini SSE](https://atptoken.ai/docs/sse-gemini/) — the chunk format on :streamGenerateContent
 - [Error codes](https://atptoken.ai/docs/errors/) — what to check first for each status code

@@ -24,7 +24,7 @@ Anthropic 与 Gemini 格式用 `https://api.atptoken.ai`（Gemini 另外要设 `
 
 可以，而且 `stream` 一定要明确送。`/v1/chat/completions` 与 `/v1/messages` 默认是 `true`（跟 OpenAI、Anthropic 官方相反）；`/v1/responses` 默认是 `false`。
 
-Gemini 没有 `stream` 栏位，要换成 `:streamGenerateContent` 端点。见 [OpenAI SSE](https://atptoken.ai/zh-cn/docs/sse-openai/) 与 [Anthropic SSE](https://atptoken.ai/zh-cn/docs/sse-anthropic/)。
+Gemini 没有 `stream` 栏位，要换成 `:streamGenerateContent` 端点。见 [Gemini SSE](https://atptoken.ai/zh-cn/docs/sse-gemini/)。
 
 ## 模型与可用性
 

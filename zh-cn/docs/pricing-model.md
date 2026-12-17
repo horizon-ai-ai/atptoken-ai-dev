@@ -2,7 +2,23 @@
 
 > Source: https://atptoken.ai/zh-cn/docs/pricing-model/
 
-账单以用量计费，计算基准是 **input + output tokens**。每个模型有自己的费率；确切的单模型计价由 Gateway 的 pricing table 在 request time 决定，不是靠这一页的静态表。一把密钥能呼叫哪些模型，由其项目（project）范围决定。
+账单以用量计费。文字模型的计算基准是 **input + output tokens**；其他种类的模型各按自己的单位计费（见下表）。每个模型有自己的费率；确切的单模型计价由 Gateway 的 pricing table 在 request time 决定，不是靠这一页的静态表。一把密钥能呼叫哪些模型，由其项目（project）范围决定。
+
+## 各种模型怎么计费
+
+| 模型种类 | 计费单位 | 细节 |
+| --- | --- | --- |
+| 文字（chat、messages、Gemini） | input tokens + output tokens | [Chat](https://atptoken.ai/zh-cn/docs/chat/) |
+| 向量（Embedding） | 只按 input tokens，没有 output 计量 | [向量](https://atptoken.ai/zh-cn/docs/embeddings/) |
+| 决策（TypeSafe） | 只按 input tokens，没有 output 计量 | [/typesafe/v1/systemone](https://atptoken.ai/zh-cn/docs/decision/) |
+| 图像 | 每张成功交付的图片，按尺寸阶层（`1K` / `2K` / `4K`）计价 | [图像生成](https://atptoken.ai/zh-cn/docs/media-image/) |
+| 影片 | 影片 tokens，任务结束后按实际用量结算；有来源影片时，输入秒数也计费 | [影片生成](https://atptoken.ai/zh-cn/docs/media-video/) |
+| 语音（text-to-speech） | 按输入文字的字符数 | [语音生成 (TTS)](https://atptoken.ai/zh-cn/docs/media-audio/) |
+| 提示词 | 每个成功的任务收一次固定金额 | [提示词生成](https://atptoken.ai/zh-cn/docs/prompt/) |
+
+- **失败的工作不计费。** 失败的图像、影片或提示词任务不计费；提示词任务过期或被取消，也不计费。
+- **创建任务时只检查余额。** 项目余额用完时，图像、影片、语音与提示词任务会被拒绝并回 `402`；费用在任务结束后才结算。
+- **项目没开放的模型回 `403`，不计费。** 一把密钥能调用哪些模型，由其项目范围决定。
 
 ## 月费与存取层级
 
@@ -10,7 +26,7 @@
 
 ## 试算一次请求
 
-用牌价试算一次影片或文字请求：
+用牌价试算一次影片、文字、图像或向量请求：
 
 **计费试算**
 

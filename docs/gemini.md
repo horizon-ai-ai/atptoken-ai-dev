@@ -138,7 +138,7 @@ data: {"candidates":[{"content":{"parts":[{"text":", friend!"}],"role":"model"},
 data: {"candidates":[{"content":{"parts":[{"text":""}],"role":"model"},"finishReason":"STOP","index":0}],"usageMetadata":{"candidatesTokenCount":5,"promptTokenCount":31,"totalTokenCount":36}}
 ```
 
-Each `data:` event is a complete `GenerateContentResponse` JSON object, not an OpenAI-style delta.
+Each `data:` event is a complete `GenerateContentResponse` JSON object, not an OpenAI-style delta. The full event shape, tool calls and billing are on [Gemini SSE](https://atptoken.ai/docs/sse-gemini/).
 
 `finishReason` is `null` until the last chunk, which also carries `usageMetadata`. There is no `[DONE]` line — the stream ends when the connection closes. Code that waits for `data: [DONE]` will hang here.
 

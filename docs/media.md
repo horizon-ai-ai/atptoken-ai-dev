@@ -6,7 +6,7 @@ Beyond text, the catalog includes **image, video, audio (text-to-speech), embedd
 
 > **Preview status**
 >
-> Media generation is rolling out in preview. Models marked **Preview** on the pricing page are live in testing but their list prices are not yet published. If your team wants early access at scale, [tell us about your use case](https://atptoken.ai/enterprise-plan/).
+> Media generation is rolling out in preview. Models marked **Preview** on the pricing page are live and billed at the list prices shown there, but they may still change as they roll out. If your team wants early access at scale, [tell us about your use case](https://atptoken.ai/enterprise-plan/).
 
 ## Check which models you can use
 
@@ -62,11 +62,11 @@ For Seedance parameters and examples, see [Seedance](https://atptoken.ai/docs/se
 
 ## Image
 
-Text-to-image is an asynchronous task too: create it, poll, and read the result from `data[].url`. List pricing will be published at launch; the model appears on the pricing page as **Preview** until then.
+Text-to-image is an asynchronous task too: create it, poll, and read the result from `data[].url`. It bills **per image**, by size tier (1K, 2K, 4K); some models bill on tokens instead. List prices are on the [pricing page](https://atptoken.ai/pricing/), and you can estimate a request in the [billing calculator](https://atptoken.ai/docs/pricing-model/).
 
 ## Audio (text-to-speech)
 
-TTS is an asynchronous task; the result is in `audio_url`. It bills **per character** of input text rather than per token. List pricing will be published at launch.
+TTS is an asynchronous task; the result is in `audio_url`. It bills **per character** of input text rather than per token. List prices are on the [pricing page](https://atptoken.ai/pricing/), and you can estimate a request in the [billing calculator](https://atptoken.ai/docs/pricing-model/).
 
 ## Decision (TypeSafe)
 

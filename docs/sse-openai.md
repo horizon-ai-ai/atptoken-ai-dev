@@ -76,4 +76,5 @@ A request is checked before any chunk is sent: the model is not on your project'
 
 - [/v1/chat/completions](https://atptoken.ai/docs/chat/) — request fields for the endpoint that produces this stream
 - [Anthropic SSE](https://atptoken.ai/docs/sse-anthropic/) — the event sequence on /v1/messages
+- [Gemini SSE](https://atptoken.ai/docs/sse-gemini/) — the chunk format on :streamGenerateContent
 - [OpenAI SDK](https://atptoken.ai/docs/sdk-openai/) — stream with the official SDK

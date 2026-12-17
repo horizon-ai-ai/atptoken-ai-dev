@@ -138,7 +138,7 @@ data: {"candidates":[{"content":{"parts":[{"text":", friend!"}],"role":"model"},
 data: {"candidates":[{"content":{"parts":[{"text":""}],"role":"model"},"finishReason":"STOP","index":0}],"usageMetadata":{"candidatesTokenCount":5,"promptTokenCount":31,"totalTokenCount":36}}
 ```
 
-每個 `data:` 事件都是一個完整的 `GenerateContentResponse` JSON 物件，不是 OpenAI 那種增量 delta。
+每個 `data:` 事件都是一個完整的 `GenerateContentResponse` JSON 物件，不是 OpenAI 那種增量 delta。完整的事件格式、工具呼叫與計費見 [Gemini SSE](https://atptoken.ai/zh-tw/docs/sse-gemini/)。
 
 `finishReason` 在最後一個區塊之前都是 `null`，最後一個區塊同時帶有 `usageMetadata`。沒有 `[DONE]` 行——連線關閉就代表串流結束。等 `data: [DONE]` 的程式在這裡會一直卡住。
 

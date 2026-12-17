@@ -2,7 +2,23 @@
 
 > Source: https://atptoken.ai/docs/pricing-model/
 
-Billing is usage-based, measured on **input + output tokens**. Each model has its own rate; the exact per-model economics are resolved by the gateway's pricing tables at request time, not by a static table on this page. Which models a key may call is scoped by its project.
+Billing is usage-based. Text models are measured on **input + output tokens**; the other kinds of model each bill on their own unit (below). Each model has its own rate; the exact per-model economics are resolved by the gateway's pricing tables at request time, not by a static table on this page. Which models a key may call is scoped by its project.
+
+## What each kind of model bills on
+
+| Kind of model | Billed on | Details |
+| --- | --- | --- |
+| Text (chat, messages, Gemini) | Input tokens + output tokens | [Chat](https://atptoken.ai/docs/chat/) |
+| Embedding | Input tokens only; no output meter | [Embeddings](https://atptoken.ai/docs/embeddings/) |
+| Decision (TypeSafe) | Input tokens only; no output meter | [/typesafe/v1/systemone](https://atptoken.ai/docs/decision/) |
+| Image | Per delivered image, priced by size tier (`1K` / `2K` / `4K`) | [Image generation](https://atptoken.ai/docs/media-image/) |
+| Video | Video tokens, settled on actual usage when the task finishes; a source video is billed for its input seconds too | [Video generation](https://atptoken.ai/docs/media-video/) |
+| Audio (text-to-speech) | Per character of input text | [Speech generation (TTS)](https://atptoken.ai/docs/media-audio/) |
+| Prompt | One fixed amount per successful task | [Prompt generation](https://atptoken.ai/docs/prompt/) |
+
+- **Failed work is not billed.** A failed image, video or prompt task is not billed; a prompt task that expires or is cancelled is not billed either.
+- **Create only checks the balance.** Image, video, audio and prompt tasks are refused with `402` when the project balance is exhausted; the charge is settled afterwards.
+- **A model your project does not allow returns `403` and is not billed.** Which models a key may call is scoped by its project.
 
 ## Monthly fee and access tiers
 
@@ -10,7 +26,7 @@ There is no monthly fee. See the [pricing page](https://atptoken.ai/pricing/) fo
 
 ## Estimate a request
 
-Estimate a video or text request from the list rates:
+Estimate a video, text, image or embedding request from the list rates:
 
 **Billing calculator**
 
