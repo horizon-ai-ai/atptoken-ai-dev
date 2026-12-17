@@ -10,7 +10,9 @@
 
 ## 2. 換掉 base URL 與金鑰
 
-把 OpenAI SDK 指向 Gateway、用 `atp-` 金鑰。messages 與 tools 都不變。要注意的是串流：`/v1/chat/completions` 的 `stream` 預設是 `true`，跟 OpenAI 官方相反，沒送 `stream` 的呼叫會收到 SSE 而不是 JSON。每個呼叫都明確送 `stream`（`/v1/responses` 則預設 `false`）。
+把 OpenAI SDK 指向 Gateway、用 `atp-` 金鑰。messages 與 tools 都不變。要注意的是串流：`/v1/chat/completions` 的 `stream` 預設是 `true`，跟 OpenAI 官方相反，沒送 `stream` 的呼叫會收到 SSE 而不是 JSON。
+
+每個呼叫都明確送 `stream`（`/v1/responses` 則預設 `false`）。
 
 ```
 from openai import OpenAI

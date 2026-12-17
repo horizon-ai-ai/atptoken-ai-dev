@@ -1,8 +1,8 @@
-# Media models (preview)
+# Media models
 
 > Source: https://atptoken.ai/docs/media/
 
-Beyond text, the catalog includes **image, video, audio (text-to-speech) and embedding** models. They share the same account, credits and project scoping as text models, but each modality bills on its own meter instead of input + output tokens. Models and list prices are on the [pricing page](https://atptoken.ai/pricing/).
+Beyond text, the catalog includes **image, video, audio (text-to-speech), embedding, decision (TypeSafe) and prompt** models. They share the same account, credits and project scoping as text models, but each modality bills on its own meter instead of input + output tokens. Models and list prices are on the [pricing page](https://atptoken.ai/pricing/).
 
 > **Preview status**
 >
@@ -68,6 +68,14 @@ Text-to-image is an asynchronous task too: create it, poll, and read the result 
 
 TTS is an asynchronous task; the result is in `audio_url`. It bills **per character** of input text rather than per token. List pricing will be published at launch.
 
+## Decision (TypeSafe)
+
+Decision is a single synchronous call (`POST /typesafe/v1/systemone`): you send typed questions about a piece of text and get answers with probabilities. It bills on **input tokens only** — there is no output meter. Request shape and models are on [/typesafe/v1/systemone](https://atptoken.ai/docs/decision/); the official SDK is on [TypeSafe SDK](https://atptoken.ai/docs/sdk-typesafe/).
+
+## Prompt generation
+
+Prompt generation turns a short scene description into a prompt you can feed to an image or video model. It is an asynchronous task like the media surfaces above: create it at `/omni/media/v1/prompts/generations/tasks` (task id `prm_…`), poll, and read the text from `generated_prompt`. It bills **one call per delivered task**; failed tasks are not billed. Examples: `zimage-1.0-pro-prompt`, `berry-0.2-pro-prompt`. See [Prompt generation](https://atptoken.ai/docs/prompt/).
+
 ## Embeddings
 
 Embeddings are a single synchronous call (`POST /v1/embeddings`) and bill on **input tokens only** — there is no output meter. Rates are on the [pricing page](https://atptoken.ai/pricing/); request shape and models are on [Embeddings](https://atptoken.ai/docs/embeddings/).
@@ -78,3 +86,5 @@ Embeddings are a single synchronous call (`POST /v1/embeddings`) and bill on **i
 - [Video generation](https://atptoken.ai/docs/media-video/) — Create a video task and poll for the result.
 - [Image generation](https://atptoken.ai/docs/media-image/) — Generate images from a prompt.
 - [Speech generation (TTS)](https://atptoken.ai/docs/media-audio/) — Turn text into speech.
+- [/typesafe/v1/systemone](https://atptoken.ai/docs/decision/) — Typed questions with probabilities.
+- [Prompt generation](https://atptoken.ai/docs/prompt/) — Turn a scene description into a generation prompt.

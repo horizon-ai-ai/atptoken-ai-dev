@@ -27,7 +27,7 @@
 | --- | --- | --- |
 | Seedance | `seedance-2-0`、`seedance-2-0-fast`、`seedance-2-0-mini`、`seedance-2-5` | `content[]`，见 [Seedance](https://atptoken.ai/zh-cn/docs/seedance-2-0/) |
 | Kling | `kling-o3-*`、`kling-v3-*` | `content[]`；`-v2v`、`-video-edit` 例外，放 `input` |
-| Wan 2.7、HappyHorse | `wan-2-7-t2v`、`wan-2-7-i2v`、`wan-2-7-video`、`happyhorse-1.1-t2v`／`-i2v`／`-r2v` | `content[]` |
+| Wan 2.7、HappyHorse | `wan-2-7-t2v, wan-2-7-i2v, wan-2-7-video, happyhorse-1.1-t2v`／`-i2v`／`-r2v` | `content[]` |
 | HappyHorse 影片编辑 | `happyhorse-1.0-video-edit` | 另一个端点，放 `input.media[]` |
 | MiniMax | `minimax-h3` | `content[]` |
 | Wan 3.0、spicy | `wan-3-0-video`、`wan-3-0-video-pro`、`wan-3-0-video-prime`、`wan-2-2-i2v-spicy`、`wan-2-7-i2v-spicy` | **扁平**：`prompt` 与素材放顶层 |
@@ -66,7 +66,7 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 | model | string · 必填 | 模型 ID |
 | content | array · 必填 | 文字与素材区块（见下方） |
 | resolution | string | `480p` `720p` `1080p` `4k` `768P` `2K`；部分模型只吃大写 |
-| ratio | string | `16:9` `9:16` `4:3` `3:4` `1:1` `21:9` `adaptive`（别名 `aspect_ratio`，但有模型会拒绝这个别名） |
+| ratio | string | `16:9 9:16 4:3 3:4 1:1 21:9 adaptive`（别名 `aspect_ratio`，但有模型会拒绝这个别名） |
 | duration | integer | 秒数（与 `frames` 择一） |
 | frames | integer | 影格数（`duration` 的替代） |
 | generate_audio | boolean | 生成音轨（别名 `add_audio`）；有模型的栏位叫 `audio` 或 `sound` |
@@ -103,7 +103,9 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 | base64 | 也接受。 |
 | 素材 API 回传的 `asset://…`（`AssetUri`） | 原样放进来。部分模型要求这种方式，见下方。 |
 
-**`/v1/files` 的文件不能当素材。** 它回的 `an_…` 是 chat 用的文件 id，放进 `image_url.url` 会回 `400 The parameter content[1].image_url specified in the request is not valid`；放 `https://api.atptoken.ai/v1/files/{id}` 也是 `400`。请把文件放到公开 `https://` URL，或登记成素材。
+**`/v1/files` 的文件不能当素材。** 它回的 `an_…` 是 chat 用的文件 id，放进 `image_url.url` 会回 `400 The parameter content[1].image_url specified in the request is not valid`；放 `https://api.atptoken.ai/v1/files/{id}` 也是 `400`。
+
+请把文件放到公开 `https://` URL，或登记成素材。
 
 图片端点不支持 `asset://` 引用，收到时会在生成阶段回 `provider_error / generation_failed`。
 
@@ -181,302 +183,9 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks/cgt_... \
 
 要最后一帧：建立时送 `return_last_frame: true`，结果在 `content.last_frame_url`。
 
-## Kling 影片模型
+## 各模型的请求格式
 
-Kling 用和 Seedance 相同的端点。**操作与画质由模型名称决定，不是由参数决定**：`standard` 输出 720p、`pro` 输出 1080p（`-v2v`、`-video-edit` 例外）；后缀决定操作。
-
-| 你要做什么 | 模型 | 素材 |
-| --- | --- | --- |
-| 文生影片 | `kling-o3-standard`／`-pro`、`kling-v3-standard`／`-pro` | 只有文字 |
-| 图生影片 | 上述模型加 `-i2v` | 1 张 `first_frame` |
-| 参考图生影片 | `kling-o3-standard-reference`／`kling-o3-pro-reference`（1–6 张图）、`-reference-7`（7 张图） | `reference_image` |
-| 拿原片当参考生新片 | `kling-o3-standard-v2v`、`kling-o3-pro-v2v` | 放在 `input`，见下方 |
-| 修改原片 | `kling-o3-standard-video-edit`、`kling-o3-pro-video-edit` | 放在 `input`，见下方 |
-
-素材用 `content[]` 送就好，gateway 会转成模型要的格式，不要自己组 `reference_assets`（`-v2v`、`-video-edit` 除外）。尾帧（`last_frame`）请先不要送。
-
-| 栏位 | 可用值 | 默认 |
-| --- | --- | --- |
-| `prompt`（文字区块） | 最长 2500 字；`kling-v3-*` 必填 | |
-| `ratio` | 只有 `16:9`、`9:16`、`1:1` | `16:9` |
-| `duration` | 3–15 秒 | `5` |
-| `resolution` | `720p`、`1080p`；**只有 `-i2v` 吃这个栏位** | |
-| `generate_audio` | 布林值；`kling-o3-*` 用 | `true` |
-| `sound` | 布林值；`kling-v3-standard`、`kling-v3-*-i2v` 用 | `false` |
-| `negative_prompt` | 最长 1000 字；`kling-v3-*` | |
-| `cfg_scale` | 0–1；`kling-v3-standard`／`-standard-i2v` | `0.5` |
-| `guidance_scale` | 0–1；`kling-v3-standard`、`kling-v3-*-i2v` | `0.5` |
-| `multi_prompt` | 阵列；`kling-o3-*` | |
-
-和你送的值不一样的地方：
-
-- **音讯栏位两群不同。** o3 用 `generate_audio`，**默认是 `true`**，不送就有音轨；要无声就送 `false`。v3 用 `sound`。`kling-v3-pro` 没有音讯栏位。
-- **`-i2v` 不吃 `ratio`**，长宽比跟著输入图。送了不报错，但不生效。
-- **`-reference-7` 也不套用 `ratio`**：要 `16:9`，实际输出 960×960。
-- 要确定就看回来的影片，或比对 `resolved_params`。
-
-### 文生影片
-
-```
-curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
-  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: kling-job-001" \
-  -d '{
-    "model": "kling-o3-standard",
-    "content": [{ "type": "text", "text": "an orange cat walking slowly along the beach at sunset, steady tracking shot" }],
-    "ratio": "16:9",
-    "duration": 5,
-    "generate_audio": false
-  }'
-# → 202 { "id": "cgt_..." }
-```
-
-### 图生影片
-
-```
-{
-  "model": "kling-o3-standard-i2v",
-  "content": [
-    { "type": "text", "text": "the person slowly turns and smiles; keep the outfit and background unchanged" },
-    { "type": "image_url", "image_url": { "url": "https://example.com/first.jpg" }, "role": "first_frame" }
-  ],
-  "resolution": "720p",
-  "duration": 5
-}
-```
-
-选 Pro 时换成 Pro 的模型 ID，并把 `resolution` 改成 `1080p`。
-
-### 参考图生影片
-
-```
-{
-  "model": "kling-o3-standard-reference",
-  "content": [
-    { "type": "text", "text": "the figure turns and walks away" },
-    { "type": "image_url", "image_url": { "url": "https://example.com/figure.jpg" }, "role": "reference_image" }
-  ],
-  "ratio": "16:9",
-  "duration": 3,
-  "generate_audio": false
-}
-```
-
-### 影片转影片与影片编辑
-
-先选操作：要**改这支原片**（换背景、换物件、改风格，其余保留）选 `-video-edit`；要**拿原片当动作或内容参考，生一支新片**选 `-v2v`。
-
-这两类的请求放在 **`input`**，不是 `content[]`。来源影片要放在公开 `https://` 网址：
-
-```
-curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
-  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: kling-edit-001" \
-  -d '{
-    "model": "kling-o3-standard-video-edit",
-    "input": {
-      "prompt": "Replace the cat in the video with a Shiba Inu. Keep the motion, camera and everything else unchanged.",
-      "reference_assets": [
-        { "role": "source_video", "asset_type": "video", "url": "https://example.com/source.mp4" }
-      ],
-      "keep_original_sound": false
-    }
-  }'
-# → 202 { "id": "cgt_..." }
-```
-
-| 栏位（都在 `input` 里） | 可用值 | 说明 |
-| --- | --- | --- |
-| `prompt` | 最长 2500 字 | 必填 |
-| `reference_assets` | 阵列 | 必填。恰好一个 `source_video`；参考图 0–4 张 |
-| `keep_original_sound` | 布林值 | 默认 `false`。要保留原片声音送 `true` |
-| `duration` | 3–15 秒 | 只有 `-v2v`；不送时 `5` |
-
-要指定新主体的长相，再加参考图，每张一个项目，在 prompt 里用「the dog in Image 1」指名它：
-
-```
-{ "role": "reference", "asset_type": "image", "url": "https://example.com/dog.jpg" }
-```
-
-**输出跟著原片，不照 standard／pro 的 720p／1080p 规则。** 给一支 1280×720、3 秒的原片：`-video-edit` 输出 1280×720、3 秒（pro 也一样）；`-v2v` 不送 `duration` 时输出 1280×720、5 秒。
-
-**prompt 第一句写要改什么。** 点名目标、说出新状态，保留只用一句带过。逐项列出要保留的东西，或要求新主体符合旧主体的外观，模型可能判断成「什么都不改」：任务照样 `succeeded`，回来的还是原片。`succeeded` 不代表修改生效，要看回来的影片。
-
-这两类写错时在建立就被拒，不建立任务、不收费：
-
-- 影片放在 `content[]`（不论 `role` 是 `source_video` 还是 `reference_video`）→ `422 The parameter combination is not supported.`
-- 参考图的 `role` 写成 `reference_image` 或 `image` → 同上。这里要写 `reference`。
-
-## 阿里影片模型
-
-`wan-2-7-t2v`／`wan-2-7-i2v` 与 HappyHorse 的文生／图生／参考图模型用同一个端点与 `content[]` 写法，以下只列各模型特有之处。**`happyhorse-1.0-video-edit` 是例外：它用另一个端点**（见下）。
-
-| 模型 | 输入 | 时长 | 计费解析度 | 端点 |
-| --- | --- | --- | --- | --- |
-| `wan-2-7-t2v` | 文字 | 2–15 秒 | **一律 1080P**（见注意事项） | 统一 |
-| `wan-2-7-i2v` | 文字 + 1 张 `first_frame` | 2–15 秒 | **一律 1080P**（见注意事项） | 统一 |
-| `happyhorse-1.1-t2v` | 文字 | 3–15 秒 | 依请求 720p／1080p | 统一 |
-| `happyhorse-1.1-i2v` | 文字 + 1 张 `first_frame` | 3–15 秒 | 依请求 720p／1080p | 统一 |
-| `happyhorse-1.1-r2v` | 文字 + 1–9 张 `reference_image` | 3–15 秒 | 依请求 720p／1080p | 统一 |
-| `happyhorse-1.0-video-edit` | 1 支来源影片（3–60 秒）+ 最多 5 张参考图 | 依来源影片长度 | 依请求 720P／1080P | **video-synthesis** |
-
-| 栏位 | 可用值 | 说明 |
-| --- | --- | --- |
-| `resolution` | `720p`、`1080p`（小写） | 只有这两阶 |
-| `ratio` | `16:9` 等 | 与 `resolution` 搭配使用 |
-| `duration` | 整数秒 | 范围见上表 |
-| `watermark` | 布林值 | |
-| `seed` | 整数 | |
-| `audio_setting` | | 只有 `-video-edit` |
-
-> **有些模型可能暂时无法服务**
->
-> `wan-2-7-t2v`、`wan-2-7-i2v`、`happyhorse-1.1-t2v` 可能在建立时就回 `404 not_found_error — upstream returned 404`。这是模型暂时无法服务，不是写错；不会建立任务，也不收费。要文字生影片可改用 `wan-2-7-video`（同样的 `content[]` 写法），或稍后再试。
-
-> **wan-2-7 不论请求解析度皆输出 1080P**
->
-> `wan-2-7-t2v`／`wan-2-7-i2v` 即使请求 `720p` 仍回传 1080P 影片，且计费依实际产出计算——5 秒影片会以 1080P 费率计价。请以 1080P 估算预算；若需要 720P 价位请改用 `happyhorse-1.1-*`。
-
-> **HappyHorse 只支持 720p 与 1080p**
->
-> 送 `480p` 等于没送，会用模型自己的默认：约 1080P 产出、按 1080P 费率计费。需要 720P 价位请明确送 `720p`。
-
-### 文生影片
-
-```
-curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
-  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: hh-job-001" \
-  -d '{
-    "model": "happyhorse-1.1-t2v",
-    "content": [{ "type": "text", "text": "a horse galloping across a green field" }],
-    "resolution": "720p", "ratio": "16:9", "duration": 5,
-    "watermark": false
-  }'
-# → 202 { "id": "cgt_..." }
-```
-
-### 图生影片
-
-加一个 `role: "first_frame"` 的图片区块：
-
-```
-"content": [
-  { "type": "text", "text": "the subject turns slowly toward the camera" },
-  { "type": "image_url", "image_url": { "url": "https://example.com/first.jpg" }, "role": "first_frame" }
-]
-```
-
-### 参考图生影片
-
-`happyhorse-1.1-r2v` 接受 1 至 9 张参考图，每张带 `role: "reference_image"`，在 prompt 中以 `[Image 1]`、`[Image 2]` 指代：
-
-```
-"content": [
-  { "type": "text", "text": "[Image 1] walks into the room shown in [Image 2]" },
-  { "type": "image_url", "image_url": { "url": "https://example.com/person.jpg" }, "role": "reference_image" },
-  { "type": "image_url", "image_url": { "url": "https://example.com/room.jpg" }, "role": "reference_image" }
-]
-```
-
-### 影片编辑
-
-`happyhorse-1.0-video-edit` **要用 video-synthesis 端点，不是统一端点。** 送到统一端点会在建立时回 `400`，消息要你改用这个端点、把影片放在 `input.media[]`。建立后轮询 `GET /omni/media/v1/tasks/{id}`：
-
-```
-curl https://api.atptoken.ai/omni/media/v1/services/aigc/video-generation/video-synthesis \
-  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: my-stable-key-123" \
-  -d '{
-    "model": "happyhorse-1.0-video-edit",
-    "input": {
-      "prompt": "replace the background with a snowy street",
-      "media": [
-        { "type": "video",           "url": "https://example.com/source.mp4" },
-        { "type": "reference_image", "url": "https://example.com/style.jpg" }
-      ]
-    },
-    "parameters": { "resolution": "720P", "watermark": false }
-  }'
-# → 202 { "output": { "task_id": "cgt_...", "task_status": "PENDING" } }
-
-curl https://api.atptoken.ai/omni/media/v1/tasks/cgt_... -H "Authorization: Bearer atp-..."
-# → { "output": { "task_status": "SUCCEEDED", "video_url": "https://media.atptoken.ai/v/..." }, "usage": { … } }
-```
-
-- `input.media[].type` 只接受 `video` 与 `reference_image`，网址栏位名为 `url`（不是 `video_url`）。
-- **写错时建立仍回 `202`**，错误要等轮询才以 `InvalidParameter` 出现，例如 `InvalidParameter: Field required: input.media`。建立成功不代表内容正确。
-- 来源影片与每一张参考图都必须能免登录直接下载；任一个抓不到时任务会以 `FAILED`＋`Failed to download …` 结束且不计费。
-- 这个端点回自己的格式（`output.task_status`、`output.video_url`）；过期后是 `SUCCEEDED` + `video_url: null`。输出长度依来源影片，不是 `parameters.duration`。
-- 这个模型也可能在建立时回 `404 not_found_error — upstream returned 404`，意思同上：暂时无法服务，不收费。
-- 权限、余额与计费规则跟统一端点完全相同。
-
-### 其他模型特性
-
-- **浮水印**：HappyHorse 浮水印**默认开启**——需传 `watermark: false` 关闭；Wan 2.7 默认关闭。
-- **画面比例**：HappyHorse 在共用清单之外另支持 `4:5`、`5:4`、`9:21`、`21:9`。
-- **Prompt 长度**：5,000 字元（HappyHorse 中文 2,500 字）。
-- 这些模型尚未支持 `generate_audio`。
-
-## Wan 3.0 与 spicy：扁平请求
-
-`wan-3-0-video`、`wan-3-0-video-pro`、`wan-3-0-video-prime`、`wan-2-2-i2v-spicy`、`wan-2-7-i2v-spicy` **不吃 `content[]`**，`prompt` 和素材都放在顶层。`content` 阵列会被丢掉；丢掉后内容变空，会回 `missing_prompt_or_image`。
-
-```
-curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
-  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: wan3-job-001" \
-  -d '{
-    "model": "wan-3-0-video",
-    "prompt": "a paper boat drifting on still water",
-    "first_frame": "https://example.com/first-frame.png",
-    "resolution": "480P",
-    "ratio": "16:9",
-    "duration": 4,
-    "audio": false,
-    "prompt_extend": false
-  }'
-# → 202 { "id": "cgt_..." }
-```
-
-**最容易写错的两处：音讯栏位叫 `audio`，不是 `generate_audio`；`resolution` 要大写。**
-
-| 栏位 | 可用值 | 默认 |
-| --- | --- | --- |
-| `prompt` | 字串 | 必填 |
-| `first_frame`、`last_frame` | 图片 URL | 首尾帧模式 |
-| `reference_images` | 最多 10 个 URL | 参考素材模式 |
-| `reference_videos`、`reference_audios` | 各最多 5 个 URL | 参考素材模式 |
-| `resolution` | `480P`、`720P`、`1080P`；`-pro` 另有 `2K`、`4K` | `480P` |
-| `duration` | `-1`（用模型默认长度，有输入影片时通常跟著影片），或 2–30 秒 | `4` |
-| `ratio` | `16:9`、`9:16`、`4:3`、`3:4`、`1:1`、`adaptive` | `16:9` |
-| `audio` | 布林值 | `false` |
-| `prompt_extend` | 布林值 | `false` |
-
-- 支持文生影片、首帧、首尾帧、参考图＋参考音讯、参考影片。
-- 同一个请求只能用首尾帧模式**或**参考素材模式，不能混用。
-- 送 `aspect_ratio`、`generate_audio`、`watermark` 或 `media` 会回 `400 Extra inputs are not permitted`。`content` 会被丢掉，`input` 会被拆开并到顶层，都不要用。
-- 两个 spicy 模型跟 `wan-3-0-video*` 同一种扁平格式，栏位名规则相同。
-
-## MiniMax H3
-
-`minimax-h3` 用 `content[]` 写法：
-
-```
-curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
-  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: minimax-job-001" \
-  -d '{
-    "model": "minimax-h3",
-    "content": [{ "type": "text", "text": "a paper boat drifting on still water" }],
-    "resolution": "768P",
-    "duration": 6
-  }'
-# → 202 { "id": "cgt_..." }
-```
-
-- `resolution` 只有 `768P` 与 `2K` 两阶；送 `480p`、`720p`、`1080p`、`4k` 会对映到这两阶。
-- **不要送 `watermark`。** 不论 `false` 或 `"false"`，都会在建立时回 `400 invalid params, watermark is invalid (2013)`。
+Seedance 有[自己的页面](https://atptoken.ai/zh-cn/docs/seedance-2-0/)。其他家族已搬到各自的页面：[Kling](https://atptoken.ai/zh-cn/docs/kling/)、[Wan 与 HappyHorse](https://atptoken.ai/zh-cn/docs/wan/)（含 Wan 3.0 与 spicy）、[MiniMax H3](https://atptoken.ai/zh-cn/docs/minimax-h3/)。
 
 ## 计费
 
@@ -504,7 +213,7 @@ video_tokens = (in_dur + out_dur) × W × H × fps ÷ 1024
 - 403 — `permission_denied`：这个模型受控，项目不在白名单。换模型或请管理者授权。
 - 404 — 建立时回 `upstream returned 404`：模型暂时无法服务，换模型或稍后再试。轮询时回 404：任务不存在或不是你的。
 - 409 — 这把 `Idempotency-Key` 已用在另一个媒体介面；或想取消 `running` 的任务。
-- 422 — 请求外层或素材角色不是这个模型要的；或素材不能给这个模型用；或模型目前没有可用容量。
+- 422 — 请求外层或素材角色不是这个模型要的；或素材不能给这个模型用；或模型没有可用容量。
 - 429 — 限流。退避后重试。
 - 502 — 建立失败。可以重试（幂等保留会释放）。
 - 503 — 入列失败，或 `balance_check_unavailable`（**读不到余额，不是余额不足**；没有扣款）。依 `Retry-After` 重试。

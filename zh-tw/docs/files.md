@@ -22,7 +22,7 @@ curl https://api.atptoken.ai/v1/files \
 
 上傳**不需要指定 `model`**。這個專案允許清單裡支援檔案的模型都會拿到它，之後給哪個模型用都可以。
 
-Gateway 會把 `purpose` 和其他表單欄位原樣轉發給供應商，不補預設值。各供應商接受的值不同，常見的有 `assistants`、`user_data`、`file-extract`、`batch`；拒絕這次上傳的供應商就不會持有這個檔案。要在 chat 引用的檔案請用 `assistants`：有些供應商上傳時接受 `user_data`，之後的 chat 請求卻回 `404 Files [file-…] were not found`。
+Gateway 會把 `purpose` 和其他表單欄位原樣轉發給供應商，不補預設值。各供應商接受的值不同，常見的有 `assistants, user_data, file-extract, batch`；拒絕這次上傳的供應商就不會持有這個檔案。要在 chat 引用的檔案請用 `assistants`：有些供應商上傳時接受 `user_data`，之後的 chat 請求卻回 `404 Files [file-…] were not found`。
 
 ## 在 chat 裡引用
 
@@ -77,7 +77,9 @@ multipart/form-data 上傳，`file` part 必須帶 `Content-Type`。成功回 `2
 
 ## 在媒體任務中使用檔案
 
-媒體任務不能使用 `/v1/files` 上傳的檔案。`id` 不是 `asset://` 引用，媒體端點無法用 `id` 取檔，`GET /v1/files/{id}` 回傳的也是檔案內容，不是供應商能抓取的 URL。把 `an_<ulid>` 或 `https://api.atptoken.ai/v1/files/{id}` 放進 `image_url.url`，都會回 `400 The parameter content[1].image_url specified in the request is not valid`。請改傳下列其中一種：
+媒體任務不能使用 `/v1/files` 上傳的檔案。`id` 不是 `asset://` 引用，媒體端點無法用 `id` 取檔，`GET /v1/files/{id}` 回傳的也是檔案內容，不是供應商能抓取的 URL。
+
+把 `an_<ulid>` 或 `https://api.atptoken.ai/v1/files/{id}` 放進 `image_url.url`，都會回 `400 The parameter content[1].image_url specified in the request is not valid`。請改傳下列其中一種：
 
 | 輸入 | 適用端點 | 取得方式 |
 | --- | --- | --- |
@@ -100,7 +102,7 @@ multipart/form-data 上傳，`file` part 必須帶 `Content-Type`。成功回 `2
 
 - **保留時間：** `id` 的效期是 1 小時，到期時間見回應的 `expires_at`。Gateway 不留存位元組，過期後沒有備份，請重新上傳。
 - **大小：** 每個檔案上限 20 MB，圖片、文件、音訊都一樣。
-- **音訊格式：** `audio/wav`、`audio/mpeg`、`audio/mp4`、`audio/flac`、`audio/ogg`、`audio/webm`、`audio/opus`、`audio/aac`、`audio/x-m4a`、`audio/pcm`。
+- **音訊格式：** `audio/wav, audio/mpeg, audio/mp4, audio/flac, audio/ogg, audio/webm, audio/opus, audio/aac, audio/x-m4a, audio/pcm`。
 - **Gemini 模型：** 無法使用 `id`，請改用 `inline_data` 內嵌檔案。
 
 ## 下一步

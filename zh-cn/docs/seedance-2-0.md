@@ -65,8 +65,8 @@ Seedance 系列支持文生影片、图生影片、首帧与尾帧控制、参�
 | --- | --- | --- | --- |
 | `model` | 见上方「选模型」 | | 必填。 |
 | `content` | 文字加上可选媒体 parts | | 必填。 |
-| `resolution` | 依模型，见上方「选模型」 | `480p` | `480p` 适合低成本测试。`4k` 只有 `seedance-2-0`；`-fast`、`-mini` 最高 `720p`。 |
-| `ratio` | `16:9`、`9:16`、`4:3`、`3:4`、`1:1`、`21:9`、`adaptive` | `16:9` | 有首帧时的用法见下方。 |
+| `resolution` | 依模型，见上方「选模型」 | `480p` | `480p` 适合低成本测试。`4k` 只有 `seedance-2-0`；fast、mini 版最高 `720p`。 |
+| `ratio` | `16:9, 9:16, 4:3, 3:4, 1:1, 21:9, adaptive` | `16:9` | 有首帧时的用法见下方。 |
 | `duration` | 整数秒，见上方「选模型」 | `4` | 最便宜的功能测试可用 `4` 秒。`seedance-2-5` 可送 `-1`：交给模型用默认长度，有输入影片时通常跟著影片长度；依实际输出秒数计费。 |
 | `generate_audio` | `true`、`false` | `false` | 要求模型同时生成音轨。 |
 | `return_last_frame` | `true`、`false` | | 启用后，完成的任务会多带 `content.last_frame_url`。 |
@@ -92,7 +92,9 @@ Seedance 系列支持文生影片、图生影片、首帧与尾帧控制、参�
 
 > **素材名称最多 64 个字元**
 >
-> 在 `seedance-2-0`、`seedance-2-0-mini` 上登记素材时，`name` 超过 64 个字元，登记照样回 200，但 `assets/get` 会回失败（`InvalidParameter.Name`），建任务得到 `ATP_ASSET_FAILED`。这不是偶发，缩短 `name` 即可，不必改用公开网址。
+> 在 `seedance-2-0`、`seedance-2-0-mini` 上登记素材时，`name` 超过 64 个字元，登记照样回 200，但 `assets/get` 会回失败（`InvalidParameter.Name`），建任务得到 `ATP_ASSET_FAILED`。
+>
+> 这不是偶发，缩短 `name` 即可，不必改用公开网址。
 
 ### 真人照片
 
@@ -190,7 +192,9 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks/cgt_xxx \
   -H "Authorization: Bearer $ATP_API_KEY"
 ```
 
-持续轮询，直到 `status` 变成 `succeeded`、`failed`、`cancelled` 或 `expired`。成功时从 `content.video_url` 下载影片。这个网址 **24 小时**后失效：状态仍是 `succeeded`，但 `video_url` 变成 `null`、另有 `expired: true`。请在期限内存到自己的储存空间。
+持续轮询，直到 `status` 变成 `succeeded`、`failed`、`cancelled` 或 `expired`。成功时从 `content.video_url` 下载影片。
+
+这个网址 **24 小时**后失效：状态仍是 `succeeded`，但 `video_url` 变成 `null`、另有 `expired: true`。请在期限内存到自己的储存空间。
 
 ## 计费
 

@@ -1,0 +1,164 @@
+# Wan and HappyHorse video generation
+
+> Source: https://atptoken.ai/docs/wan/
+
+`POST /omni/media/v1/contents/generations/tasks`
+
+The create, poll, download, billing and error rules shared by every video model are on [Video generation](https://atptoken.ai/docs/media-video/).
+
+`wan-2-7-t2v` / `wan-2-7-i2v` and the HappyHorse text/image/reference models use the same endpoint and `content[]` shape; the notes below are the model-specific parts. **`happyhorse-1.0-video-edit` is the exception: it uses a different endpoint** (see below).
+
+| Model | Input | Duration | Billed resolution | Endpoint |
+| --- | --- | --- | --- | --- |
+| `wan-2-7-t2v` | text | 2–15 s | **always 1080P** (see caveat) | unified |
+| `wan-2-7-i2v` | text + 1 `first_frame` | 2–15 s | **always 1080P** (see caveat) | unified |
+| `happyhorse-1.1-t2v` | text | 3–15 s | 720p / 1080p as requested | unified |
+| `happyhorse-1.1-i2v` | text + 1 `first_frame` | 3–15 s | 720p / 1080p as requested | unified |
+| `happyhorse-1.1-r2v` | text + 1–9 `reference_image` | 3–15 s | 720p / 1080p as requested | unified |
+| `happyhorse-1.0-video-edit` | 1 source video (3–60 s) + up to 5 reference images | follows the source clip | 720P / 1080P as requested | **video-synthesis** |
+
+| Field | Values | Notes |
+| --- | --- | --- |
+| `resolution` | `720p`, `1080p` (lowercase) | only these two tiers |
+| `ratio` | `16:9` etc. | used together with `resolution` |
+| `duration` | whole seconds | ranges in the table above |
+| `watermark` | boolean | |
+| `seed` | integer | |
+| `audio_setting` | | `-video-edit` only |
+
+> **Some models may be temporarily unavailable**
+>
+> `wan-2-7-t2v`, `wan-2-7-i2v` and `happyhorse-1.1-t2v` can return `404 not_found_error — upstream returned 404` at create. The model is temporarily unavailable; the request is not wrong. No task is created and nothing is billed. For text-to-video, use `wan-2-7-video` (same `content[]` shape) or try again later.
+
+> **wan-2-7 renders 1080P regardless of the requested resolution**
+>
+> `wan-2-7-t2v` / `wan-2-7-i2v` return a 1080P clip even when the request says `720p`, and billing follows what was produced — so a 5-second clip costs the 1080P rate. Budget for 1080P, or use `happyhorse-1.1-*` when you need 720P pricing.
+
+> **HappyHorse accepts 720p and 1080p only**
+>
+> Sending `480p` is the same as sending nothing: the model uses its own default, rendering at roughly 1080P and billing at the 1080P rate. Send `720p` when you want 720P pricing.
+
+## Text-to-video
+
+```
+curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
+  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
+  -H "Idempotency-Key: hh-job-001" \
+  -d '{
+    "model": "happyhorse-1.1-t2v",
+    "content": [{ "type": "text", "text": "a horse galloping across a green field" }],
+    "resolution": "720p", "ratio": "16:9", "duration": 5,
+    "watermark": false
+  }'
+# → 202 { "id": "cgt_..." }
+```
+
+## Image-to-video
+
+Add an image block with `role: "first_frame"`:
+
+```
+"content": [
+  { "type": "text", "text": "the subject turns slowly toward the camera" },
+  { "type": "image_url", "image_url": { "url": "https://example.com/first.jpg" }, "role": "first_frame" }
+]
+```
+
+## Reference-to-video
+
+`happyhorse-1.1-r2v` takes 1 to 9 reference images, each with `role: "reference_image"`. Refer to them in the prompt as `[Image 1]`, `[Image 2]`, …:
+
+```
+"content": [
+  { "type": "text", "text": "[Image 1] walks into the room shown in [Image 2]" },
+  { "type": "image_url", "image_url": { "url": "https://example.com/person.jpg" }, "role": "reference_image" },
+  { "type": "image_url", "image_url": { "url": "https://example.com/room.jpg" }, "role": "reference_image" }
+]
+```
+
+## Video edit
+
+For `happyhorse-1.0-video-edit`, **use the video-synthesis endpoint, not the unified one.** On the unified endpoint, create returns `400` with a message telling you to use this endpoint and put the video in `input.media[]`. After creating, poll `GET /omni/media/v1/tasks/{id}`:
+
+```
+curl https://api.atptoken.ai/omni/media/v1/services/aigc/video-generation/video-synthesis \
+  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
+  -H "Idempotency-Key: my-stable-key-123" \
+  -d '{
+    "model": "happyhorse-1.0-video-edit",
+    "input": {
+      "prompt": "replace the background with a snowy street",
+      "media": [
+        { "type": "video",           "url": "https://example.com/source.mp4" },
+        { "type": "reference_image", "url": "https://example.com/style.jpg" }
+      ]
+    },
+    "parameters": { "resolution": "720P", "watermark": false }
+  }'
+# → 202 { "output": { "task_id": "cgt_...", "task_status": "PENDING" } }
+
+curl https://api.atptoken.ai/omni/media/v1/tasks/cgt_... -H "Authorization: Bearer atp-..."
+# → { "output": { "task_status": "SUCCEEDED", "video_url": "https://media.atptoken.ai/v/..." }, "usage": { … } }
+```
+
+- `input.media[].type` accepts only `video` and `reference_image`, and the URL field is `url` (not `video_url`).
+- **A wrong body still gets `202` at create.** The error only shows when polling, as `InvalidParameter`, for example `InvalidParameter: Field required: input.media`. A successful create does not mean the body is right.
+- The source video and every reference image must be directly downloadable without auth; if any one cannot be fetched, the task ends `FAILED` with `Failed to download …` and is not billed.
+- This endpoint returns its own shape (`output.task_status`, `output.video_url`); after expiry it reports `SUCCEEDED` with `video_url: null`. Output length follows the source clip, not `parameters.duration`.
+- This model can also return `404 not_found_error — upstream returned 404` at create: temporarily unavailable, not billed.
+- Access, balance and billing rules are identical to the unified endpoint.
+
+## Other model notes
+
+- **Watermark**: HappyHorse has the watermark **on by default** — pass `watermark: false` to disable it. Wan 2.7 defaults to off.
+- **Ratio**: HappyHorse also accepts `4:5`, `5:4`, `9:21`, `21:9` on top of the shared list.
+- **Prompt length**: 5,000 characters (2,500 Chinese characters on HappyHorse).
+- These models do not support `generate_audio` yet.
+
+## Wan 3.0 and spicy: flat requests
+
+`wan-3-0-video, wan-3-0-video-pro, wan-3-0-video-prime, wan-2-2-i2v-spicy` and `wan-2-7-i2v-spicy` **do not take `content[]`**; `prompt` and media go at the top level. A `content` array is dropped, and a body left empty returns `missing_prompt_or_image`.
+
+```
+curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
+  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
+  -H "Idempotency-Key: wan3-job-001" \
+  -d '{
+    "model": "wan-3-0-video",
+    "prompt": "a paper boat drifting on still water",
+    "first_frame": "https://example.com/first-frame.png",
+    "resolution": "480P",
+    "ratio": "16:9",
+    "duration": 4,
+    "audio": false,
+    "prompt_extend": false
+  }'
+# → 202 { "id": "cgt_..." }
+```
+
+**The two easiest mistakes: the audio field is `audio`, not `generate_audio`, and `resolution` is uppercase.**
+
+| Field | Values | Default |
+| --- | --- | --- |
+| `prompt` | string | required |
+| `first_frame`, `last_frame` | image URL | frame mode |
+| `reference_images` | up to 10 URLs | reference mode |
+| `reference_videos`, `reference_audios` | up to 5 URLs each | reference mode |
+| `resolution` | `480P, 720P, 1080P`; `-pro` also `2K, 4K` | `480P` |
+| `duration` | `-1` (model default length, usually following the input video), or 2–30 s | `4` |
+| `ratio` | `16:9, 9:16, 4:3, 3:4, 1:1, adaptive` | `16:9` |
+| `audio` | boolean | `false` |
+| `prompt_extend` | boolean | `false` |
+
+- Supports text-to-video, first frame, first and last frame, reference image plus reference audio, and reference video.
+- A request uses frame mode **or** reference mode, never both.
+- Sending `aspect_ratio`, `generate_audio`, `watermark` or `media` returns `400 Extra inputs are not permitted`.
+
+  `content` is dropped and `input` is flattened into the top level; use neither.
+- The two spicy models use the same flat shape and field-name rules as `wan-3-0-video*`.
+
+## Next steps
+
+- [Video generation](https://atptoken.ai/docs/media-video/) — Create, poll, download, billing and errors for every video model.
+- [Seedance](https://atptoken.ai/docs/seedance-2-0/) — The Seedance family.
+- [Model discovery](https://atptoken.ai/docs/models/) — List the models this key can use.

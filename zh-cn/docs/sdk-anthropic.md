@@ -12,7 +12,9 @@
 | 验证 | `x-api-key: atp-…`（SDK 默认；`Authorization: Bearer` 也可以） |
 | 模型 | 项目允许、在 `/v1/messages` 服务的模型——从 GET /v1/project/models 找 |
 
-不要去 `GET /v1/models` 找 Claude 模型：那是 OpenAI 的清单端点，多数 `claude-*` 不在上面。SDK 的 `models.list()` 打的也是 `/v1/models`，所以不会报错，只会少东西。Anthropic 没有自己的清单端点；完整清单请打 `GET /v1/project/models`。拿不在 `/v1/messages` 服务的模型来打，会回 `422`，消息会指名正确的入口。
+不要去 `GET /v1/models` 找 Claude 模型：那是 OpenAI 的清单端点，多数 `claude-*` 不在上面。SDK 的 `models.list()` 打的也是 `/v1/models`，所以不会报错，只会少东西。Anthropic 没有自己的清单端点；完整清单请打 `GET /v1/project/models`。
+
+拿不在 `/v1/messages` 服务的模型来打，会回 `422`，消息会指名正确的入口。
 
 ## 送出第一个请求
 

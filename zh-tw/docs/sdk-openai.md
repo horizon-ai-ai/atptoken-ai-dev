@@ -28,7 +28,13 @@ print(r.choices[0].message.content)
 
 ## 串流，以及與 OpenAI 的差異
 
-設 `stream=True` 即可 SSE 串流——見 [OpenAI SSE](https://atptoken.ai/zh-tw/docs/sse-openai/)。request 與 response body 就是 OpenAI 的原樣。跟直接呼叫 OpenAI 的差別是：base URL、`atp-` 金鑰、未在你專案啟用的模型會回 `403`（不收費），以及 `stream` 的預設值——`/v1/chat/completions` 預設是 `true`（OpenAI 官方是 `false`），`/v1/responses` 預設是 `false`。程式在兩者之間搬動，串流行為會靜默反過來，所以 `stream` 一定要明確送。完整端點規格：[/v1/chat/completions](https://atptoken.ai/zh-tw/docs/chat/)。
+設 `stream=True` 即可 SSE 串流——見 [OpenAI SSE](https://atptoken.ai/zh-tw/docs/sse-openai/)。request 與 response body 就是 OpenAI 的原樣。
+
+跟直接呼叫 OpenAI 的差別是：base URL、`atp-` 金鑰，以及未在你專案啟用的模型會回 `403`（不收費）。
+
+`stream` 的預設值也不同：`/v1/chat/completions` 預設是 `true`（OpenAI 官方是 `false`），`/v1/responses` 預設是 `false`。
+
+程式在兩者之間搬動，串流行為會靜默反過來，所以 `stream` 一定要明確送。完整端點規格：[/v1/chat/completions](https://atptoken.ai/zh-tw/docs/chat/)。
 
 ## 下一步
 

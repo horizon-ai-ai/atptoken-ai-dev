@@ -22,7 +22,9 @@ curl https://api.atptoken.ai/v1/files \
 
 An upload **takes no `model`**. Every file-capable model on this project's allow-list receives it, so you can use it with any of them later.
 
-The Gateway forwards `purpose` and any other form fields to the providers as sent, and adds no default. Accepted values differ by provider — common ones are `assistants`, `user_data`, `file-extract` and `batch` — and a provider that refuses the upload does not hold the file. Use `assistants` for a file you will reference in chat: some providers accept `user_data` at upload, then answer the chat request with `404 Files [file-…] were not found`.
+The Gateway forwards `purpose` and any other form fields to the providers as sent, and adds no default. Accepted values differ by provider — common ones are `assistants`, `user_data`, `file-extract` and `batch` — and a provider that refuses the upload does not hold the file.
+
+Use `assistants` for a file you will reference in chat: some providers accept `user_data` at upload, then answer the chat request with `404 Files [file-…] were not found`.
 
 ## Reference it in chat
 
@@ -77,7 +79,9 @@ Starting from `/upload/v1/files` also works; the step-two URL keeps the version 
 
 ## Use files in media tasks
 
-Media tasks cannot use a `/v1/files` upload. The `id` is not an `asset://` reference, the media endpoints cannot fetch a file by `id`, and `GET /v1/files/{id}` returns the file's bytes rather than a URL a provider can fetch. Putting an `an_<ulid>` or `https://api.atptoken.ai/v1/files/{id}` in `image_url.url` returns `400 The parameter content[1].image_url specified in the request is not valid`. Pass one of these instead:
+Media tasks cannot use a `/v1/files` upload. The `id` is not an `asset://` reference, the media endpoints cannot fetch a file by `id`, and `GET /v1/files/{id}` returns the file's bytes rather than a URL a provider can fetch.
+
+Putting an `an_<ulid>` or `https://api.atptoken.ai/v1/files/{id}` in `image_url.url` returns `400 The parameter content[1].image_url specified in the request is not valid`. Pass one of these instead:
 
 | Input | Accepted by | How to get it |
 | --- | --- | --- |
@@ -100,7 +104,7 @@ A refused upload returns `502` with a message that starts `no provider accepted 
 
 - **Lifetime:** an `id` lasts one hour; the response gives the time in `expires_at`. The Gateway keeps no bytes, so there is nothing to recover after that — upload the file again.
 - **Size:** 20 MB per file, for images, documents and audio alike.
-- **Audio formats:** `audio/wav`, `audio/mpeg`, `audio/mp4`, `audio/flac`, `audio/ogg`, `audio/webm`, `audio/opus`, `audio/aac`, `audio/x-m4a`, `audio/pcm`.
+- **Audio formats:** `audio/wav, audio/mpeg, audio/mp4, audio/flac, audio/ogg, audio/webm, audio/opus, audio/aac, audio/x-m4a, audio/pcm`.
 - **Gemini models:** these cannot use an `id`. Send the file inline with `inline_data`.
 
 ## Next steps

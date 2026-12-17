@@ -1,8 +1,8 @@
-# 媒體模型（preview）
+# 媒體模型
 
 > Source: https://atptoken.ai/zh-tw/docs/media/
 
-除了文字之外，目錄還包含**圖像、影片、語音（text-to-speech）與 embedding** 模型。它們與文字模型共用同一套帳號、點數與專案（project）控管，但每種模態有自己的計費單位，不是 input + output tokens。模型與定價見[價格頁](https://atptoken.ai/zh-tw/pricing/)。
+除了文字之外，目錄還包含**圖像、影片、語音（text-to-speech）、embedding、決策（TypeSafe）與提示詞** 模型。它們與文字模型共用同一套帳號、點數與專案（project）控管，但每種模態有自己的計費單位，不是 input + output tokens。模型與定價見[價格頁](https://atptoken.ai/zh-tw/pricing/)。
 
 > **Preview 狀態**
 >
@@ -68,6 +68,14 @@ Seedance 的參數與範例見 [Seedance](https://atptoken.ai/zh-tw/docs/seedanc
 
 TTS 是非同步任務，結果在 `audio_url`。按輸入文字的**字元數**計費，不是 token。價格將於正式上線時公布。
 
+## 決策（TypeSafe）
+
+決策是同步的一步呼叫（`POST /typesafe/v1/systemone`）：針對一段文字提出有型別的問題，回傳帶機率的答案。只按 **input tokens** 計費——沒有 output 計量。請求格式與模型見 [/typesafe/v1/systemone](https://atptoken.ai/zh-tw/docs/decision/)；官方 SDK 見 [TypeSafe SDK](https://atptoken.ai/zh-tw/docs/sdk-typesafe/)。
+
+## 提示詞生成
+
+提示詞生成把一段簡短的場景描述轉成可以餵給圖像或影片模型的 prompt。它和上面的媒體介面一樣是非同步任務：在 `/omni/media/v1/prompts/generations/tasks` 建立（任務 id `prm_…`）、輪詢，結果在 `generated_prompt`。**每個成功交付的任務計一次呼叫**；失敗的任務不計費。範例模型：`zimage-1.0-pro-prompt`、`berry-0.2-pro-prompt`。見[提示詞生成](https://atptoken.ai/zh-tw/docs/prompt/)。
+
 ## Embeddings
 
 Embedding 是同步的一步呼叫（`POST /v1/embeddings`），只按 **input tokens** 計費——沒有 output 計量。費率見[價格頁](https://atptoken.ai/zh-tw/pricing/)；請求格式與模型見[向量](https://atptoken.ai/zh-tw/docs/embeddings/)。
@@ -78,3 +86,5 @@ Embedding 是同步的一步呼叫（`POST /v1/embeddings`），只按 **input t
 - [影片生成](https://atptoken.ai/zh-tw/docs/media-video/) — 建立影片任務並輪詢結果。
 - [圖像生成](https://atptoken.ai/zh-tw/docs/media-image/) — 用 prompt 生成圖片。
 - [語音生成 (TTS)](https://atptoken.ai/zh-tw/docs/media-audio/) — 把文字轉成語音。
+- [/typesafe/v1/systemone](https://atptoken.ai/zh-tw/docs/decision/) — 有型別的問題與機率答案。
+- [提示詞生成](https://atptoken.ai/zh-tw/docs/prompt/) — 把場景描述轉成生成用的 prompt。

@@ -10,7 +10,9 @@ Create a project API key in the console. It starts with `atp-` and inherits its 
 
 ## 2. Swap the base URL and key
 
-Point the OpenAI SDK at the Gateway and use the `atp-` key. Messages and tools are unchanged. Streaming is the one catch: on `/v1/chat/completions` `stream` defaults to `true`, the opposite of OpenAI's API, so a call that leaves it out gets SSE instead of JSON. Send `stream` explicitly on every call (on `/v1/responses` it defaults to `false`).
+Point the OpenAI SDK at the Gateway and use the `atp-` key. Messages and tools are unchanged. Streaming is the one catch: on `/v1/chat/completions` `stream` defaults to `true`, the opposite of OpenAI's API, so a call that leaves it out gets SSE instead of JSON.
+
+Send `stream` explicitly on every call (on `/v1/responses` it defaults to `false`).
 
 ```
 from openai import OpenAI

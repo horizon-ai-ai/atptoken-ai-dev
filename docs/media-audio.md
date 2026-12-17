@@ -66,7 +66,9 @@ curl https://api.atptoken.ai/omni/media/v1/audio/generations/tasks/aud_... \
 
 - Statuses: `queued`, `running`, `succeeded`, `failed`, `expired`, `cancelled`. The last four are terminal — **exit the loop on all four**.
 - **The result is the top-level `audio_url`** — not `content.audio_url`, and not `data[].url`.
-- **`succeeded` does not guarantee a file.** After 24 hours the status is still `succeeded`, but `audio_url` becomes `null` and `expired: true` appears. After checking `succeeded`, check that `audio_url` is not `null`.
+- **`succeeded` does not guarantee a file.** After 24 hours the status is still `succeeded`, but `audio_url` becomes `null` and `expired: true` appears.
+
+  After checking `succeeded`, check that `audio_url` is not `null`.
 - A `failed` task carries `error: { code, message }`.
 - A task is visible as soon as it's created; a task that doesn't exist or isn't your project's returns `404`.
 

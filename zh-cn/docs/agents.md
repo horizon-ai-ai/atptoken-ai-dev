@@ -111,7 +111,9 @@ providers:
 ATP_API_KEY=atp-...
 ```
 
-`discover_models` 默认开启，所以 `hermes model` 会直接从 `GET /v1/models` 读型录，不用自己列模型。这份清单只有 OpenAI 格式的 chat 模型，也就是 `transport: chat_completions` 能呼叫的那些。想改走 Anthropic 格式就把 `transport` 换成 `anthropic_messages`；多数 `claude-*` 不会出现在自动读到的清单里，请从 `GET /v1/project/models` 找 id、手动填。
+`discover_models` 默认开启，所以 `hermes model` 会直接从 `GET /v1/models` 读型录，不用自己列模型。这份清单只有 OpenAI 格式的 chat 模型，也就是 `transport: chat_completions` 能呼叫的那些。想改走 Anthropic 格式就把 `transport` 换成 `anthropic_messages`；
+
+多数 `claude-*` 不会出现在自动读到的清单里，请从 `GET /v1/project/models` 找 id、手动填。
 
 有两件事要留意。Hermes 同时还接受旧版的 `custom_providers:` 清单，跟新的 `providers:` 并存时，模型选单与实际执行可能读到不同来源——只留 `providers:` 就好。另外 `${VAR}` 代换失败不会报错，变数名打错只会留下原字串加一则警告，很难查。
 

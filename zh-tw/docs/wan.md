@@ -1,0 +1,164 @@
+# Wan 與 HappyHorse 影片生成
+
+> Source: https://atptoken.ai/zh-tw/docs/wan/
+
+`POST /omni/media/v1/contents/generations/tasks`
+
+所有影片模型共用的建立、輪詢、下載、計費與錯誤規則見[影片生成](https://atptoken.ai/zh-tw/docs/media-video/)。
+
+`wan-2-7-t2v`／`wan-2-7-i2v` 與 HappyHorse 的文生／圖生／參考圖模型用同一個端點與 `content[]` 寫法，以下只列各模型特有之處。**`happyhorse-1.0-video-edit` 是例外：它用另一個端點**（見下）。
+
+| 模型 | 輸入 | 時長 | 計費解析度 | 端點 |
+| --- | --- | --- | --- | --- |
+| `wan-2-7-t2v` | 文字 | 2–15 秒 | **一律 1080P**（見注意事項） | 統一 |
+| `wan-2-7-i2v` | 文字 + 1 張 `first_frame` | 2–15 秒 | **一律 1080P**（見注意事項） | 統一 |
+| `happyhorse-1.1-t2v` | 文字 | 3–15 秒 | 依請求 720p／1080p | 統一 |
+| `happyhorse-1.1-i2v` | 文字 + 1 張 `first_frame` | 3–15 秒 | 依請求 720p／1080p | 統一 |
+| `happyhorse-1.1-r2v` | 文字 + 1–9 張 `reference_image` | 3–15 秒 | 依請求 720p／1080p | 統一 |
+| `happyhorse-1.0-video-edit` | 1 支來源影片（3–60 秒）+ 最多 5 張參考圖 | 依來源影片長度 | 依請求 720P／1080P | **video-synthesis** |
+
+| 欄位 | 可用值 | 說明 |
+| --- | --- | --- |
+| `resolution` | `720p`、`1080p`（小寫） | 只有這兩階 |
+| `ratio` | `16:9` 等 | 與 `resolution` 搭配使用 |
+| `duration` | 整數秒 | 範圍見上表 |
+| `watermark` | 布林值 | |
+| `seed` | 整數 | |
+| `audio_setting` | | 只有 `-video-edit` |
+
+> **有些模型可能暫時無法服務**
+>
+> `wan-2-7-t2v`、`wan-2-7-i2v`、`happyhorse-1.1-t2v` 可能在建立時就回 `404 not_found_error — upstream returned 404`。這是模型暫時無法服務，不是寫錯；不會建立任務，也不收費。要文字生影片可改用 `wan-2-7-video`（同樣的 `content[]` 寫法），或稍後再試。
+
+> **wan-2-7 不論請求解析度皆輸出 1080P**
+>
+> `wan-2-7-t2v`／`wan-2-7-i2v` 即使請求 `720p` 仍回傳 1080P 影片，且計費依實際產出計算——5 秒影片會以 1080P 費率計價。請以 1080P 估算預算；若需要 720P 價位請改用 `happyhorse-1.1-*`。
+
+> **HappyHorse 只支援 720p 與 1080p**
+>
+> 送 `480p` 等於沒送，會用模型自己的預設：約 1080P 產出、按 1080P 費率計費。需要 720P 價位請明確送 `720p`。
+
+## 文生影片
+
+```
+curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
+  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
+  -H "Idempotency-Key: hh-job-001" \
+  -d '{
+    "model": "happyhorse-1.1-t2v",
+    "content": [{ "type": "text", "text": "a horse galloping across a green field" }],
+    "resolution": "720p", "ratio": "16:9", "duration": 5,
+    "watermark": false
+  }'
+# → 202 { "id": "cgt_..." }
+```
+
+## 圖生影片
+
+加一個 `role: "first_frame"` 的圖片區塊：
+
+```
+"content": [
+  { "type": "text", "text": "the subject turns slowly toward the camera" },
+  { "type": "image_url", "image_url": { "url": "https://example.com/first.jpg" }, "role": "first_frame" }
+]
+```
+
+## 參考圖生影片
+
+`happyhorse-1.1-r2v` 接受 1 至 9 張參考圖，每張帶 `role: "reference_image"`，在 prompt 中以 `[Image 1]`、`[Image 2]` 指代：
+
+```
+"content": [
+  { "type": "text", "text": "[Image 1] walks into the room shown in [Image 2]" },
+  { "type": "image_url", "image_url": { "url": "https://example.com/person.jpg" }, "role": "reference_image" },
+  { "type": "image_url", "image_url": { "url": "https://example.com/room.jpg" }, "role": "reference_image" }
+]
+```
+
+## 影片編輯
+
+`happyhorse-1.0-video-edit` **要用 video-synthesis 端點，不是統一端點。** 送到統一端點會在建立時回 `400`，訊息要你改用這個端點、把影片放在 `input.media[]`。建立後輪詢 `GET /omni/media/v1/tasks/{id}`：
+
+```
+curl https://api.atptoken.ai/omni/media/v1/services/aigc/video-generation/video-synthesis \
+  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
+  -H "Idempotency-Key: my-stable-key-123" \
+  -d '{
+    "model": "happyhorse-1.0-video-edit",
+    "input": {
+      "prompt": "replace the background with a snowy street",
+      "media": [
+        { "type": "video",           "url": "https://example.com/source.mp4" },
+        { "type": "reference_image", "url": "https://example.com/style.jpg" }
+      ]
+    },
+    "parameters": { "resolution": "720P", "watermark": false }
+  }'
+# → 202 { "output": { "task_id": "cgt_...", "task_status": "PENDING" } }
+
+curl https://api.atptoken.ai/omni/media/v1/tasks/cgt_... -H "Authorization: Bearer atp-..."
+# → { "output": { "task_status": "SUCCEEDED", "video_url": "https://media.atptoken.ai/v/..." }, "usage": { … } }
+```
+
+- `input.media[].type` 只接受 `video` 與 `reference_image`，網址欄位名為 `url`（不是 `video_url`）。
+- **寫錯時建立仍回 `202`**，錯誤要等輪詢才以 `InvalidParameter` 出現，例如 `InvalidParameter: Field required: input.media`。建立成功不代表內容正確。
+- 來源影片與每一張參考圖都必須能免登入直接下載；任一個抓不到時任務會以 `FAILED`＋`Failed to download …` 結束且不計費。
+- 這個端點回自己的格式（`output.task_status`、`output.video_url`）；過期後是 `SUCCEEDED` + `video_url: null`。輸出長度依來源影片，不是 `parameters.duration`。
+- 這個模型也可能在建立時回 `404 not_found_error — upstream returned 404`，意思同上：暫時無法服務，不收費。
+- 權限、餘額與計費規則跟統一端點完全相同。
+
+## 其他模型特性
+
+- **浮水印**：HappyHorse 浮水印**預設開啟**——需傳 `watermark: false` 關閉；Wan 2.7 預設關閉。
+- **畫面比例**：HappyHorse 在共用清單之外另支援 `4:5`、`5:4`、`9:21`、`21:9`。
+- **Prompt 長度**：5,000 字元（HappyHorse 中文 2,500 字）。
+- 這些模型尚未支援 `generate_audio`。
+
+## Wan 3.0 與 spicy：扁平請求
+
+`wan-3-0-video, wan-3-0-video-pro, wan-3-0-video-prime, wan-2-2-i2v-spicy, wan-2-7-i2v-spicy` **不吃 `content[]`**，`prompt` 和素材都放在頂層。`content` 陣列會被丟掉；丟掉後內容變空，會回 `missing_prompt_or_image`。
+
+```
+curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
+  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
+  -H "Idempotency-Key: wan3-job-001" \
+  -d '{
+    "model": "wan-3-0-video",
+    "prompt": "a paper boat drifting on still water",
+    "first_frame": "https://example.com/first-frame.png",
+    "resolution": "480P",
+    "ratio": "16:9",
+    "duration": 4,
+    "audio": false,
+    "prompt_extend": false
+  }'
+# → 202 { "id": "cgt_..." }
+```
+
+**最容易寫錯的兩處：音訊欄位叫 `audio`，不是 `generate_audio`；`resolution` 要大寫。**
+
+| 欄位 | 可用值 | 預設 |
+| --- | --- | --- |
+| `prompt` | 字串 | 必填 |
+| `first_frame`、`last_frame` | 圖片 URL | 首尾幀模式 |
+| `reference_images` | 最多 10 個 URL | 參考素材模式 |
+| `reference_videos`、`reference_audios` | 各最多 5 個 URL | 參考素材模式 |
+| `resolution` | `480P, 720P, 1080P`；`-pro` 另有 `2K, 4K` | `480P` |
+| `duration` | `-1`（用模型預設長度，有輸入影片時通常跟著影片），或 2–30 秒 | `4` |
+| `ratio` | `16:9, 9:16, 4:3, 3:4, 1:1, adaptive` | `16:9` |
+| `audio` | 布林值 | `false` |
+| `prompt_extend` | 布林值 | `false` |
+
+- 支援文生影片、首幀、首尾幀、參考圖＋參考音訊、參考影片。
+- 同一個請求只能用首尾幀模式**或**參考素材模式，不能混用。
+- 送 `aspect_ratio`、`generate_audio`、`watermark` 或 `media` 會回 `400 Extra inputs are not permitted`。
+
+  `content` 會被丟掉，`input` 會被拆開併到頂層，都不要用。
+- 兩個 spicy 模型跟 `wan-3-0-video*` 同一種扁平格式，欄位名規則相同。
+
+## 下一步
+
+- [影片生成](https://atptoken.ai/zh-tw/docs/media-video/) — 所有影片模型的建立、輪詢、下載、計費與錯誤。
+- [Seedance](https://atptoken.ai/zh-tw/docs/seedance-2-0/) — Seedance 家族。
+- [模型查詢](https://atptoken.ai/zh-tw/docs/models/) — 列出這把金鑰能用的模型。

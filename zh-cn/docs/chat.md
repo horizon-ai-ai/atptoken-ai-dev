@@ -57,7 +57,7 @@ console.log(r.choices[0].message.content);
 | Field | Type | Description |
 |---|---|---|
 | model | string · 必填 | 来自 GET /v1/models 的模型 ID。 |
-| messages | array · 必填 | 对话消息，每则为 { role, content }。`role` 可用 `system`、`developer`、`user`、`assistant`、`tool`。`content` 可以是字串，或 part 阵列（`text`、`image_url`、`input_audio`）。 |
+| messages | array · 必填 | 对话消息，每则为 { role, content }。`role` 可用 `system, developer, user, assistant, tool`。`content` 可以是字串，或 part 阵列（`text`、`image_url`、`input_audio`）。 |
 | max_completion_tokens | integer | 最大输出 token 数。`max_tokens` 是旧名，仍可用。reasoning 模型的思考也吃这个额度——设太低会拿到内容为空的 `200`（见[错误](https://atptoken.ai/zh-cn/docs/errors/)）。 |
 | stream | boolean | 这个端点默认 `true`。送 `false` 会拿到一个 JSON。 |
 | stream_options | object | 例如在串流结尾带 usage。见 [Server-Sent Events](https://atptoken.ai/zh-cn/docs/sse-openai/)。 |

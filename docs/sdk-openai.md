@@ -28,7 +28,13 @@ print(r.choices[0].message.content)
 
 ## Streaming and differences from OpenAI
 
-Set `stream=True` for SSE streaming — see [OpenAI SSE](https://atptoken.ai/docs/sse-openai/). The request and response bodies are exactly OpenAI's. The differences from calling OpenAI directly are the base URL, the `atp-` key, that a model not enabled for your project returns `403` (not billed), and the `stream` default: on `/v1/chat/completions` it is `true` (OpenAI's is `false`), while on `/v1/responses` it is `false`. Moving code between the two flips streaming silently, so always send `stream` explicitly. Full endpoint reference: [/v1/chat/completions](https://atptoken.ai/docs/chat/).
+Set `stream=True` for SSE streaming — see [OpenAI SSE](https://atptoken.ai/docs/sse-openai/). The request and response bodies are exactly OpenAI's.
+
+The differences from calling OpenAI directly are the base URL, the `atp-` key, and that a model not enabled for your project returns `403` (not billed).
+
+The `stream` default also differs: on `/v1/chat/completions` it is `true` (OpenAI's is `false`), while on `/v1/responses` it is `false`.
+
+Moving code between the two flips streaming silently, so always send `stream` explicitly. Full endpoint reference: [/v1/chat/completions](https://atptoken.ai/docs/chat/).
 
 ## Next steps
 

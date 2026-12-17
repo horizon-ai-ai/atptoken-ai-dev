@@ -12,7 +12,9 @@ Use the official Anthropic SDK unchanged. Set the base URL to the Gateway (no `/
 | Auth | `x-api-key: atp-…` (SDK default; `Authorization: Bearer` also works) |
 | Model | a model your project allows on `/v1/messages` — find it in GET /v1/project/models |
 
-Don't look for Claude models in `GET /v1/models`: that is OpenAI's list endpoint, and most `claude-*` models are not on it. The SDK's `models.list()` also calls `/v1/models`, so it doesn't fail — it just comes back short. Anthropic has no list endpoint of its own; for the complete list call `GET /v1/project/models`. Call a model that isn't served on `/v1/messages` and you get `422` naming the right entrypoint.
+Don't look for Claude models in `GET /v1/models`: that is OpenAI's list endpoint, and most `claude-*` models are not on it. The SDK's `models.list()` also calls `/v1/models`, so it doesn't fail — it just comes back short. Anthropic has no list endpoint of its own; for the complete list call `GET /v1/project/models`.
+
+Call a model that isn't served on `/v1/messages` and you get `422` naming the right entrypoint.
 
 ## Send a first request
 

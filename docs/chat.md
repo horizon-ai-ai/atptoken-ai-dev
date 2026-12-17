@@ -57,7 +57,7 @@ Only `model` and `messages` are required. The table lists the common optional fi
 | Field | Type | Description |
 |---|---|---|
 | model | string · required | A model id from GET /v1/models. |
-| messages | array · required | Chat messages, each { role, content }. `role` is `system`, `developer`, `user`, `assistant` or `tool`. `content` is a string or an array of parts (`text`, `image_url`, `input_audio`). |
+| messages | array · required | Chat messages, each { role, content }. `role` is one of `system, developer, user, assistant, tool`. `content` is a string or an array of parts (`text`, `image_url`, `input_audio`). |
 | max_completion_tokens | integer | Max output tokens. `max_tokens` is the older name and still works. Reasoning models spend their thinking inside this budget — set it too low and you get a `200` with empty content (see [Errors](https://atptoken.ai/docs/errors/)). |
 | stream | boolean | Defaults to `true` on this endpoint. `false` returns one JSON object. |
 | stream_options | object | For example, usage at the end of the stream. See [Server-Sent Events](https://atptoken.ai/docs/sse-openai/). |

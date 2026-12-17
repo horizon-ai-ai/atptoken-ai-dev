@@ -27,7 +27,7 @@ If unsure, use `seedance-2-0`. First find the model's family: **the family decid
 | --- | --- | --- |
 | Seedance | `seedance-2-0`, `seedance-2-0-fast`, `seedance-2-0-mini`, `seedance-2-5` | `content[]`; see [Seedance](https://atptoken.ai/docs/seedance-2-0/) |
 | Kling | `kling-o3-*`, `kling-v3-*` | `content[]`; except `-v2v` and `-video-edit`, which use `input` |
-| Wan 2.7, HappyHorse | `wan-2-7-t2v`, `wan-2-7-i2v`, `wan-2-7-video`, `happyhorse-1.1-t2v` / `-i2v` / `-r2v` | `content[]` |
+| Wan 2.7, HappyHorse | `wan-2-7-t2v, wan-2-7-i2v, wan-2-7-video, happyhorse-1.1-t2v` / `-i2v` / `-r2v` | `content[]` |
 | HappyHorse video edit | `happyhorse-1.0-video-edit` | a separate endpoint, `input.media[]` |
 | MiniMax | `minimax-h3` | `content[]` |
 | Wan 3.0, spicy | `wan-3-0-video`, `wan-3-0-video-pro`, `wan-3-0-video-prime`, `wan-2-2-i2v-spicy`, `wan-2-7-i2v-spicy` | **flat**: `prompt` and media at the top level |
@@ -66,7 +66,7 @@ Only `model` and `content` are required (`model` and `prompt` for the flat famil
 | model | string · Req | model ID |
 | content | array · Req | text and media blocks (see below) |
 | resolution | string | `480p` `720p` `1080p` `4k` `768P` `2K`; some models take uppercase only |
-| ratio | string | `16:9` `9:16` `4:3` `3:4` `1:1` `21:9` `adaptive` (alias `aspect_ratio`, which some models reject) |
+| ratio | string | `16:9 9:16 4:3 3:4 1:1 21:9 adaptive` (alias `aspect_ratio`, which some models reject) |
 | duration | integer | seconds (mutually exclusive with `frames`) |
 | frames | integer | frame count (alt to `duration`) |
 | generate_audio | boolean | generate a soundtrack (alias `add_audio`); some models call it `audio` or `sound` |
@@ -103,7 +103,9 @@ The flat family is the opposite: extra fields are rejected with `400 Extra input
 | base64 | Also accepted. |
 | `asset://…` (`AssetUri` from the asset API) | Pass it exactly as returned. Some models require this; see below. |
 
-**`/v1/files` uploads cannot be used as media.** The `an_…` id it returns is a chat file id; in `image_url.url` it returns `400 The parameter content[1].image_url specified in the request is not valid`, and `https://api.atptoken.ai/v1/files/{id}` returns `400` too. Host the file at a public `https://` URL, or register it as an asset.
+**`/v1/files` uploads cannot be used as media.** The `an_…` id it returns is a chat file id; in `image_url.url` it returns `400 The parameter content[1].image_url specified in the request is not valid`, and `https://api.atptoken.ai/v1/files/{id}` returns `400` too.
+
+Host the file at a public `https://` URL, or register it as an asset.
 
 The image endpoint does not support `asset://` references; it fails at generation time with `provider_error / generation_failed`.
 
@@ -181,302 +183,9 @@ A loop that only waits for `succeeded` spins forever on `failed`; stop on all fo
 
 For the last frame, send `return_last_frame: true` at create; the result carries `content.last_frame_url`.
 
-## Kling video models
+## Model-specific requests
 
-Kling uses the same endpoint as Seedance. **The model name, not a parameter, decides the operation and quality**: `standard` renders 720p and `pro` renders 1080p (except `-v2v` and `-video-edit`); the suffix picks the operation.
-
-| What you want | Models | Media |
-| --- | --- | --- |
-| Text-to-video | `kling-o3-standard` / `-pro`, `kling-v3-standard` / `-pro` | text only |
-| Image-to-video | the models above plus `-i2v` | one `first_frame` |
-| Reference images to video | `kling-o3-standard-reference` / `kling-o3-pro-reference` (1–6 images), `-reference-7` (7 images) | `reference_image` |
-| New video using a source clip as reference | `kling-o3-standard-v2v`, `kling-o3-pro-v2v` | in `input`, see below |
-| Edit a source clip | `kling-o3-standard-video-edit`, `kling-o3-pro-video-edit` | in `input`, see below |
-
-Send media in `content[]`; the gateway converts it to the shape the model needs. Do not build `reference_assets` yourself (except for `-v2v` and `-video-edit`). Do not send `last_frame` for now.
-
-| Field | Values | Default |
-| --- | --- | --- |
-| `prompt` (text block) | up to 2500 characters; required on `kling-v3-*` | |
-| `ratio` | only `16:9`, `9:16`, `1:1` | `16:9` |
-| `duration` | 3–15 s | `5` |
-| `resolution` | `720p`, `1080p`; **read only by `-i2v`** | |
-| `generate_audio` | boolean; `kling-o3-*` | `true` |
-| `sound` | boolean; `kling-v3-standard`, `kling-v3-*-i2v` | `false` |
-| `negative_prompt` | up to 1000 characters; `kling-v3-*` | |
-| `cfg_scale` | 0–1; `kling-v3-standard` / `-standard-i2v` | `0.5` |
-| `guidance_scale` | 0–1; `kling-v3-standard`, `kling-v3-*-i2v` | `0.5` |
-| `multi_prompt` | array; `kling-o3-*` | |
-
-Where the output differs from what you send:
-
-- **The audio field differs by group.** o3 uses `generate_audio`, which **defaults to `true`**, so omitting it gives a soundtrack; send `false` for silence. v3 uses `sound`. `kling-v3-pro` has no audio field.
-- **`-i2v` ignores `ratio`**; the input image sets the aspect ratio. Sending it does not error but has no effect.
-- **`-reference-7` ignores `ratio` too**: ask for `16:9` and you get 960×960.
-- To be sure, inspect the returned video or compare `resolved_params`.
-
-### Text-to-video
-
-```
-curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
-  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: kling-job-001" \
-  -d '{
-    "model": "kling-o3-standard",
-    "content": [{ "type": "text", "text": "an orange cat walking slowly along the beach at sunset, steady tracking shot" }],
-    "ratio": "16:9",
-    "duration": 5,
-    "generate_audio": false
-  }'
-# → 202 { "id": "cgt_..." }
-```
-
-### Image-to-video
-
-```
-{
-  "model": "kling-o3-standard-i2v",
-  "content": [
-    { "type": "text", "text": "the person slowly turns and smiles; keep the outfit and background unchanged" },
-    { "type": "image_url", "image_url": { "url": "https://example.com/first.jpg" }, "role": "first_frame" }
-  ],
-  "resolution": "720p",
-  "duration": 5
-}
-```
-
-For Pro, switch to the Pro model ID and set `resolution` to `1080p`.
-
-### Reference images to video
-
-```
-{
-  "model": "kling-o3-standard-reference",
-  "content": [
-    { "type": "text", "text": "the figure turns and walks away" },
-    { "type": "image_url", "image_url": { "url": "https://example.com/figure.jpg" }, "role": "reference_image" }
-  ],
-  "ratio": "16:9",
-  "duration": 3,
-  "generate_audio": false
-}
-```
-
-### Video-to-video and video editing
-
-Pick the operation first: to **change this clip** (swap the background or an object, restyle it, keep the rest), use `-video-edit`; to **generate a new clip that uses the source for motion or content**, use `-v2v`.
-
-Both put the request in **`input`**, not `content[]`. The source video must be at a public `https://` URL:
-
-```
-curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
-  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: kling-edit-001" \
-  -d '{
-    "model": "kling-o3-standard-video-edit",
-    "input": {
-      "prompt": "Replace the cat in the video with a Shiba Inu. Keep the motion, camera and everything else unchanged.",
-      "reference_assets": [
-        { "role": "source_video", "asset_type": "video", "url": "https://example.com/source.mp4" }
-      ],
-      "keep_original_sound": false
-    }
-  }'
-# → 202 { "id": "cgt_..." }
-```
-
-| Field (all inside `input`) | Values | Notes |
-| --- | --- | --- |
-| `prompt` | up to 2500 characters | Required |
-| `reference_assets` | array | Required. Exactly one `source_video`; 0–4 reference images |
-| `keep_original_sound` | boolean | Default `false`. Send `true` to keep the source audio |
-| `duration` | 3–15 s | `-v2v` only; `5` when omitted |
-
-To set how a new subject looks, add reference images, one entry each, and name them in the prompt, for example "the dog in Image 1":
-
-```
-{ "role": "reference", "asset_type": "image", "url": "https://example.com/dog.jpg" }
-```
-
-**The output follows the source clip, not the standard/pro 720p/1080p rule.** Given a 1280×720, 3-second source: `-video-edit` returns 1280×720, 3 s (pro too); `-v2v` without `duration` returns 1280×720, 5 s.
-
-**Put the change in the first sentence of the prompt.** Name the target and its new state, and cover what to keep in one sentence. Listing everything to preserve, or asking the new subject to match the old one's look, can make the model change nothing: the task still `succeeded` and you get the original back. `succeeded` does not mean the edit took effect; check the video.
-
-These mistakes are rejected at create, with no task and no charge:
-
-- Video placed in `content[]` (with `role` `source_video` or `reference_video`) → `422 The parameter combination is not supported.`
-- Reference image `role` written as `reference_image` or `image` → same error. Use `reference` here.
-
-## Alibaba video models
-
-`wan-2-7-t2v` / `wan-2-7-i2v` and the HappyHorse text/image/reference models use the same endpoint and `content[]` shape; the notes below are the model-specific parts. **`happyhorse-1.0-video-edit` is the exception: it uses a different endpoint** (see below).
-
-| Model | Input | Duration | Billed resolution | Endpoint |
-| --- | --- | --- | --- | --- |
-| `wan-2-7-t2v` | text | 2–15 s | **always 1080P** (see caveat) | unified |
-| `wan-2-7-i2v` | text + 1 `first_frame` | 2–15 s | **always 1080P** (see caveat) | unified |
-| `happyhorse-1.1-t2v` | text | 3–15 s | 720p / 1080p as requested | unified |
-| `happyhorse-1.1-i2v` | text + 1 `first_frame` | 3–15 s | 720p / 1080p as requested | unified |
-| `happyhorse-1.1-r2v` | text + 1–9 `reference_image` | 3–15 s | 720p / 1080p as requested | unified |
-| `happyhorse-1.0-video-edit` | 1 source video (3–60 s) + up to 5 reference images | follows the source clip | 720P / 1080P as requested | **video-synthesis** |
-
-| Field | Values | Notes |
-| --- | --- | --- |
-| `resolution` | `720p`, `1080p` (lowercase) | only these two tiers |
-| `ratio` | `16:9` etc. | used together with `resolution` |
-| `duration` | whole seconds | ranges in the table above |
-| `watermark` | boolean | |
-| `seed` | integer | |
-| `audio_setting` | | `-video-edit` only |
-
-> **Some models may be temporarily unavailable**
->
-> `wan-2-7-t2v`, `wan-2-7-i2v` and `happyhorse-1.1-t2v` can return `404 not_found_error — upstream returned 404` at create. The model is temporarily unavailable; the request is not wrong. No task is created and nothing is billed. For text-to-video, use `wan-2-7-video` (same `content[]` shape) or try again later.
-
-> **wan-2-7 renders 1080P regardless of the requested resolution**
->
-> `wan-2-7-t2v` / `wan-2-7-i2v` return a 1080P clip even when the request says `720p`, and billing follows what was produced — so a 5-second clip costs the 1080P rate. Budget for 1080P, or use `happyhorse-1.1-*` when you need 720P pricing.
-
-> **HappyHorse accepts 720p and 1080p only**
->
-> Sending `480p` is the same as sending nothing: the model uses its own default, rendering at roughly 1080P and billing at the 1080P rate. Send `720p` when you want 720P pricing.
-
-### Text-to-video
-
-```
-curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
-  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: hh-job-001" \
-  -d '{
-    "model": "happyhorse-1.1-t2v",
-    "content": [{ "type": "text", "text": "a horse galloping across a green field" }],
-    "resolution": "720p", "ratio": "16:9", "duration": 5,
-    "watermark": false
-  }'
-# → 202 { "id": "cgt_..." }
-```
-
-### Image-to-video
-
-Add an image block with `role: "first_frame"`:
-
-```
-"content": [
-  { "type": "text", "text": "the subject turns slowly toward the camera" },
-  { "type": "image_url", "image_url": { "url": "https://example.com/first.jpg" }, "role": "first_frame" }
-]
-```
-
-### Reference-to-video
-
-`happyhorse-1.1-r2v` takes 1 to 9 reference images, each with `role: "reference_image"`. Refer to them in the prompt as `[Image 1]`, `[Image 2]`, …:
-
-```
-"content": [
-  { "type": "text", "text": "[Image 1] walks into the room shown in [Image 2]" },
-  { "type": "image_url", "image_url": { "url": "https://example.com/person.jpg" }, "role": "reference_image" },
-  { "type": "image_url", "image_url": { "url": "https://example.com/room.jpg" }, "role": "reference_image" }
-]
-```
-
-### Video edit
-
-For `happyhorse-1.0-video-edit`, **use the video-synthesis endpoint, not the unified one.** On the unified endpoint, create returns `400` with a message telling you to use this endpoint and put the video in `input.media[]`. After creating, poll `GET /omni/media/v1/tasks/{id}`:
-
-```
-curl https://api.atptoken.ai/omni/media/v1/services/aigc/video-generation/video-synthesis \
-  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: my-stable-key-123" \
-  -d '{
-    "model": "happyhorse-1.0-video-edit",
-    "input": {
-      "prompt": "replace the background with a snowy street",
-      "media": [
-        { "type": "video",           "url": "https://example.com/source.mp4" },
-        { "type": "reference_image", "url": "https://example.com/style.jpg" }
-      ]
-    },
-    "parameters": { "resolution": "720P", "watermark": false }
-  }'
-# → 202 { "output": { "task_id": "cgt_...", "task_status": "PENDING" } }
-
-curl https://api.atptoken.ai/omni/media/v1/tasks/cgt_... -H "Authorization: Bearer atp-..."
-# → { "output": { "task_status": "SUCCEEDED", "video_url": "https://media.atptoken.ai/v/..." }, "usage": { … } }
-```
-
-- `input.media[].type` accepts only `video` and `reference_image`, and the URL field is `url` (not `video_url`).
-- **A wrong body still gets `202` at create.** The error only shows when polling, as `InvalidParameter`, for example `InvalidParameter: Field required: input.media`. A successful create does not mean the body is right.
-- The source video and every reference image must be directly downloadable without auth; if any one cannot be fetched, the task ends `FAILED` with `Failed to download …` and is not billed.
-- This endpoint returns its own shape (`output.task_status`, `output.video_url`); after expiry it reports `SUCCEEDED` with `video_url: null`. Output length follows the source clip, not `parameters.duration`.
-- This model can also return `404 not_found_error — upstream returned 404` at create: temporarily unavailable, not billed.
-- Access, balance and billing rules are identical to the unified endpoint.
-
-### Other model notes
-
-- **Watermark**: HappyHorse has the watermark **on by default** — pass `watermark: false` to disable it. Wan 2.7 defaults to off.
-- **Ratio**: HappyHorse also accepts `4:5`, `5:4`, `9:21`, `21:9` on top of the shared list.
-- **Prompt length**: 5,000 characters (2,500 Chinese characters on HappyHorse).
-- These models do not support `generate_audio` yet.
-
-## Wan 3.0 and spicy: flat requests
-
-`wan-3-0-video`, `wan-3-0-video-pro`, `wan-3-0-video-prime`, `wan-2-2-i2v-spicy` and `wan-2-7-i2v-spicy` **do not take `content[]`**; `prompt` and media go at the top level. A `content` array is dropped, and a body left empty returns `missing_prompt_or_image`.
-
-```
-curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
-  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: wan3-job-001" \
-  -d '{
-    "model": "wan-3-0-video",
-    "prompt": "a paper boat drifting on still water",
-    "first_frame": "https://example.com/first-frame.png",
-    "resolution": "480P",
-    "ratio": "16:9",
-    "duration": 4,
-    "audio": false,
-    "prompt_extend": false
-  }'
-# → 202 { "id": "cgt_..." }
-```
-
-**The two easiest mistakes: the audio field is `audio`, not `generate_audio`, and `resolution` is uppercase.**
-
-| Field | Values | Default |
-| --- | --- | --- |
-| `prompt` | string | required |
-| `first_frame`, `last_frame` | image URL | frame mode |
-| `reference_images` | up to 10 URLs | reference mode |
-| `reference_videos`, `reference_audios` | up to 5 URLs each | reference mode |
-| `resolution` | `480P`, `720P`, `1080P`; `-pro` also `2K`, `4K` | `480P` |
-| `duration` | `-1` (model default length, usually following the input video), or 2–30 s | `4` |
-| `ratio` | `16:9`, `9:16`, `4:3`, `3:4`, `1:1`, `adaptive` | `16:9` |
-| `audio` | boolean | `false` |
-| `prompt_extend` | boolean | `false` |
-
-- Supports text-to-video, first frame, first and last frame, reference image plus reference audio, and reference video.
-- A request uses frame mode **or** reference mode, never both.
-- Sending `aspect_ratio`, `generate_audio`, `watermark` or `media` returns `400 Extra inputs are not permitted`. `content` is dropped and `input` is flattened into the top level; use neither.
-- The two spicy models use the same flat shape and field-name rules as `wan-3-0-video*`.
-
-## MiniMax H3
-
-`minimax-h3` uses the `content[]` shape:
-
-```
-curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
-  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: minimax-job-001" \
-  -d '{
-    "model": "minimax-h3",
-    "content": [{ "type": "text", "text": "a paper boat drifting on still water" }],
-    "resolution": "768P",
-    "duration": 6
-  }'
-# → 202 { "id": "cgt_..." }
-```
-
-- `resolution` has only two tiers, `768P` and `2K`; `480p`, `720p`, `1080p` and `4k` map onto them.
-- **Do not send `watermark`.** Both `false` and `"false"` are rejected at create with `400 invalid params, watermark is invalid (2013)`.
+Seedance has [its own page](https://atptoken.ai/docs/seedance-2-0/). The other families moved to their own pages: [Kling](https://atptoken.ai/docs/kling/), [Wan and HappyHorse](https://atptoken.ai/docs/wan/) (including Wan 3.0 and spicy), and [MiniMax H3](https://atptoken.ai/docs/minimax-h3/).
 
 ## Billing
 

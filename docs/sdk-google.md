@@ -2,7 +2,9 @@
 
 > Source: https://atptoken.ai/docs/sdk-google/
 
-Use the Google GenAI SDK (`google-genai`: `from google import genai` in Python, `@google/genai` in Node) unchanged. The older `google-generativeai` package is deprecated. Set the base URL to the Gateway with `apiVersion` `v1beta`, authenticate with `x-goog-api-key` (the SDK default), and call a model served on this entrypoint.
+Use the Google GenAI SDK (`google-genai`: `from google import genai` in Python, `@google/genai` in Node) unchanged. The older `google-generativeai` package is deprecated.
+
+Set the base URL to the Gateway with `apiVersion` `v1beta`, authenticate with `x-goog-api-key` (the SDK default), and call a model served on this entrypoint.
 
 ## Configure the client
 

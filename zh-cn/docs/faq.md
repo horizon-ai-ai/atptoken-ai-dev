@@ -16,17 +16,25 @@
 
 ### base URL 是什么？
 
-Anthropic 与 Gemini 格式用 `https://api.atptoken.ai`（Gemini 另外要设 `apiVersion: "v1beta"`），OpenAI 格式用 `https://api.atptoken.ai/v1`。各 SDK 页会列出确切值。这个网域只服务 `/v1*` 与 `/omni/*`，打其他路径（例如 `/api`）会回 `404`。
+Anthropic 与 Gemini 格式用 `https://api.atptoken.ai`（Gemini 另外要设 `apiVersion: "v1beta"`），OpenAI 格式用 `https://api.atptoken.ai/v1`。各 SDK 页会列出确切值。
+
+这个网域只服务 `/v1*` 与 `/omni/*`，打其他路径（例如 `/api`）会回 `404`。
 
 ### 可以串流回应吗？
 
-可以，而且 `stream` 一定要明确送。`/v1/chat/completions` 与 `/v1/messages` 默认是 `true`（跟 OpenAI、Anthropic 官方相反）；`/v1/responses` 默认是 `false`。Gemini 没有 `stream` 栏位，要换成 `:streamGenerateContent` 端点。见 [OpenAI SSE](https://atptoken.ai/zh-cn/docs/sse-openai/) 与 [Anthropic SSE](https://atptoken.ai/zh-cn/docs/sse-anthropic/)。
+可以，而且 `stream` 一定要明确送。`/v1/chat/completions` 与 `/v1/messages` 默认是 `true`（跟 OpenAI、Anthropic 官方相反）；`/v1/responses` 默认是 `false`。
+
+Gemini 没有 `stream` 栏位，要换成 `:streamGenerateContent` 端点。见 [OpenAI SSE](https://atptoken.ai/zh-cn/docs/sse-openai/) 与 [Anthropic SSE](https://atptoken.ai/zh-cn/docs/sse-anthropic/)。
 
 ## 模型与可用性
 
 ### 我的密钥能呼叫哪些模型？
 
-只有它所属项目允许清单上的模型。完整清单用同一把密钥打 `GET /v1/project/models`，文字、媒体、向量、决策、提示词模型都在里面。`GET /v1/models` 只是 OpenAI 的清单：只列 `/v1/chat/completions` 与 `/v1/responses` 收的 chat 模型，所以多数 `claude-*`（走 `/v1/messages`）、Gemini（在 `/v1beta/models`）、媒体与向量模型都不在上面。清单上没有，不代表不能用；项目真的没开权限时，建立请求会回 `403`，不收费。见 [模型查询](https://atptoken.ai/zh-cn/docs/models/)。
+只有它所属项目允许清单上的模型。完整清单用同一把密钥打 `GET /v1/project/models`，文字、媒体、向量、决策、提示词模型都在里面。
+
+`GET /v1/models` 只是 OpenAI 的清单：只列 `/v1/chat/completions` 与 `/v1/responses` 收的 chat 模型，所以多数 `claude-*`（走 `/v1/messages`）、Gemini（在 `/v1beta/models`）、媒体与向量模型都不在上面。清单上没有，不代表不能用；
+
+项目真的没开权限时，建立请求会回 `403`，不收费。见 [模型查询](https://atptoken.ai/zh-cn/docs/models/)。
 
 ### 某个供应商挂掉会怎样？
 

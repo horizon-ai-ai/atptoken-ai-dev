@@ -2,7 +2,9 @@
 
 > Source: https://atptoken.ai/zh-tw/docs/sdk-google/
 
-直接用 Google GenAI SDK（`google-genai`：Python 是 `from google import genai`，Node 是 `@google/genai`），不改任何東西。舊的 `google-generativeai` 已棄用。把 base URL 設成 Gateway、`apiVersion` 設 `v1beta`，以 `x-goog-api-key`（SDK 預設）驗證，並呼叫在這個入口服務的模型。
+直接用 Google GenAI SDK（`google-genai`：Python 是 `from google import genai`，Node 是 `@google/genai`），不改任何東西。舊的 `google-generativeai` 已棄用。
+
+把 base URL 設成 Gateway、`apiVersion` 設 `v1beta`，以 `x-goog-api-key`（SDK 預設）驗證，並呼叫在這個入口服務的模型。
 
 ## 設定 client
 

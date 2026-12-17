@@ -65,8 +65,8 @@ First/last frame and references are different operations. A first frame becomes 
 | --- | --- | --- | --- |
 | `model` | See "Choose a model" | | Required. |
 | `content` | Text plus optional media parts | | Required. |
-| `resolution` | Per model, see "Choose a model" | `480p` | `480p` is good for low-cost tests. `4k` is `seedance-2-0` only; `-fast` and `-mini` top out at `720p`. |
-| `ratio` | `16:9`, `9:16`, `4:3`, `3:4`, `1:1`, `21:9`, `adaptive` | `16:9` | See below for requests with a first frame. |
+| `resolution` | Per model, see "Choose a model" | `480p` | `480p` is good for low-cost tests. `4k` is `seedance-2-0` only; the fast and mini models top out at `720p`. |
+| `ratio` | `16:9, 9:16, 4:3, 3:4, 1:1, 21:9, adaptive` | `16:9` | See below for requests with a first frame. |
 | `duration` | Whole seconds, see "Choose a model" | `4` | `4` is the cheapest functional test. `seedance-2-5` also takes `-1`: the model uses its default length, which usually follows the input video when there is one; billed on the actual output length. |
 | `generate_audio` | `true`, `false` | `false` | Ask the model to generate a soundtrack too. |
 | `return_last_frame` | `true`, `false` | | When enabled, a finished task also carries `content.last_frame_url`. |
@@ -92,7 +92,9 @@ A `/v1/files` file id (`an_…`) is not a media URL and returns `400`.
 
 > **Asset names are at most 64 characters**
 >
-> When registering assets for `seedance-2-0` or `seedance-2-0-mini`, a `name` over 64 characters still gets 200 at registration, but `assets/get` reports failure (`InvalidParameter.Name`) and the task gets `ATP_ASSET_FAILED`. This is not intermittent: shorten `name`; there is no need to switch to public URLs.
+> When registering assets for `seedance-2-0` or `seedance-2-0-mini`, a `name` over 64 characters still gets 200 at registration, but `assets/get` reports failure (`InvalidParameter.Name`) and the task gets `ATP_ASSET_FAILED`.
+>
+> This is not intermittent: shorten `name`; there is no need to switch to public URLs.
 
 ### Photos of real people
 
@@ -190,7 +192,9 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks/cgt_xxx \
   -H "Authorization: Bearer $ATP_API_KEY"
 ```
 
-Keep polling until `status` is `succeeded`, `failed`, `cancelled` or `expired`. On success, download the video from `content.video_url`. The URL expires after **24 hours**: the status stays `succeeded`, but `video_url` becomes `null` and `expired: true` appears. Copy the file to your own storage within that window.
+Keep polling until `status` is `succeeded`, `failed`, `cancelled` or `expired`. On success, download the video from `content.video_url`.
+
+The URL expires after **24 hours**: the status stays `succeeded`, but `video_url` becomes `null` and `expired: true` appears. Copy the file to your own storage within that window.
 
 ## Billing
 

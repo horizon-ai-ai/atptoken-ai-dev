@@ -66,7 +66,9 @@ curl https://api.atptoken.ai/omni/media/v1/audio/generations/tasks/aud_... \
 
 - 状态：`queued`、`running`、`succeeded`、`failed`、`expired`、`cancelled`。后四个是终态，**四个都要跳出回圈**。
 - **结果在顶层 `audio_url`**，不是 `content.audio_url`，也不是 `data[].url`。
-- **`succeeded` 不保证拿得到文件。** 超过 24 小时后，状态仍是 `succeeded`，但 `audio_url` 变成 `null`，另外多一个 `expired: true`。判完 `succeeded` 还要检查 `audio_url` 是不是 `null`。
+- **`succeeded` 不保证拿得到文件。** 超过 24 小时后，状态仍是 `succeeded`，但 `audio_url` 变成 `null`，另外多一个 `expired: true`。
+
+  判完 `succeeded` 还要检查 `audio_url` 是不是 `null`。
 - `failed` 任务带 `error: { code, message }`。
 - 任务一建立就查得到；查不到或不属于你的项目回 `404`。
 

@@ -16,17 +16,25 @@ No. The official OpenAI, Anthropic, and Google GenAI (`google-genai`) SDKs work 
 
 ### What is the base URL?
 
-`https://api.atptoken.ai` for the Anthropic and Gemini formats (Gemini also needs `apiVersion: "v1beta"`), and `https://api.atptoken.ai/v1` for the OpenAI format. Each SDK page shows the exact value. The domain serves only `/v1*` and `/omni/*`; any other path, such as `/api`, returns `404`.
+`https://api.atptoken.ai` for the Anthropic and Gemini formats (Gemini also needs `apiVersion: "v1beta"`), and `https://api.atptoken.ai/v1` for the OpenAI format. Each SDK page shows the exact value.
+
+The domain serves only `/v1*` and `/omni/*`; any other path, such as `/api`, returns `404`.
 
 ### Can I stream responses?
 
-Yes, and always set `stream` explicitly. On `/v1/chat/completions` and `/v1/messages` it defaults to `true` (the opposite of OpenAI's and Anthropic's own APIs); on `/v1/responses` it defaults to `false`. Gemini has no `stream` field — switch to the `:streamGenerateContent` endpoint. See [OpenAI SSE](https://atptoken.ai/docs/sse-openai/) and [Anthropic SSE](https://atptoken.ai/docs/sse-anthropic/).
+Yes, and always set `stream` explicitly. On `/v1/chat/completions` and `/v1/messages` it defaults to `true` (the opposite of OpenAI's and Anthropic's own APIs); on `/v1/responses` it defaults to `false`.
+
+Gemini has no `stream` field — switch to the `:streamGenerateContent` endpoint. See [OpenAI SSE](https://atptoken.ai/docs/sse-openai/) and [Anthropic SSE](https://atptoken.ai/docs/sse-anthropic/).
 
 ## Models and availability
 
 ### Which models can my key call?
 
-Only the models on its project's allowed list. `GET /v1/project/models` with the same key returns that full list — chat, media, embedding, decision and prompt models together. `GET /v1/models` is only OpenAI's list: it shows the chat models served on `/v1/chat/completions` and `/v1/responses`, so most `claude-*` models (on `/v1/messages`), Gemini models (on `/v1beta/models`), and media and embedding models are not on it. A model missing from a list is not necessarily unusable; if the project really isn't allowed to call it, the create request returns `403` and nothing is billed. See [Model discovery](https://atptoken.ai/docs/models/).
+Only the models on its project's allowed list. `GET /v1/project/models` with the same key returns that full list — chat, media, embedding, decision and prompt models together.
+
+`GET /v1/models` is only OpenAI's list: it shows the chat models served on `/v1/chat/completions` and `/v1/responses`, so most `claude-*` models (on `/v1/messages`), Gemini models (on `/v1beta/models`), and media and embedding models are not on it.
+
+A model missing from a list is not necessarily unusable; if the project really isn't allowed to call it, the create request returns `403` and nothing is billed. See [Model discovery](https://atptoken.ai/docs/models/).
 
 ### What happens if a provider is down?
 

@@ -109,11 +109,30 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 ### Models · Catalog
 
 - [Model discovery](https://atptoken.ai/docs/models.md): GET /v1/project/models returns every model id your key's project may put in body.model — text, image, video, audio, embedding, decision and prompt mo…
-- [Media models](https://atptoken.ai/docs/media.md): Beyond text, the catalog includes image, video, audio (text-to-speech) and embedding models. They share the same account, credits and project scoping…
+- [Media models](https://atptoken.ai/docs/media.md): Beyond text, the catalog includes image, video, audio (text-to-speech), embedding, decision (TypeSafe) and prompt models. They share the same account…
 
 ### Models · Video
 
 - [Seedance](https://atptoken.ai/docs/seedance-2-0.md): The Seedance family supports text-to-video, image-to-video, first and last frame control, reference images, reference video and reference audio, with…
+- [Kling](https://atptoken.ai/docs/kling.md): The create, poll, download, billing and error rules shared by every video model are on Video generation.
+- [Wan & HappyHorse](https://atptoken.ai/docs/wan.md): The create, poll, download, billing and error rules shared by every video model are on Video generation.
+- [MiniMax H3](https://atptoken.ai/docs/minimax-h3.md): The create, poll, download, billing and error rules shared by every video model are on Video generation.
+
+### Models · Image
+
+- [Image models](https://atptoken.ai/docs/image-models.md): The create, poll and error rules shared by every image model are on Image generation.
+
+### Models · Audio
+
+- [Fish S2 Pro (TTS)](https://atptoken.ai/docs/fish-s2-pro.md): fish-s2-pro is the text-to-speech model. It is asynchronous: create a task, poll until the status is terminal, then download the signed audio_url, wh…
+
+### Models · Decision
+
+- [Jev (decision)](https://atptoken.ai/docs/jev.md): jev is the decision model. You send a piece of text (state) and typed questions; it answers each one with a probability. The call is synchronous: the…
+
+### Models · Prompt
+
+- [Prompt models](https://atptoken.ai/docs/prompt-models.md): Prompt models turn a short description of a scene or an action into a prompt you can feed to an image or video model. They are asynchronous: create a…
 
 ### Integrations · Agents
 
