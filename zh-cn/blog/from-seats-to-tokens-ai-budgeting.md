@@ -1,14 +1,14 @@
 # Token 计价 vs 按席位计价：写给财务负责人的 AI 预算指南（2026）
 
 > 来源: https://atptoken.ai/zh-cn/blog/from-seats-to-tokens-ai-budgeting/
-> 发表于: 2026-09-04 · 作者: hung-chien (AI 增长与品牌经理)
+> 发表于: 2026-09-04 · 作者: hung-chien (技术商务经理)
 
 Token 计价是什么、与按席位计价有何不同：40 人团队的成本对比、盈亏平衡计算、以点数分摊到项目的内部结算模型，以及每月 AI 预算测算表。
 
 ## 重点摘要
 
 - Token 计价按每次请求的输入与输出 token、依各模型单价收费，成本随用量变化，与人数无关。按席位计价则是每位实名用户固定月费，不管天天用还是一个月用两次。
-- 以 40 人团队测算：Claude Team 标准席位按月付费为每月 $1,000；同一团队的对话用量按 claude-sonnet-4-6 标价计算是 $586.15，其中 8 位重度用户高于席位价，另外 32 位远低于席位价。
+- 以 40 人团队测算：每席 $25 的示意席位价每月 $1,000；同一团队的对话用量按 claude-sonnet-4-6 的价格计算是 $586.15，其中 8 位重度用户高于席位价，另外 32 位远低于席位价。
 - 按项目编制 token 预算：请求数 × token 数 × 单价，加上缓冲，按项目分配点数，月底按实际消耗点数做内部分摊。
 
 Token 计价是一种计费模式：按 AI 模型读入与写出的 token 数，依各模型每 100 万 token 的单价付费，不按用户人数收取固定费用。本文把按席位与 token 计价放在 40 人团队上并排对比，算出盈亏平衡点，并给出财务负责人可以直接套用的内部分摊模型与每月预算测算表。
@@ -23,13 +23,13 @@ Token 计价是一种计费模式：按 AI 模型读入与写出的 token 数，
 
 ## 财务会遇到的三种 AI 计价模式
 
-截至 2026 年 10 月，[Claude 定价页](https://claude.com/pricing)上同一家厂商就有三种模式：
+财务会遇到三种计价模式：
 
-- 按席位：Claude Team 标准席位按月付费为每席每月 $25，按年付费为 $20。Premium 席位按月 $125、按年 $100。
-- 席位加用量：Claude Enterprise 写的是「席位价 + 按 API 单价计算的用量」，每席每月 $20、按年付费，用量成本随模型与任务变化。
-- Token 计价：API 按 token 收费。Claude Sonnet 4.6 为每 100 万输入 token $3、每 100 万输出 token $15（[Anthropic 定价](https://platform.claude.com/docs/en/about-claude/pricing)），与 [claude-sonnet-4-6](https://atptoken.ai/zh-cn/models/claude-sonnet-4-6/) 的 ATP 标价相同。
+- 按席位：每位具名用户每月固定费用，不论每天用还是一个月用两次。以下测算用每席每月 $25 作为示意价。
+- 席位加用量：席位费加上按 API 单价计算的用量，用量部分随模型与任务变化。
+- Token 计价：API 按 token 收费，单价因模型而异。ATP Token 公开价格表上，[claude-sonnet-4-6](https://atptoken.ai/zh-cn/models/claude-sonnet-4-6/) 为每 100 万输入 token $3、每 100 万输出 token $15。
 
-多数公司最后是混合使用：整天和模型对话的人用席位，从代码调用模型的应用、自动化与 agent 用 token 计价。
+常见的做法是混合使用：整天和模型对话的人用席位，从代码调用模型的应用、自动化与智能体用 token 计价。
 
 ## 实算对比：40 人团队
 
@@ -45,7 +45,7 @@ Token 计价是一种计费模式：按 AI 模型读入与写出的 token 数，
 | 轻度 | 12 | 2 | $0.018 | $0.756 | $9.07 |
 | 合计 | 40 | | | | $586.15 |
 
-同样 40 人使用 Claude Team 标准席位，按月付费是 40 × $25 = 每月 $1,000，按年付费是 40 × $20 = $800。
+同样 40 人若用每席 $25 的席位，每月是 40 × $25 = $1,000。
 
 财务可以从这张表看出三点：
 
@@ -53,7 +53,7 @@ Token 计价是一种计费模式：按 AI 模型读入与写出的 token 数，
 2. 重度分组每人 token 成本 $57.96，是 $25 席位的两倍以上；轻度分组每人不到 $1。
 3. 这个对比只计算模型用量。席位包含厂商的对话应用与功能；token 用量则需要内部工具或集成来调用 API，这部分也有成本。
 
-Agent 类工作的量级完全不同。Anthropic 表示 Claude Code 平均每位开发者每个活跃日约 $13，每月约 $150 到 $250（[Claude Code 成本](https://code.claude.com/docs/en/costs)），是上面对话用量的好几倍。编程 agent 请单独列一行预算。
+智能体类工作的量级完全不同。Anthropic 表示 Claude Code 平均每位开发者每个活跃日约 $13，每月约 $150 到 $250（[Claude Code 成本](https://code.claude.com/docs/en/costs)），是上面对话用量的好几倍。编程智能体请单独列一行预算。
 
 ## 以项目点数做内部分摊
 
@@ -88,7 +88,7 @@ Agent 类工作的量级完全不同。Anthropic 表示 Claude Code 平均每位
 | code-review-bot | claude-sonnet-4-6 | 8,000 | 12,000 / 1,000 | $0.051 | $408.00 | $489.60 | 48,960 |
 | team-assistant（长文档） | claude-sonnet-4-6 | 6,720 | 20,000 / 600 | $0.069 | $463.68 | $556.42 | 55,642 |
 | team-assistant（普通） | claude-sonnet-4-6 | 6,804 | 3,000 / 600 | $0.018 | $122.47 | $146.97 | 14,697 |
-| 合计 | | | | | $2,435.19 | $2,922.23 | 292,224 |
+| 合计 | | | | | $2,435.19 | $2,922.24 | 292,224 |
 
 各项目向上取整后，分配额为 145,000、1,500、27,000、49,000 与 70,500 点，合计 293,000 点。三次 1,000 美元的 Scale 充值（每次 10 万点）共 30 万点，组织层级还留 7,000 点作为备用。单价取自各模型页；qwen-3-7-flash 采用提示在 32K token 以内的单价。
 
@@ -97,14 +97,14 @@ Agent 类工作的量级完全不同。Anthropic 表示 Claude Code 平均每位
 - 换模型。proposal-drafts 从 gpt-5.5 换到 claude-sonnet-4-6，用量不变，每次成本从 $0.075 变成 $0.0405。换之前与换之后都可以查看[模型对比页](https://atptoken.ai/zh-cn/models/compare/)。
 - 上下文变长。support-bot 的提示从 1,284 涨到 4,000 输入 token，每条回复成本从 $0.010032 变成 $0.01818。
 - 推理 token。OpenAI 与 Anthropic 都把推理 token 按输出计费，开启 extended thinking 可能让输出成本成倍增加，回答看起来却没变。
-- Agent。每一步都重发上下文；Anthropic 表示在 plan mode 下，agent teams 的 token 用量约为普通会话的 7 倍。
+- 智能体。每一步都重发上下文；Anthropic 表示在 plan mode 下，agent teams 的 token 用量约为普通会话的 7 倍。
 
 每周对比一次已消耗与已分配，四种情况都能在月底前发现。数字怎么读，见 [LLM token 成本怎么算](https://atptoken.ai/zh-cn/blog/how-to-read-your-ai-bill)。
 
 ## 在 ATP Token 上怎么设置
 
 1. 创建 Team 组织，每个部门一个工作区、每个工作负载一个项目（[设置组织](https://atptoken.ai/zh-cn/docs/console-setup)）。
-2. 在账务页充值（最低 5 美元；套餐有 5、50、200、1,000 美元），再从组织把点数分配到工作区与项目（[充值与钱包](https://atptoken.ai/zh-cn/docs/topup)）。充值不可退款。
+2. 在账务页充值（最低 5 美元；套餐有 5、50、200、1,000 美元）。充值会先进入你的个人账户，再在「资源」从个人账户拨给组织，并分配到工作区与项目（[充值与钱包](https://atptoken.ai/zh-cn/docs/topup)）。充值不可退款。
 3. 设置每个项目的可用模型并创建 `atp-` 密钥，让按密钥的花费等于按项目的花费。
 4. 每周在用量页的分配树对比 Allocated 与 Consumed（[跟踪花费](https://atptoken.ai/zh-cn/docs/spend)）。
 5. 月底用账务事件结账，按各成本中心消耗的点数分摊（[点数如何运作](https://atptoken.ai/zh-cn/docs/credits)）。
@@ -115,7 +115,7 @@ Agent 类工作的量级完全不同。Anthropic 表示 Claude Code 平均每位
 
 - [企业 AI 成本管理与 LLM 成本优化指南](https://atptoken.ai/zh-cn/blog/enterprise-ai-cost-management-guide)
 - [真正有效的 AI 花费上限](https://atptoken.ai/zh-cn/blog/ai-spending-caps-that-work)
-- [什么是 agent tax？](https://atptoken.ai/zh-cn/blog/what-is-the-agent-tax)
+- [什么是智能体税？](https://atptoken.ai/zh-cn/blog/what-is-the-agent-tax)
 
 ## 常见问题
 

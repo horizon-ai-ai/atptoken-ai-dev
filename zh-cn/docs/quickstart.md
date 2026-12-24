@@ -6,18 +6,18 @@
 
 > **开始前需要**
 >
-> - ATP Token 账号：[免费注册](https://atptoken.ai/zh-cn/signup/)
+> - ATP Token 账号：用工作邮箱[免费创建](https://atptoken.ai/zh-cn/signup/)，之后用 Google 或 GitHub 登录
 > - 至少 USD 5 的点数（500 点）。没有点数时请求会回 `402`。
 > - 已安装 Python 或 Node.js，或只用终端机的 curl。
 
 - [自己接 API](#建立账号并充值)
   六个步骤：从充值到在控制台看到第一笔请求。
-- [用 coding agent 接](https://atptoken.ai/zh-cn/docs/agents/)
+- [用编程智能体接](https://atptoken.ai/zh-cn/docs/agents/)
   Claude Code、Codex、Cline 等工具的设定方式。
 
 ## 1. 建立账号并充值
 
-登录[控制台](https://atptoken.ai/zh-cn/console/)。第一次登录会请你替组织命名。接著到「账单」按「充值」，最低 USD 5（500 点），点数不会过期。
+登录[控制台](https://atptoken.ai/zh-cn/console/)，第一次登录时按提示连接 Google 或 GitHub。账号创建时就附有个人组织。接著到「账单」按「充值」，最低 USD 5（500 点），点数不会过期。
 如果你用的是团队组织，充值会先进入你的个人钱包，请再到「资源」把点数拨给要使用的工作区。详见 [充值与钱包](https://atptoken.ai/zh-cn/docs/topup/)。
 
 ## 2. 建立 API 密钥

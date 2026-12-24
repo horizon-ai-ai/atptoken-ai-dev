@@ -1,7 +1,7 @@
 # AI 治理清單：模型 API 使用的 12 個可驗證檢查項（2026）
 
 > 來源: https://atptoken.ai/zh-tw/blog/ai-governance-checklist/
-> 發表於: 2026-07-14 · 作者: hung-chien (AI 成長與品牌經理)
+> 發表於: 2026-07-14 · 作者: hung-chien (技術商務經理)
 
 AI 治理清單：針對模型 API 使用的 12 個檢查項，每項都有負責人、完成標準與稽核證據，並對照 NIST AI RMF 框架的四大功能。
 
@@ -15,7 +15,7 @@ AI 治理清單是一份可以逐項驗證的控管清單，每一項都有負�
 
 ## 這份清單涵蓋什麼
 
-這是一份針對模型 API 使用的營運型清單，範圍是 API 金鑰、模型存取、資料邊界、費用與事件應變。偏誤與公平性測試、透明度與可解釋性、模型驗證，以及 AI 決策對人的影響，都不在範圍內。這些請參考 [NIST AI 風險管理框架](https://www.nist.gov/itl/ai-risk-management-framework)（AI RMF 1.0，2023 年 1 月 26 日發布）與其生成式 AI 剖析 NIST-AI-600-1（2024 年 7 月 26 日發布）。
+這是一份針對模型 API 使用的營運型清單，範圍是 API 金鑰、模型存取、資料邊界、費用與事件應變。偏誤與公平性測試、透明度與可解釋性、模型驗證，以及 AI 決策對人的影響，都不在範圍內。這些請參考 [NIST AI 風險管理框架](https://www.nist.gov/itl/ai-risk-management-framework)（AI RMF 1.0，2023 年 1 月 26 日發布）與其生成式 AI 剖析 NIST AI 600-1（2024 年 7 月 26 日發布）。NIST 已在 2026 年 12 月 9 日發布 SI 風險管理框架 2.0 草案，公開徵詢意見至 2027 年 2 月 8 日。
 
 ## 12 個檢查項一覽
 
@@ -170,7 +170,7 @@ ATP Token 涵蓋發生在 API 路徑上的檢查項。資料分級（第 5 項�
 | 3、7 | 點數依組織 → 工作區 → 專案分配，專案只能花被分配到的額度；用量頁顯示各層級的已分配與已消耗 | [設定團隊預算上限](https://atptoken.ai/zh-tw/docs/cb-budget-caps) |
 | 4 | 允許的模型依專案設定（至少一個）；呼叫其他模型會在送到供應商之前回傳 `403` | [工作區與專案](https://atptoken.ai/zh-tw/docs/resources)、[運作方式](https://atptoken.ai/zh-tw/docs/how-it-works) |
 | 8 | 逐筆請求紀錄，含時間、範圍、模型、狀態、請求 ID 與輸入／輸出 token；每個回應都帶 `x-request-id`；保留 7 天，稽核期間較長時需匯出 | [用量與紀錄](https://atptoken.ai/zh-tw/docs/monitoring)、[請求紀錄 API](https://atptoken.ai/zh-tw/docs/console-api-logs) |
-| 9 | 11 家廠商 70+ 個模型用同一種單位：1 點數 = 0.01 美元；用量頁依模型與金鑰拆分 | [點數如何運作](https://atptoken.ai/zh-tw/docs/credits)、[追蹤花費](https://atptoken.ai/zh-tw/docs/spend) |
+| 9 | 100+ 個模型用同一種單位：1 點數 = 0.01 美元；用量頁依模型與金鑰拆分 | [點數如何運作](https://atptoken.ai/zh-tw/docs/credits)、[追蹤花費](https://atptoken.ai/zh-tw/docs/spend) |
 | 11、12 | 活動紀錄記下登入、邀請、額度變更與資源更新；用量頁的每把金鑰 token 總數可找出閒置金鑰 | [用量與紀錄](https://atptoken.ai/zh-tw/docs/monitoring) |
 
 第 8 項中，保留 7 天的請求紀錄定位是除錯用。如果稽核期間更長，就定期呼叫 Console API 的請求紀錄端點，把結果存在自己的儲存空間。

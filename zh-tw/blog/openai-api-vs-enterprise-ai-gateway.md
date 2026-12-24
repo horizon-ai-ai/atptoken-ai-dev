@@ -1,7 +1,7 @@
 # OpenAI API 與 OpenAI 相容閘道：什麼時候該換、程式要改哪裡（2026）
 
 > 來源: https://atptoken.ai/zh-tw/blog/openai-api-vs-enterprise-ai-gateway/
-> 發表於: 2026-08-19 · 作者: hung-chien (AI 成長與品牌經理)
+> 發表於: 2026-08-19 · 作者: hung-chien (技術商務經理)
 
 OpenAI 相容 API 讓 OpenAI SDK 也能呼叫 Claude、Gemini、DeepSeek。直接用 OpenAI 何時就夠、何時該加閘道，以及只改兩行的程式碼。
 
@@ -30,7 +30,7 @@ OpenAI 相容 API 是接受與 OpenAI API 相同請求與回應格式的端點�
 - 專案可以把測試與正式環境分開，各自有金鑰、速率上限與花費上限（[正式環境最佳實務](https://developers.openai.com/api/docs/guides/production-best-practices)）。
 - 兩種花費控管：花費提醒只發通知，流量照跑；硬性花費上限會讓受影響的請求回傳 429（[速率上限說明](https://developers.openai.com/api/docs/guides/rate-limits)）。
 - 專案層級的「Model usage」設定，限制專案可以呼叫哪些模型（[管理專案](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform)）。
-- 使用量等級（usage tier）會在付款累積到一定金額前限制每月花費，從 Tier 1 每月 100 美元到 Tier 5 每月 200,000 美元。
+- 使用量等級（usage tier）會在付款累積到一定金額前限制每月花費，從 Free 每月 100 美元到 Grow 每月 200,000 美元。
 
 如果流量全部是 OpenAI，先用好這些功能。
 
@@ -68,10 +68,10 @@ for model in ["gpt-5.4", "claude-sonnet-4-6", "gemini-3-5-flash"]:
 
 會變的部分：
 
-- 模型 id 以 `GET /v1/models` 回傳的為準（[模型查詢](https://atptoken.ai/zh-tw/docs/models)）。OpenAI 模型沿用 `gpt-5.4` 這類熟悉的名稱；其他模型用 `claude-sonnet-4-6`、`deepseek-v4-flash` 這類 id。
+- 模型 id 以 `GET /v1/project/models` 回傳的為準，它列出金鑰所屬專案可以呼叫的所有模型；`GET /v1/models` 只列出 OpenAI 入口提供的模型（[模型查詢](https://atptoken.ai/zh-tw/docs/models)）。OpenAI 模型沿用 `gpt-5.4` 這類熟悉的名稱；其他模型用 `claude-sonnet-4-6`、`deepseek-v4-flash` 這類 id。
 - 不在專案允許清單上的模型，會在送到任何供應商之前回傳 403。
 - 專案點數用完時，請求回傳 402（[錯誤](https://atptoken.ai/zh-tw/docs/errors)）。
-- ATP 的 OpenAI 格式端點是 `/v1/chat/completions`、`/v1/models` 與 `/v1/files`。程式若呼叫其他 OpenAI 端點，搬移前先查 [API 參考](https://atptoken.ai/zh-tw/docs/chat)。
+- ATP 的 OpenAI 格式端點是 `/v1/chat/completions`、`/v1/responses`、`/v1/embeddings`、`/v1/files` 與 `/v1/models`。程式若呼叫其他 OpenAI 端點，搬移前先查 [API 參考](https://atptoken.ai/zh-tw/docs/chat)。
 
 使用 Anthropic 或 Google GenAI SDK 的團隊不必改成 OpenAI 格式：同一把專案金鑰也能在 `https://api.atptoken.ai` 搭配這兩套 SDK 使用（[Anthropic SDK](https://atptoken.ai/zh-tw/docs/sdk-anthropic)、[Google GenAI SDK](https://atptoken.ai/zh-tw/docs/sdk-google)）。
 
@@ -94,7 +94,7 @@ for model in ["gpt-5.4", "claude-sonnet-4-6", "gemini-3-5-flash"]:
 
 1. 列出程式裡每個建立 OpenAI client 的地方，以及各自呼叫的端點。
 2. 每個服務在 ATP 建一個專案，只啟用該服務需要的模型（[工作區與專案](https://atptoken.ai/zh-tw/docs/resources)）。
-3. 撥點數給每個專案，撥款額度就是上限（[預算上限](https://atptoken.ai/zh-tw/docs/cb-budget-caps)）。
+3. 撥點數給每個專案，專案從撥款額度扣點，用完後拒絕請求（[預算上限](https://atptoken.ai/zh-tw/docs/cb-budget-caps)）。
 4. 每個專案發一把金鑰，存進密鑰管理工具（[管理金鑰](https://atptoken.ai/zh-tw/docs/console-keys)）。
 5. 先在測試環境改 base URL、金鑰與模型 id，在請求紀錄裡比對輸出與 token 數（[用量與紀錄](https://atptoken.ai/zh-tw/docs/monitoring)）。
 6. 正式環境一次搬一個服務，最後撤銷不再使用的 OpenAI 金鑰。

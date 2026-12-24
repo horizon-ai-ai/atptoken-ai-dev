@@ -25,7 +25,7 @@
 | Dify | Settings → Model 供应商 | 一次加一个，手动 |
 | n8n | OpenAI credential 的 Base URL 栏位 | 从 `GET /v1/models` 自动读（只有 OpenAI 格式 chat 模型） |
 
-如果你要接的是 coding agent——Claude Code、Codex、Cline 那一类——请看 [Coding agents](https://atptoken.ai/zh-cn/docs/agents/)。
+如果你要接的是编程智能体——Claude Code、Codex、Cline 那一类——请看 [编程智能体](https://atptoken.ai/zh-cn/docs/agents/)。
 
 ## 接上 Dify
 
@@ -38,10 +38,10 @@
 | API Base URL | `https://api.atptoken.ai/v1` |
 | Model context size | 该模型真正的 context window |
 | Upper bound for max tokens | 该模型真正的输出上限 |
-| Function Call Type | 想让 agent 使用工具就选 `Tool Call` |
+| Function Call Type | 想让智能体使用工具就选 `Tool Call` |
 | Vision Support | 吃图片的模型选 `Support` |
 
-多数卡关来自两个默认值。**Model context size 默认只有 4096**，超过就被静默截断，所以每个模型都要照实填。还有 **Function Call Type 默认是 `no_call`**，代表 Dify 根本不会送出 tools 阵列——建在这个模型上的 agent 会安静地不呼叫任何工具，直到你改掉它。
+多数卡关来自两个默认值。**Model context size 默认只有 4096**，超过就被静默截断，所以每个模型都要照实填。还有 **Function Call Type 默认是 `no_call`**，代表 Dify 根本不会送出 tools 阵列——建在这个模型上的智能体会安静地不呼叫任何工具，直到你改掉它。
 
 Dify 不会去读 `GET /v1/models`，每个模型都要独立 Add Model 一次。先打那支端点，照它回传的清单一个个加。
 
@@ -74,6 +74,6 @@ n8n Cloud 与自架版的行为相同。
 
 ## 下一步
 
-- [Coding agents](https://atptoken.ai/zh-cn/docs/agents/) — Claude Code、Codex 与其他终端机 agent
+- [编程智能体](https://atptoken.ai/zh-cn/docs/agents/) — Claude Code、Codex 与其他终端机智能体
 - [管理 API 密钥](https://atptoken.ai/zh-cn/docs/console-keys/) — 接进共用工具之前，先把密钥限定在单一项目
 - [点数如何运作](https://atptoken.ai/zh-cn/docs/credits/) — 这些工具的用量怎么计费

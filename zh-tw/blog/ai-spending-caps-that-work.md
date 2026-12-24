@@ -1,7 +1,7 @@
 # AI API 花費上限比較：OpenAI、Anthropic、OpenRouter、Vercel 與 ATP Token（2026）
 
 > 來源: https://atptoken.ai/zh-tw/blog/ai-spending-caps-that-work/
-> 發表於: 2026-08-12 · 作者: hung-chien (AI 成長與品牌經理)
+> 發表於: 2026-08-12 · 作者: hung-chien (技術商務經理)
 
 AI API 花費上限比較：OpenAI 用量限制、Claude 工作區上限、OpenRouter、Vercel 與 ATP Token 到達上限時各回傳什麼，附一份實際預算拆分。
 
@@ -20,7 +20,7 @@ AI API 花費上限，是一把金鑰、一個專案、工作區或組織在平�
 | [OpenAI API](https://developers.openai.com/api/docs/guides/rate-limits) | 組織或專案 | 每月 | 花費提醒：只通知，流量照常。硬上限：受影響的請求失敗 | 429 |
 | [Anthropic Console](https://platform.claude.com/docs/en/api/rate-limits) | 組織或工作區（工作區上限不能超過組織上限） | 每月 | 請求被拒，直到調高上限或當月結束 | 自訂上限 400；等級上限 429 |
 | [OpenRouter guardrails](https://openrouter.ai/docs/guides/features/guardrails) | 每位成員或每把金鑰 | 每日、每週或每月 | 請求被拒 | 403 |
-| [OpenRouter 金鑰點數上限](https://openrouter.ai/docs/api-reference/limits) | 每把金鑰 | 每日、每週、每月或不重置 | 請求被拒 | 402 |
+| [OpenRouter 金鑰點數上限](https://openrouter.ai/docs/api_reference/limits) | 每把金鑰 | 每日、每週、每月或不重置 | 請求被拒 | 402 |
 | [Vercel AI Gateway 預算](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets) | 團隊、專案、金鑰或團隊成員 | 每日、每週、每月或不重置 | 軟上限：跨過上限的那一筆會完成，之後的請求被拒 | 402 |
 | [ATP Token](https://atptoken.ai/zh-tw/docs/credits) | 專案，點數由組織、工作區一路撥到專案 | 不重置；分配會一直留著，直到花完或被移走 | 專案餘額用盡後請求被拒 | 402 |
 
@@ -32,11 +32,11 @@ AI API 花費上限，是一把金鑰、一個專案、工作區或組織在平�
 
 OpenAI 建議把 staging 與正式環境分成不同專案，並且可以[替每個專案設定自訂的速率與花費上限](https://developers.openai.com/api/docs/guides/production-best-practices)。在專案的 Limits 設定裡，可以設定每月花費上限、通知門檻，以及這個專案能用哪些模型（[OpenAI Help Center](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform)）。
 
-花費提醒會發通知，流量照常。硬性花費上限會讓受影響的請求回傳 429。兩者之上還有用量等級：Tier 1 每月 USD 100，Tier 5 每月 USD 200,000。要注意的是狀態碼共用。處理速率限制的重試迴圈，如果不檢查錯誤內容，會一直打一個預算已經用完的專案。
+花費提醒會發通知，流量照常。硬性花費上限會讓受影響的請求回傳 429。兩者之上還有用量等級：Free 每月 USD 100，付費等級 Build、Launch、Grow 分別是每月 USD 500、USD 5,000、USD 200,000。要注意的是狀態碼共用。處理速率限制的重試迴圈，如果不檢查錯誤內容，會一直打一個預算已經用完的專案。
 
 ### Anthropic Console：工作區花費上限
 
-Claude Console 的[工作區](https://platform.claude.com/docs/en/manage-claude/workspaces)各自有每月花費上限與速率上限，只能設得比組織低，不能更高。API 金鑰可以限定在單一工作區。Default Workspace 無法設定上限，所以想被管住的金鑰要放在具名的工作區。
+Claude Console 的[工作區](https://platform.claude.com/docs/en/manage-claude/workspaces)各自有每月花費上限與速率上限，只能設得比組織低，不能更高。API 金鑰可以限定在單一工作區。Default Workspace 的上限不會計入或擋下其中部分用量（Console playground、Managed Agents 工作階段，以及用 Console 帳號登入的 Claude Code 或 Claude Desktop），所以想被管住的金鑰要放在具名的工作區。
 
 到達你自己設定的上限時，請求回傳 HTTP 400（`invalid_request_error`），訊息會寫何時恢復。等級上限（Start 每月 USD 500、Build USD 1,000、Scale USD 200,000）則回傳 429，用量暫停到下個月 1 日 00:00 UTC。Console 自動建立的 Claude Code 工作區，是唯一支援每位使用者每月花費上限的工作區。
 
@@ -44,17 +44,17 @@ Claude Console 的[工作區](https://platform.claude.com/docs/en/manage-claude/
 
 OpenRouter 有兩套機制。Guardrails 由組織管理員針對成員或金鑰設定，可帶一個每日、每週或每月重置的美元花費上限；超過的請求收到 403。Guardrail 也能放模型白名單與供應商白名單，多個 guardrail 同時適用時，以最嚴格的規則為準。
 
-單一金鑰點數上限所有方案都能用。每把金鑰有 `limit` 與 `limit_reset`（每日、每週、每月或不重置），在 UTC 午夜重置。額度用完的金鑰回傳 402。工作區層級預算則是 Enterprise 功能（[OpenRouter 部落格](https://openrouter.ai/blog/insights/governing-team-ai-spend/)）。
+單一金鑰點數上限所有方案都能用。每把金鑰有 `limit` 與 `limit_reset`（每日、每週、每月或不重置），在 UTC 午夜重置。額度用完的金鑰回傳 402。工作區層級預算也是所有方案都能用（[OpenRouter 文件](https://openrouter.ai/docs/guides/features/workspaces/workspace-budgets)，2026-12-22 查閱）。
 
 ### Vercel AI Gateway：疊加的預算
 
 Vercel 的預算有四種範圍（團隊、專案、API 金鑰、團隊成員），而且會疊加，一筆請求必須通過範圍內的每一個預算。重置週期可選每日、每週、每月或不重置，皆以 UTC 計。超過預算回傳 402 與 `quota_for_entity_exceeded`，訊息會寫出是哪個範圍用完。
 
-Vercel 把預算定位為軟上限：檢查發生在每筆請求開始時，所以跨過上限的那一筆仍會完成。可選的 email 提醒在 50%、75%、100% 觸發。有兩個細節容易踩到：API 金鑰的花費永遠不會算進專案預算（專案預算只看該專案部署的 OIDC token），BYOK 的花費也不計入任何預算。
+Vercel 把預算定位為軟上限：檢查發生在每筆請求開始時，所以跨過上限的那一筆仍會完成。可選的 email 提醒在 50%、75%、100% 觸發。有兩個細節容易踩到：API 金鑰只有在建立時用 REST API 的 `projectId` 綁定到專案，花費才會算進該專案預算（否則專案預算只看該專案部署的 OIDC token），BYOK 的花費也不計入任何預算。
 
 ### ATP Token：每個專案的預付分配
 
-在 ATP Token，上限就是錢本身。點數（1 點 = USD 0.01）由組織撥到工作區、再撥到專案，每把金鑰都從自己專案的餘額扣。專案只能花掉分配給它的額度。餘額用盡時，閘道在計量階段以 402 拒絕請求（[運作方式](https://atptoken.ai/zh-tw/docs/how-it-works)）。花超過分配額度的專案會被標示為 In debt，直到補足為止。
+在 ATP Token，上限就是錢本身。點數（1 點 = USD 0.01）由組織撥到工作區、再撥到專案，每把金鑰都從自己專案的餘額扣。專案從分配給它的額度扣點。餘額用盡時，閘道在計量階段以 402 拒絕請求（[運作方式](https://atptoken.ai/zh-tw/docs/how-it-works)）。扣款在請求完成後才結算，所以專案可能超出分配額度；超出後會被標示為 In debt，並拒絕請求，直到再撥點數給它。
 
 這裡沒有重置週期。隨用隨付點數不會過期，沒用完的分配會留到下個月。所以月預算需要每月做一次分配，或使用專案自動儲值：隨用隨付的專案在餘額低於門檻時自動補點，受單次扣款上限與每月扣款上限約束。開啟自動儲值後，真正的天花板是那個每月扣款上限。
 
@@ -77,7 +77,7 @@ USD 2,000 等於 200,000 點。以下是拆給三個工作負載加一筆備用�
 | coding-agent-sandbox | Engineering | [claude-sonnet-4-6](https://atptoken.ai/zh-tw/models/claude-sonnet-4-6/) | 30,000 點（USD 300） | 約 23 個開發者工作天 |
 | 未分配備用額度 | 組織 | 無 | 20,000 點（USD 200） | 緊急補點 |
 
-客服機器人。claude-haiku-4-5 的 ATP 牌價是每百萬輸入 token USD 1、每百萬輸出 token USD 5。一則典型回覆用 2,000 個輸入 token、300 個輸出 token，成本是 2,000 × 1 / 1,000,000 + 300 × 5 / 1,000,000 = USD 0.0035，也就是 0.35 點。140,000 點 ÷ 0.35 = 每月 400,000 則回覆，約每天 13,300 則。
+客服機器人。claude-haiku-4-5 的 ATP 價格是每百萬輸入 token USD 1、每百萬輸出 token USD 5。一則典型回覆用 2,000 個輸入 token、300 個輸出 token，成本是 2,000 × 1 / 1,000,000 + 300 × 5 / 1,000,000 = USD 0.0035，也就是 0.35 點。140,000 點 ÷ 0.35 = 每月 400,000 則回覆，約每天 13,300 則。
 
 整個週末都在跑的 staging 任務。假設一個重試 bug 每秒打 5 次請求，每次一樣 0.35 點，等於每秒燒掉 1.75 點，10,000 點的 staging 分配大約撐 10,000 ÷ 1.75 ≈ 5,700 秒，約 95 分鐘。接著 staging 收到 402，正式環境照常回覆客戶。如果沒有拆開，同一個迴圈從週五 18:00 跑到週一 09:00（63 小時，226,800 秒），會花掉 226,800 × 1.75 = 396,900 點，幾乎是整個月預算的兩倍。
 
@@ -105,11 +105,11 @@ Coding agent。Anthropic 公布的 Claude Code 平均成本是[每位開發者�
 
 ### OpenAI 的用量限制有哪些？
 
-有兩種。用量等級（usage tier）替組織設定每月上限，Tier 1 為每月 USD 100，Tier 5 為 USD 200,000；另外你可以替組織或單一專案設定自己的花費上限。花費提醒只會通知，流量照常；硬性花費上限會讓受影響的請求回傳 429。
+有兩種。用量等級（usage tier）替組織設定每月上限，Free 為每月 USD 100，付費等級 Build、Launch、Grow 最高到 USD 200,000；另外你可以替組織或單一專案設定自己的花費上限。花費提醒只會通知，流量照常；硬性花費上限會讓受影響的請求回傳 429。
 
 ### Claude API 可以設定花費上限嗎？
 
-可以。在 Claude Console 可替組織與每個工作區設定每月花費上限，工作區上限不能高於組織上限，Default Workspace 無法設定。到達自己設定的上限時，請求會回傳 HTTP 400（invalid_request_error），直到調高上限或進入下個月。
+可以。在 Claude Console 可替組織與每個工作區設定每月花費上限，工作區上限不能高於組織上限，Default Workspace 的上限管不到部分用量，例如 Console playground 與 Managed Agents 工作階段。到達自己設定的上限時，請求會回傳 HTTP 400（invalid_request_error），直到調高上限或進入下個月。
 
 ### AI API 金鑰到達花費上限時會怎樣？
 

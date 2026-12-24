@@ -1,7 +1,7 @@
 # LLM API 密钥管理：一项目一密钥，附 30 天迁移流程（2026）
 
 > 来源: https://atptoken.ai/zh-cn/blog/one-project-one-key/
-> 发表于: 2026-08-07 · 作者: hung-chien (AI 增长与品牌经理)
+> 发表于: 2026-08-07 · 作者: hung-chien (技术商务经理)
 
 LLM API 的 API 密钥管理：共用密钥会在哪里出问题、如何每个项目发一个密钥、各环境密钥放在哪里，以及一份 30 天迁移流程。
 
@@ -51,7 +51,7 @@ OpenAI 的 [API 密钥安全最佳实践](https://help.openai.com/en/articles/51
 | Staging | `support-bot-staging` | 同一个 secret manager，不同的 secret 路径 | Staging 部署角色 |
 | CI 评测 | `ci-evals` | CI 的 secret 存储（例如 GitHub Actions secrets） | 只有 pipeline |
 | 本地开发 | `dev-<name>` 沙箱 | 列入 `.gitignore` 的 `.env` 文件 | 该开发者 |
-| Coding agent | `agent-<name>` 沙箱 | shell 中的 `ANTHROPIC_AUTH_TOKEN`，或 `~/.claude/settings.json` 的 `env` 区块（[在 ATP 上运行 Claude Code](https://atptoken.ai/zh-cn/docs/cb-claude-code)） | 该开发者 |
+| 编程智能体 | `agent-<name>` 沙箱 | shell 中的 `ANTHROPIC_AUTH_TOKEN`，或 `~/.claude/settings.json` 的 `env` 区块（[在 ATP 上运行 Claude Code](https://atptoken.ai/zh-cn/docs/cb-claude-code)） | 该开发者 |
 | 浏览器或移动 App | 无 | 不存放。App 调用你的后端，由后端持有密钥 | 后端以外没有人 |
 
 ## ATP Token 的密钥如何工作

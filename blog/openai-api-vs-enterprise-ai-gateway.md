@@ -1,7 +1,7 @@
 # OpenAI API vs an OpenAI-compatible gateway: when to switch and what changes in your code (2026)
 
 > Source: https://atptoken.ai/blog/openai-api-vs-enterprise-ai-gateway/
-> Published: 2026-08-19 · By: hung-chien (AI Growth & Brand Manager)
+> Published: 2026-08-19 · By: hung-chien (Technical Partnerships Manager)
 
 An OpenAI-compatible API lets the OpenAI SDK call Claude, Gemini and DeepSeek. When direct OpenAI is enough, when a gateway helps, and the code change.
 
@@ -30,7 +30,7 @@ OpenAI has added most of the controls that used to justify a gateway for a singl
 - Projects to separate, for example, staging and production, with their own keys, rate limits and spend limits ([production best practices](https://developers.openai.com/api/docs/guides/production-best-practices)).
 - Two kinds of spend control. Spend alerts send a notification and traffic continues. Hard spend limits make affected requests return 429 ([rate limits guide](https://developers.openai.com/api/docs/guides/rate-limits)).
 - A per-project "Model usage" setting that restricts which models a project can call ([managing projects](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform)).
-- Usage tiers that cap monthly spend until you have paid enough, from $100 a month at Tier 1 to $200,000 at Tier 5.
+- Usage tiers that cap monthly spend until you have paid enough, from $100 a month on Free to $200,000 on Grow.
 
 If all your traffic is OpenAI, use these first.
 
@@ -68,16 +68,16 @@ What stays the same: the Chat Completions request body, the response body, strea
 
 What changes:
 
-- Model ids come from `GET /v1/models` ([model discovery](https://atptoken.ai/docs/models)). OpenAI models keep familiar names such as `gpt-5.4`; others use ids like `claude-sonnet-4-6` or `deepseek-v4-flash`.
+- Model ids come from `GET /v1/project/models`, which lists every model the key's project may call; `GET /v1/models` lists only the models served on the OpenAI entry points ([model discovery](https://atptoken.ai/docs/models)). OpenAI models keep familiar names such as `gpt-5.4`; others use ids like `claude-sonnet-4-6` or `deepseek-v4-flash`.
 - A model that isn't on the project's allowed list returns 403 before it reaches any provider.
 - When the project's credits run out, requests return 402 ([errors](https://atptoken.ai/docs/errors)).
-- ATP's OpenAI-format surface is `/v1/chat/completions`, `/v1/models` and `/v1/files`. If your code calls other OpenAI endpoints, check the [API reference](https://atptoken.ai/docs/chat) before moving those calls.
+- ATP's OpenAI-format surface is `/v1/chat/completions`, `/v1/responses`, `/v1/embeddings`, `/v1/files` and `/v1/models`. If your code calls other OpenAI endpoints, check the [API reference](https://atptoken.ai/docs/chat) before moving those calls.
 
 Teams that use the Anthropic or Google GenAI SDK don't need to switch to the OpenAI format: the same project key works with those SDKs at `https://api.atptoken.ai` ([Anthropic SDK](https://atptoken.ai/docs/sdk-anthropic), [Google GenAI SDK](https://atptoken.ai/docs/sdk-google)).
 
 ## What one workload costs on six models
 
-Take a classification service that handles 1 million requests a month, each with 1,000 input tokens and 300 output tokens. That is 1,000 million input tokens and 300 million output tokens. At the list rates on each model's page:
+Take a classification service that handles 1 million requests a month, each with 1,000 input tokens and 300 output tokens. That is 1,000 million input tokens and 300 million output tokens. At the prices on each model's page:
 
 | Model | Input / output per 1M tokens | Monthly input | Monthly output | Monthly total |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ Price is half of the decision. Run a few hundred of your real tickets through th
 
 1. List every place your code creates an OpenAI client and which endpoints it calls.
 2. Create one ATP project per service and enable only the models that service needs ([workspaces and projects](https://atptoken.ai/docs/resources)).
-3. Allocate credits to each project; the allocation is the ceiling ([budget caps](https://atptoken.ai/docs/cb-budget-caps)).
+3. Allocate credits to each project; it spends from that allocation and refuses requests once it is used up ([budget caps](https://atptoken.ai/docs/cb-budget-caps)).
 4. Issue one key per project and store it in your secret manager ([managing keys](https://atptoken.ai/docs/console-keys)).
 5. Change base URL, key and model id in staging. Compare outputs and token counts in Request logs ([usage and logs](https://atptoken.ai/docs/monitoring)).
 6. Move production one service at a time, then revoke the old OpenAI keys you no longer use.

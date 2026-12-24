@@ -143,6 +143,6 @@ Use the atptoken_docs tool to open the "start" page and summarize how to call AT
 
 ## 下一步
 
-- [连接 Coding agents](https://atptoken.ai/zh-cn/docs/agents/) — 用项目密钥让 Claude Code、Codex 等 agent 跑在 ATP 模型上。
+- [连接编程智能体](https://atptoken.ai/zh-cn/docs/agents/) — 用项目密钥让 Claude Code、Codex 等智能体跑在 ATP 模型上。
 - [Agent Skills](https://atptoken.ai/zh-cn/docs/agent-skills/) — 同样的指南做成本地文件，给不支持 MCP 的工具用。
 - [快速开始](https://atptoken.ai/zh-cn/docs/quickstart/) — 自己打第一个 API 请求。

@@ -26,7 +26,7 @@ There is no monthly fee. See the [pricing page](https://atptoken.ai/pricing/) fo
 
 ## Estimate a request
 
-Estimate a video, text, image or embedding request from the list rates:
+Estimate a video, text, image or embedding request from current prices:
 
 **Billing calculator**
 

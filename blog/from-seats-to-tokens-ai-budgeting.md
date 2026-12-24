@@ -1,14 +1,14 @@
 # Token-based pricing vs per-seat AI: a budgeting guide for finance leads (2026)
 
 > Source: https://atptoken.ai/blog/from-seats-to-tokens-ai-budgeting/
-> Published: 2026-09-04 · By: hung-chien (AI Growth & Brand Manager)
+> Published: 2026-09-04 · By: hung-chien (Technical Partnerships Manager)
 
 Token based pricing for finance leads: a 40-person seat vs token cost comparison, break-even math, a credits chargeback model and a monthly AI budget worksheet.
 
 ## TL;DR
 
 - Token-based pricing charges per input and output token at a per-model rate, so cost follows usage rather than headcount. Per-seat pricing charges a flat fee per named user whether they use it daily or twice a month.
-- In a worked 40-person example, Claude Team standard seats cost $1,000 a month on monthly billing, while the same team's chat usage priced at claude-sonnet-4-6 list rates comes to $586.15, with 8 heavy users above the seat price and 32 users far below it.
+- In a worked 40-person example, seats at an illustrative $25 each cost $1,000 a month, while the same team's chat usage priced at claude-sonnet-4-6 rates comes to $586.15, with 8 heavy users above the seat price and 32 users far below it.
 - Budget tokens per project: estimate requests × tokens × rate, add a buffer, allocate credits per project, and charge back on consumed credits at month-end.
 
 Token-based pricing is a billing model where you pay for the tokens an AI model reads and writes, at a per-million-token rate set per model, instead of a fixed fee per user. This guide puts per-seat and token pricing side by side for a 40-person team, works out the break-even point, and gives a finance lead a chargeback model and a monthly budgeting worksheet to copy.
@@ -23,13 +23,13 @@ Token-based pricing is a billing model where you pay for the tokens an AI model 
 
 ## Three AI pricing models finance will meet
 
-As of October 2026, the [Claude pricing page](https://claude.com/pricing) shows all three models from a single vendor:
+Finance teams will meet three pricing models:
 
-- Per seat: Claude Team standard seats are $25 per seat per month billed monthly, or $20 billed annually. Premium seats are $125 monthly or $100 annually.
-- Seat plus usage: Claude Enterprise lists "Seat price + usage at API rates", at $20 per seat per month billed annually, with usage cost that scales with model and task.
-- Token-based: API access charged per token. Claude Sonnet 4.6 is $3 per 1M input tokens and $15 per 1M output tokens ([Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)), the same as the ATP list rate for [claude-sonnet-4-6](https://atptoken.ai/models/claude-sonnet-4-6/).
+- Per seat: a flat monthly fee per named user, whether they use it daily or twice a month. The examples below use an illustrative $25 per seat per month.
+- Seat plus usage: a seat fee plus usage billed at API rates, so the usage part scales with model and task.
+- Token-based: API access charged per token at a rate set per model. On the ATP Token public price list, [claude-sonnet-4-6](https://atptoken.ai/models/claude-sonnet-4-6/) is $3 per 1M input tokens and $15 per 1M output tokens.
 
-Most companies end up with a mix: seats for people who chat with a model all day, and token billing for the applications, automations and agents that call models from code.
+A common setup is a mix: seats for people who chat with a model all day, and token billing for the applications, automations and agents that call models from code.
 
 ## Worked comparison: a 40-person team
 
@@ -45,7 +45,7 @@ Assumptions for one month with 21 working days, all requests on claude-sonnet-4-
 | Light | 12 | 2 | $0.018 | $0.756 | $9.07 |
 | Total | 40 | | | | $586.15 |
 
-The same 40 people on Claude Team standard seats cost 40 × $25 = $1,000 a month on monthly billing, or 40 × $20 = $800 on annual billing.
+The same 40 people on $25 seats cost 40 × $25 = $1,000 a month.
 
 Three things finance should take from this table:
 
@@ -88,7 +88,7 @@ Fill one row per workload. Take requests and average tokens from one full week o
 | code-review-bot | claude-sonnet-4-6 | 8,000 | 12,000 / 1,000 | $0.051 | $408.00 | $489.60 | 48,960 |
 | team-assistant (long docs) | claude-sonnet-4-6 | 6,720 | 20,000 / 600 | $0.069 | $463.68 | $556.42 | 55,642 |
 | team-assistant (standard) | claude-sonnet-4-6 | 6,804 | 3,000 / 600 | $0.018 | $122.47 | $146.97 | 14,697 |
-| Total | | | | | $2,435.19 | $2,922.23 | 292,224 |
+| Total | | | | | $2,435.19 | $2,922.24 | 292,224 |
 
 Rounded up per project, the allocations are 145,000, 1,500, 27,000, 49,000 and 70,500 credits, 293,000 in total. Three Scale top-ups of USD 1,000 (100,000 credits each) fund 300,000 credits and leave 7,000 unallocated at the organization level as a reserve. Rates come from each model's page; qwen-3-7-flash uses its rate for prompts up to 32K tokens.
 
@@ -104,7 +104,7 @@ A weekly look at consumed against allocated catches all four before month-end. T
 ## Setting this up in ATP Token
 
 1. Create a Team organization with one workspace per department and one project per workload ([console setup](https://atptoken.ai/docs/console-setup)).
-2. Top up through the Billing page (minimum USD 5; packages of USD 5, 50, 200 and 1,000) and allocate credits from the organization to workspaces and projects ([top up & wallet](https://atptoken.ai/docs/topup)). Top-ups are non-refundable.
+2. Top up through the Billing page (minimum USD 5; packages of USD 5, 50, 200 and 1,000). Top-ups credit your personal account; allocate from there to the organization in Resources, then to workspaces and projects ([top up & wallet](https://atptoken.ai/docs/topup)). Top-ups are non-refundable.
 3. Set each project's allowed models and create its `atp-` key, so spend by key equals spend by project.
 4. Each week, compare Allocated and Consumed in the allocation tree on the Usage page ([tracking spend](https://atptoken.ai/docs/spend)).
 5. At month-end, close from billing events and charge each cost center for consumed credits ([how credits work](https://atptoken.ai/docs/credits)).

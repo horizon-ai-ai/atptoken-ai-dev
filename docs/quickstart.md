@@ -6,7 +6,7 @@ Call a model with a project API key through the SDK you already use, then find t
 
 > **Before you start**
 >
-> - An ATP Token account: [sign up free](https://atptoken.ai/signup/)
+> - An ATP Token account: [create one free](https://atptoken.ai/signup/) with your work email, then sign in with Google or GitHub
 > - At least USD 5 in credits (500 credits). Without credits, requests return `402`.
 > - Python or Node.js installed, or just curl in a terminal.
 
@@ -17,7 +17,7 @@ Call a model with a project API key through the SDK you already use, then find t
 
 ## 1. Create an account and add credits
 
-Sign in to the [Console](https://atptoken.ai/console/). On your first sign-in you name your organization. Then open "Billing" and choose "Top up". The minimum is USD 5 (500 credits), and credits do not expire.
+Sign in to the [Console](https://atptoken.ai/console/); on your first sign-in, connect Google or GitHub when asked. Your account comes with a personal organization. Then open "Billing" and choose "Top up". The minimum is USD 5 (500 credits), and credits do not expire.
 If you use a team organization, top-ups go to your personal wallet first; then go to "Resources" and allocate credits to the workspace that will use them. See [Top-ups and wallets](https://atptoken.ai/docs/topup/).
 
 ## 2. Create an API key

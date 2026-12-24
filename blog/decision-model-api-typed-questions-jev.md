@@ -1,7 +1,7 @@
 # Decision model API: typed questions, probabilities, and how to call Jev (2026)
 
 > Source: https://atptoken.ai/blog/decision-model-api-typed-questions-jev/
-> Published: 2026-12-16 · By: hung-chien (AI Growth & Brand Manager)
+> Published: 2026-12-16 · By: hung-chien (Technical Partnerships Manager)
 
 A decision model API answers typed questions about text with probabilities in one synchronous call. The request, the three question types, SDK setup and billing on ATP Token.
 
@@ -123,7 +123,7 @@ Jev is governed like any other model on the platform: a project only reaches it 
 
 ## Cost and access
 
-Decision calls bill on input tokens only, so the cost follows the length of `state` plus your question text, not the answer. Rates are on the [pricing page](https://atptoken.ai/pricing). To check a charge, the walk-through in [how to read your AI bill](https://atptoken.ai/blog/how-to-read-your-ai-bill) works for decision calls too, because each one is a request in the project's log with its own input token count.
+Decision calls bill on input tokens only, so the cost follows the length of `state` plus your question text, not the answer. The jev rate has not been published yet; the [pricing page](https://atptoken.ai/pricing) lists it as coming soon. To check a charge, the walk-through in [how to read your AI bill](https://atptoken.ai/blog/how-to-read-your-ai-bill) works for decision calls too, because each one is a request in the project's log with its own input token count.
 
 Because the allowed list is checked per project, you can let one team call Jev while another cannot, and a key that leaks can only reach the models of its own project.
 

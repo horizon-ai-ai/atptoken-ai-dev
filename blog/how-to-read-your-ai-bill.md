@@ -1,7 +1,7 @@
 # LLM token cost: how to calculate it and read your AI bill, with 5-model examples (2026)
 
 > Source: https://atptoken.ai/blog/how-to-read-your-ai-bill/
-> Published: 2026-07-21 · By: hung-chien (AI Growth & Brand Manager)
+> Published: 2026-07-21 · By: hung-chien (Technical Partnerships Manager)
 
 LLM token cost explained: the per-request formula, one request priced on 5 models, input vs output ratios, cached and reasoning tokens, and how to read a bill.
 
@@ -13,7 +13,7 @@ LLM token cost explained: the per-request formula, one request priced on 5 model
 
 LLM token cost is what you pay a model for the tokens it reads (input) and writes (output), each charged at its own rate per million tokens. This guide gives you the formula, prices one real-sized request on five models, explains why output, cached and reasoning tokens change the math, and shows which fields to read when the monthly AI bill does not add up.
 
-All rates below are ATP list rates from each model page, as of October 2026. The vendor rates quoted for comparison link to the vendor's own pricing page.
+All rates below are ATP prices from each model page, as of October 2026.
 
 ## The token cost formula
 
@@ -40,7 +40,7 @@ At 100,000 replies a month that is $1,003.20. Output is only 24% of the tokens i
 The SDK response already carries the token counts. With the OpenAI format the fields are `usage.prompt_tokens` and `usage.completion_tokens`; with the Anthropic format they are `usage.input_tokens` and `usage.output_tokens`.
 
 ```python
-RATES = {  # USD per 1M tokens: (input, output), ATP list rates
+RATES = {  # USD per 1M tokens: (input, output), ATP prices
     "gpt-5.5": (5.00, 30.00),
     "claude-sonnet-4-6": (3.00, 15.00),
     "gemini-3-5-flash": (1.50, 9.00),
@@ -60,7 +60,7 @@ print(token_cost("claude-sonnet-4-6", 1284, 412))  # about (0.010032, 1.0032)
 
 Here is the 1,284-in / 412-out request priced on five models. The qwen-3-7-flash rate is its tier for prompts up to 32K tokens.
 
-| Model | ATP list rate (input / output per 1M) | Cost per request | Credits per request | Per 100k requests |
+| Model | ATP price (input / output per 1M) | Cost per request | Credits per request | Per 100k requests |
 |---|---|---|---|---|
 | [gpt-5.5](https://atptoken.ai/models/gpt-5.5/) | $5 / $30 | $0.01878 | 1.878 | $1,878.00 |
 | [claude-sonnet-4-6](https://atptoken.ai/models/claude-sonnet-4-6/) | $3 / $15 | $0.010032 | 1.0032 | $1,003.20 |
@@ -88,7 +88,7 @@ Two token types appear on vendor price sheets and confuse first-time readers.
 
 ### Cached input is a vendor pricing feature
 
-Some vendors price repeated prompt prefixes lower when they are served from cache. OpenAI lists GPT-5.5 cached input at $0.50 per 1M tokens against $5 for regular input ([OpenAI pricing](https://developers.openai.com/api/docs/pricing)). Anthropic prices cache reads at 0.1× the base input rate on most models, with cache writes at 1.25× (5-minute) or 2× (1-hour) ([Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)). These are vendor rates for calls made under those vendors' caching rules. ATP Token bills on input and output tokens per its [pricing model](https://atptoken.ai/docs/pricing-model), so plan ATP budgets on the input and output list rates.
+Some vendors price repeated prompt prefixes lower when they are served from cache, and the rates and rules differ by vendor and by model. ATP Token bills on input and output tokens per its [pricing model](https://atptoken.ai/docs/pricing-model), so plan ATP budgets on the input and output prices.
 
 ### Reasoning tokens bill as output
 
@@ -157,7 +157,7 @@ Multiply input tokens by the model's input rate and output tokens by its output 
 
 ### Why are output tokens more expensive than input tokens?
 
-Vendors price generation higher than reading. On ATP list rates, output costs 6× input on gpt-5.5, 5× on claude-sonnet-4-6 and 2× on deepseek-v4-flash, so a request with a short prompt and a long answer is mostly output cost.
+Vendors price generation higher than reading. On ATP prices, output costs 6× input on gpt-5.5, 5× on claude-sonnet-4-6 and 2× on deepseek-v4-flash, so a request with a short prompt and a long answer is mostly output cost.
 
 ### Are reasoning tokens billed?
 

@@ -1,7 +1,7 @@
 # LLM API 金鑰管理：一專案一金鑰，附 30 天遷移流程（2026）
 
 > 來源: https://atptoken.ai/zh-tw/blog/one-project-one-key/
-> 發表於: 2026-08-07 · 作者: hung-chien (AI 成長與品牌經理)
+> 發表於: 2026-08-07 · 作者: hung-chien (技術商務經理)
 
 LLM API 的 API 金鑰管理：共用金鑰會在哪裡出事、如何每個專案發一把金鑰、各環境金鑰放在哪，以及一份 30 天遷移流程。
 

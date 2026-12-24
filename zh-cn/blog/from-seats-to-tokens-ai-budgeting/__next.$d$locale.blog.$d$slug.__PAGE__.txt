@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
-4:I[51713,["/_next/static/chunks/3qn3q05ru2uue.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1tf9m4roaf2_i.js","/_next/static/chunks/0jc8a8y1y_w79.js","/_next/static/chunks/0t2a6shtbb87a.js"],"default"]
-a:I[97367,["/_next/static/chunks/3qn3q05ru2uue.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1tf9m4roaf2_i.js"],"OutletBoundary"]
+4:I[51713,["/_next/static/chunks/3qn3q05ru2uue.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/43apxzu9figkw.js","/_next/static/chunks/3tq9kpmr874c-.js","/_next/static/chunks/23yr8t3uh89f6.js"],"default"]
+a:I[97367,["/_next/static/chunks/3qn3q05ru2uue.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/43apxzu9figkw.js"],"OutletBoundary"]
 b:"$Sreact.suspense"
 :HL["/_next/static/chunks/1jwevguitou0r.css","style"]
-2:T50c,{"@context":"https://schema.org","@type":"BlogPosting","headline":"Token 计价 vs 按席位计价：写给财务负责人的 AI 预算指南（2026）","description":"Token 计价是什么、与按席位计价有何不同：40 人团队的成本对比、盈亏平衡计算、以点数分摊到项目的内部结算模型，以及每月 AI 预算测算表。","datePublished":"2026-09-04","dateModified":"2026-09-04","inLanguage":"zh-Hans-CN","keywords":"Token 计价, AI 预算, ATP","url":"https://atptoken.ai/zh-cn/blog/from-seats-to-tokens-ai-budgeting/","mainEntityOfPage":"https://atptoken.ai/zh-cn/blog/from-seats-to-tokens-ai-budgeting/","image":"https://atptoken.ai/og/zh-cn/blog/from-seats-to-tokens-ai-budgeting.jpg","author":{"@type":"Person","name":"hung-chien","jobTitle":"AI 增长与品牌经理","worksFor":{"@id":"https://www.horizon-ai.ai/#organization"}},"publisher":{"@id":"https://www.horizon-ai.ai/#organization"},"isPartOf":{"@type":"Blog","@id":"https://atptoken.ai/#blog","name":"ATP Token 观点","url":"https://atptoken.ai/blog/","description":"ATP Token 团队的实务笔记：企业 AI 治理、AI Token 用量账务，以及用一把密钥管理多个模型的日常。","inLanguage":"zh-Hans-CN","publisher":{"@id":"https://www.horizon-ai.ai/#organization"}}}3:T6d5,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"什么是 token 计价？","acceptedAnswer":{"@type":"Answer","text":"Token 计价是按模型读入（输入）与写出（输出）的 token 收费，两者各有每 100 万 token 的单价，且各模型不同。claude-sonnet-4-6（$3 / $15）处理 1,284 个输入与 412 个输出 token 的请求，成本是 $0.010032。"}},{"@type":"Question","name":"Token 计价会比按席位计价省钱吗？","acceptedAnswer":{"@type":"Answer","text":"取决于每个人用多少。按每次请求 $0.018 测算，用户每月约 1,389 次请求、即每个工作日约 66 次，才与 $25 的席位持平。如果每次提示都带长文档，持平点会降到每个工作日约 17 次。"}},{"@type":"Question","name":"财务会遇到哪些 AI 计价模式？","acceptedAnswer":{"@type":"Answer","text":"三种：按席位订阅（例如 Claude Team）、席位加用量（Claude Enterprise 列出席位价加上按 API 单价计算的用量），以及纯 token 计价的 API。很多公司会同时使用不止一种。"}},{"@type":"Question","name":"AI 成本怎么分摊到各部门？","acceptedAnswer":{"@type":"Answer","text":"把各部门的工作负载分到各自的项目，为每个项目分配点数，再按各成本中心实际消耗的点数结算，分配额只作为上限。在 ATP Token 上，1 点 = 0.01 美元。"}},{"@type":"Question","name":"Token 计价的 AI 用量怎么编预算？","acceptedAnswer":{"@type":"Answer","text":"每个工作负载用每月请求数 × 每次平均 token 数 × 模型单价，加上例如 20% 的缓冲，再换算成点数。每周对比已消耗与已分配，调整下个月的分配额。"}}]}5:T2979,<p>Token 计价是一种计费模式：按 AI 模型读入与写出的 token 数，依各模型每 100 万 token 的单价付费，不按用户人数收取固定费用。本文把按席位与 token 计价放在 40 人团队上并排对比，算出盈亏平衡点，并给出财务负责人可以直接套用的内部分摊模型与每月预算测算表。</p>
+2:T506,{"@context":"https://schema.org","@type":"BlogPosting","headline":"Token 计价 vs 按席位计价：写给财务负责人的 AI 预算指南（2026）","description":"Token 计价是什么、与按席位计价有何不同：40 人团队的成本对比、盈亏平衡计算、以点数分摊到项目的内部结算模型，以及每月 AI 预算测算表。","datePublished":"2026-09-04","dateModified":"2026-12-19","inLanguage":"zh-Hans-CN","keywords":"Token 计价, AI 预算, ATP","url":"https://atptoken.ai/zh-cn/blog/from-seats-to-tokens-ai-budgeting/","mainEntityOfPage":"https://atptoken.ai/zh-cn/blog/from-seats-to-tokens-ai-budgeting/","image":"https://atptoken.ai/og/zh-cn/blog/from-seats-to-tokens-ai-budgeting.jpg","author":{"@type":"Person","name":"hung-chien","jobTitle":"技术商务经理","worksFor":{"@id":"https://www.horizon-ai.ai/#organization"}},"publisher":{"@id":"https://www.horizon-ai.ai/#organization"},"isPartOf":{"@type":"Blog","@id":"https://atptoken.ai/#blog","name":"ATP Token 观点","url":"https://atptoken.ai/blog/","description":"ATP Token 团队的实务笔记：企业 AI 治理、AI Token 用量账务，以及用一把密钥管理多个模型的日常。","inLanguage":"zh-Hans-CN","publisher":{"@id":"https://www.horizon-ai.ai/#organization"}}}3:T6d5,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"什么是 token 计价？","acceptedAnswer":{"@type":"Answer","text":"Token 计价是按模型读入（输入）与写出（输出）的 token 收费，两者各有每 100 万 token 的单价，且各模型不同。claude-sonnet-4-6（$3 / $15）处理 1,284 个输入与 412 个输出 token 的请求，成本是 $0.010032。"}},{"@type":"Question","name":"Token 计价会比按席位计价省钱吗？","acceptedAnswer":{"@type":"Answer","text":"取决于每个人用多少。按每次请求 $0.018 测算，用户每月约 1,389 次请求、即每个工作日约 66 次，才与 $25 的席位持平。如果每次提示都带长文档，持平点会降到每个工作日约 17 次。"}},{"@type":"Question","name":"财务会遇到哪些 AI 计价模式？","acceptedAnswer":{"@type":"Answer","text":"三种：按席位订阅（例如 Claude Team）、席位加用量（Claude Enterprise 列出席位价加上按 API 单价计算的用量），以及纯 token 计价的 API。很多公司会同时使用不止一种。"}},{"@type":"Question","name":"AI 成本怎么分摊到各部门？","acceptedAnswer":{"@type":"Answer","text":"把各部门的工作负载分到各自的项目，为每个项目分配点数，再按各成本中心实际消耗的点数结算，分配额只作为上限。在 ATP Token 上，1 点 = 0.01 美元。"}},{"@type":"Question","name":"Token 计价的 AI 用量怎么编预算？","acceptedAnswer":{"@type":"Answer","text":"每个工作负载用每月请求数 × 每次平均 token 数 × 模型单价，加上例如 20% 的缓冲，再换算成点数。每周对比已消耗与已分配，调整下个月的分配额。"}}]}5:T2860,<p>Token 计价是一种计费模式：按 AI 模型读入与写出的 token 数，依各模型每 100 万 token 的单价付费，不按用户人数收取固定费用。本文把按席位与 token 计价放在 40 人团队上并排对比，算出盈亏平衡点，并给出财务负责人可以直接套用的内部分摊模型与每月预算测算表。</p>
 <table>
 <thead>
 <tr>
@@ -39,13 +39,13 @@ b:"$Sreact.suspense"
 </tr>
 </tbody></table>
 <h2 id="财务会遇到的三种-ai-计价模式">财务会遇到的三种 AI 计价模式</h2>
-<p>截至 2026 年 10 月，<a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude 定价页</a>上同一家厂商就有三种模式：</p>
+<p>财务会遇到三种计价模式：</p>
 <ul>
-<li>按席位：Claude Team 标准席位按月付费为每席每月 $25，按年付费为 $20。Premium 席位按月 $125、按年 $100。</li>
-<li>席位加用量：Claude Enterprise 写的是「席位价 + 按 API 单价计算的用量」，每席每月 $20、按年付费，用量成本随模型与任务变化。</li>
-<li>Token 计价：API 按 token 收费。Claude Sonnet 4.6 为每 100 万输入 token $3、每 100 万输出 token $15（<a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic 定价</a>），与 <a href="/zh-cn/models/claude-sonnet-4-6/">claude-sonnet-4-6</a> 的 ATP 标价相同。</li>
+<li>按席位：每位具名用户每月固定费用，不论每天用还是一个月用两次。以下测算用每席每月 $25 作为示意价。</li>
+<li>席位加用量：席位费加上按 API 单价计算的用量，用量部分随模型与任务变化。</li>
+<li>Token 计价：API 按 token 收费，单价因模型而异。ATP Token 公开价格表上，<a href="/zh-cn/models/claude-sonnet-4-6/">claude-sonnet-4-6</a> 为每 100 万输入 token $3、每 100 万输出 token $15。</li>
 </ul>
-<p>多数公司最后是混合使用：整天和模型对话的人用席位，从代码调用模型的应用、自动化与 agent 用 token 计价。</p>
+<p>常见的做法是混合使用：整天和模型对话的人用席位，从代码调用模型的应用、自动化与智能体用 token 计价。</p>
 <h2 id="实算对比-40-人团队">实算对比：40 人团队</h2>
 <p>假设一个月 21 个工作日，所有请求都使用 claude-sonnet-4-6（$3 / $15）：</p>
 <ul>
@@ -96,14 +96,14 @@ b:"$Sreact.suspense"
 <td>$586.15</td>
 </tr>
 </tbody></table>
-<p>同样 40 人使用 Claude Team 标准席位，按月付费是 40 × $25 = 每月 $1,000，按年付费是 40 × $20 = $800。</p>
+<p>同样 40 人若用每席 $25 的席位，每月是 40 × $25 = $1,000。</p>
 <p>财务可以从这张表看出三点：</p>
 <ol>
 <li>持平点要逐人看。每次 $0.018 时，用户每月 $25 ÷ $0.018 = 1,389 次请求才与 $25 席位持平，约每个工作日 66 次。每次 $0.069 时约每月 362 次，即每个工作日 17 次。</li>
 <li>重度分组每人 token 成本 $57.96，是 $25 席位的两倍以上；轻度分组每人不到 $1。</li>
 <li>这个对比只计算模型用量。席位包含厂商的对话应用与功能；token 用量则需要内部工具或集成来调用 API，这部分也有成本。</li>
 </ol>
-<p>Agent 类工作的量级完全不同。Anthropic 表示 Claude Code 平均每位开发者每个活跃日约 $13，每月约 $150 到 $250（<a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">Claude Code 成本</a>），是上面对话用量的好几倍。编程 agent 请单独列一行预算。</p>
+<p>智能体类工作的量级完全不同。Anthropic 表示 Claude Code 平均每位开发者每个活跃日约 $13，每月约 $150 到 $250（<a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">Claude Code 成本</a>），是上面对话用量的好几倍。编程智能体请单独列一行预算。</p>
 <h2 id="以项目点数做内部分摊">以项目点数做内部分摊</h2>
 <p>席位的内部分摊很简单：各部门席位数 × 单价。Token 的分摊多一步，因为花费落在工作负载上，不直接对应到人。月底结账时站得住的做法是：</p>
 <ul>
@@ -255,7 +255,7 @@ b:"$Sreact.suspense"
 <td></td>
 <td></td>
 <td>$2,435.19</td>
-<td>$2,922.23</td>
+<td>$2,922.24</td>
 <td>292,224</td>
 </tr>
 </tbody></table>
@@ -265,26 +265,26 @@ b:"$Sreact.suspense"
 <li>换模型。proposal-drafts 从 gpt-5.5 换到 claude-sonnet-4-6，用量不变，每次成本从 $0.075 变成 $0.0405。换之前与换之后都可以查看<a href="/zh-cn/models/compare/">模型对比页</a>。</li>
 <li>上下文变长。support-bot 的提示从 1,284 涨到 4,000 输入 token，每条回复成本从 $0.010032 变成 $0.01818。</li>
 <li>推理 token。OpenAI 与 Anthropic 都把推理 token 按输出计费，开启 extended thinking 可能让输出成本成倍增加，回答看起来却没变。</li>
-<li>Agent。每一步都重发上下文；Anthropic 表示在 plan mode 下，agent teams 的 token 用量约为普通会话的 7 倍。</li>
+<li>智能体。每一步都重发上下文；Anthropic 表示在 plan mode 下，agent teams 的 token 用量约为普通会话的 7 倍。</li>
 </ul>
 <p>每周对比一次已消耗与已分配，四种情况都能在月底前发现。数字怎么读，见 <a href="/zh-cn/blog/how-to-read-your-ai-bill/">LLM token 成本怎么算</a>。</p>
 <h2 id="在-atp-token-上怎么设置">在 ATP Token 上怎么设置</h2>
 <ol>
 <li>创建 Team 组织，每个部门一个工作区、每个工作负载一个项目（<a href="/zh-cn/docs/console-setup/" class="doc-term-def" data-def="账号的最上层，底下再分 工作区 与 项目。">设置组织</a>）。</li>
-<li>在账务页充值（最低 5 美元；套餐有 5、50、200、1,000 美元），再从组织把点数分配到工作区与项目（<a href="/zh-cn/docs/topup/" class="doc-term-def" data-def="为钱包加值点数，USD 5 起充值，用多少付多少。">充值与钱包</a>）。充值不可退款。</li>
+<li>在账务页充值（最低 5 美元；套餐有 5、50、200、1,000 美元）。充值会先进入你的个人账户，再在「资源」从个人账户拨给组织，并分配到工作区与项目（<a href="/zh-cn/docs/topup/" class="doc-term-def" data-def="为钱包加值点数，USD 5 起充值，用多少付多少。">充值与钱包</a>）。充值不可退款。</li>
 <li>设置每个项目的可用模型并创建 <code>atp-</code> 密钥，让按密钥的花费等于按项目的花费。</li>
 <li>每周在用量页的分配树对比 Allocated 与 Consumed（<a href="/zh-cn/docs/spend/">跟踪花费</a>）。</li>
-<li>月底用账务事件结账，按各成本中心消耗的点数分摊（<a href="/zh-cn/docs/credits/" class="doc-term-def" data-def="计费单位。1 点＝USD 0.01；用量依各模型牌价换算成点数扣抵。">点数如何运作</a>）。</li>
+<li>月底用账务事件结账，按各成本中心消耗的点数分摊（<a href="/zh-cn/docs/credits/" class="doc-term-def" data-def="计费单位。1 点＝USD 0.01；用量按各模型价格换算成点数扣抵。">点数如何运作</a>）。</li>
 </ol>
 <p><a href="/zh-cn/pricing/">查看定价</a></p>
 <h2 id="延伸阅读">延伸阅读</h2>
 <ul>
 <li><a href="/zh-cn/blog/enterprise-ai-cost-management-guide/">企业 AI 成本管理与 LLM 成本优化指南</a></li>
 <li><a href="/zh-cn/blog/ai-spending-caps-that-work/">真正有效的 AI 花费上限</a></li>
-<li><a href="/zh-cn/blog/what-is-the-agent-tax/">什么是 agent tax？</a></li>
-</ul>0:{"rsc":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://atptoken.ai/zh-cn/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"观点\",\"item\":\"https://atptoken.ai/zh-cn/blog/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Token 计价 vs 按席位计价：写给财务负责人的 AI 预算指南（2026）\",\"item\":\"https://atptoken.ai/zh-cn/blog/from-seats-to-tokens-ai-budgeting/\"}]}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$3"}}]],["$","$L4",null,{"data":{"lang":"zh-CN","post":{"slug":"from-seats-to-tokens-ai-budgeting","title":"Token 计价 vs 按席位计价：写给财务负责人的 AI 预算指南（2026）","metaTitle":"Token 计价 vs 按席位计价：AI 预算指南（2026）","description":"Token 计价是什么、与按席位计价有何不同：40 人团队的成本对比、盈亏平衡计算、以点数分摊到项目的内部结算模型，以及每月 AI 预算测算表。","date":"2026-09-04","tags":["Token 计价","AI 预算","ATP"],"author":"hung-chien","authorTitle":"AI 增长与品牌经理","tldr":["Token 计价按每次请求的输入与输出 token、依各模型单价收费，成本随用量变化，与人数无关。按席位计价则是每位实名用户固定月费，不管天天用还是一个月用两次。","以 40 人团队测算：Claude Team 标准席位按月付费为每月 $1,000；同一团队的对话用量按 claude-sonnet-4-6 标价计算是 $586.15，其中 8 位重度用户高于席位价，另外 32 位远低于席位价。","按项目编制 token 预算：请求数 × token 数 × 单价，加上缓冲，按项目分配点数，月底按实际消耗点数做内部分摊。"],"faq":[{"q":"什么是 token 计价？","a":"Token 计价是按模型读入（输入）与写出（输出）的 token 收费，两者各有每 100 万 token 的单价，且各模型不同。claude-sonnet-4-6（$3 / $15）处理 1,284 个输入与 412 个输出 token 的请求，成本是 $0.010032。"},{"q":"Token 计价会比按席位计价省钱吗？","a":"取决于每个人用多少。按每次请求 $0.018 测算，用户每月约 1,389 次请求、即每个工作日约 66 次，才与 $25 的席位持平。如果每次提示都带长文档，持平点会降到每个工作日约 17 次。"},{"q":"财务会遇到哪些 AI 计价模式？","a":"三种：按席位订阅（例如 Claude Team）、席位加用量（Claude Enterprise 列出席位价加上按 API 单价计算的用量），以及纯 token 计价的 API。很多公司会同时使用不止一种。"},{"q":"AI 成本怎么分摊到各部门？","a":"把各部门的工作负载分到各自的项目，为每个项目分配点数，再按各成本中心实际消耗的点数结算，分配额只作为上限。在 ATP Token 上，1 点 = 0.01 美元。"},{"q":"Token 计价的 AI 用量怎么编预算？","a":"每个工作负载用每月请求数 × 每次平均 token 数 × 模型单价，加上例如 20% 的缓冲，再换算成点数。每周对比已消耗与已分配，调整下个月的分配额。"}],"readingMinutes":5,"cover":"from-seats-to-tokens-ai-budgeting","html":"$5"},"newer":{"slug":"decision-model-api-typed-questions-jev","title":"决策模型 API：带类型的问题、概率，以及如何调用 Jev（2026）","date":"2026-12-16","cover":"decision-model-api-typed-questions-jev"},"older":{"slug":"shadow-ai-governed-control-plane","title":"什么是 Shadow AI（影子 AI）？风险、实例与收回管控的方法（2026）","date":"2026-09-02","cover":"shadow-ai-governed-control-plane"}}}]],["$L6","$L7","$L8"],"$L9"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"haNozfyuvGIa_AUWbHDrV"}
+<li><a href="/zh-cn/blog/what-is-the-agent-tax/">什么是智能体税？</a></li>
+</ul>0:{"rsc":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://atptoken.ai/zh-cn/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"观点\",\"item\":\"https://atptoken.ai/zh-cn/blog/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Token 计价 vs 按席位计价：写给财务负责人的 AI 预算指南（2026）\",\"item\":\"https://atptoken.ai/zh-cn/blog/from-seats-to-tokens-ai-budgeting/\"}]}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$3"}}]],["$","$L4",null,{"data":{"lang":"zh-CN","post":{"slug":"from-seats-to-tokens-ai-budgeting","title":"Token 计价 vs 按席位计价：写给财务负责人的 AI 预算指南（2026）","metaTitle":"Token 计价 vs 按席位计价：AI 预算指南（2026）","description":"Token 计价是什么、与按席位计价有何不同：40 人团队的成本对比、盈亏平衡计算、以点数分摊到项目的内部结算模型，以及每月 AI 预算测算表。","date":"2026-09-04","updated":"2026-12-19","tags":["Token 计价","AI 预算","ATP"],"author":"hung-chien","authorTitle":"技术商务经理","tldr":["Token 计价按每次请求的输入与输出 token、依各模型单价收费，成本随用量变化，与人数无关。按席位计价则是每位实名用户固定月费，不管天天用还是一个月用两次。","以 40 人团队测算：每席 $25 的示意席位价每月 $1,000；同一团队的对话用量按 claude-sonnet-4-6 的价格计算是 $586.15，其中 8 位重度用户高于席位价，另外 32 位远低于席位价。","按项目编制 token 预算：请求数 × token 数 × 单价，加上缓冲，按项目分配点数，月底按实际消耗点数做内部分摊。"],"faq":[{"q":"什么是 token 计价？","a":"Token 计价是按模型读入（输入）与写出（输出）的 token 收费，两者各有每 100 万 token 的单价，且各模型不同。claude-sonnet-4-6（$3 / $15）处理 1,284 个输入与 412 个输出 token 的请求，成本是 $0.010032。"},{"q":"Token 计价会比按席位计价省钱吗？","a":"取决于每个人用多少。按每次请求 $0.018 测算，用户每月约 1,389 次请求、即每个工作日约 66 次，才与 $25 的席位持平。如果每次提示都带长文档，持平点会降到每个工作日约 17 次。"},{"q":"财务会遇到哪些 AI 计价模式？","a":"三种：按席位订阅（例如 Claude Team）、席位加用量（Claude Enterprise 列出席位价加上按 API 单价计算的用量），以及纯 token 计价的 API。很多公司会同时使用不止一种。"},{"q":"AI 成本怎么分摊到各部门？","a":"把各部门的工作负载分到各自的项目，为每个项目分配点数，再按各成本中心实际消耗的点数结算，分配额只作为上限。在 ATP Token 上，1 点 = 0.01 美元。"},{"q":"Token 计价的 AI 用量怎么编预算？","a":"每个工作负载用每月请求数 × 每次平均 token 数 × 模型单价，加上例如 20% 的缓冲，再换算成点数。每周对比已消耗与已分配，调整下个月的分配额。"}],"readingMinutes":5,"cover":"from-seats-to-tokens-ai-budgeting","html":"$5"},"newer":{"slug":"decision-model-api-typed-questions-jev","title":"决策模型 API：带类型的问题、概率，以及如何调用 Jev（2026）","date":"2026-12-16","cover":"decision-model-api-typed-questions-jev"},"older":{"slug":"shadow-ai-governed-control-plane","title":"什么是 Shadow AI（影子 AI）？风险、实例与收回管控的方法（2026）","date":"2026-09-02","cover":"shadow-ai-governed-control-plane"}}}]],["$L6","$L7","$L8"],"$L9"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"moO0FId5HnMh4nDJHfjLE"}
 6:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1jwevguitou0r.css","precedence":"next"}]
-7:["$","script","script-0",{"src":"/_next/static/chunks/0jc8a8y1y_w79.js","async":true}]
-8:["$","script","script-1",{"src":"/_next/static/chunks/0t2a6shtbb87a.js","async":true}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/3tq9kpmr874c-.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/23yr8t3uh89f6.js","async":true}]
 9:["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]
 c:null

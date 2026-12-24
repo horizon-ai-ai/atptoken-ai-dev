@@ -1,7 +1,7 @@
 # AI 治理清单：模型 API 使用的 12 个可验证检查项（2026）
 
 > 来源: https://atptoken.ai/zh-cn/blog/ai-governance-checklist/
-> 发表于: 2026-07-14 · 作者: hung-chien (AI 增长与品牌经理)
+> 发表于: 2026-07-14 · 作者: hung-chien (技术商务经理)
 
 AI 治理清单：针对模型 API 使用的 12 个检查项，每项都有负责人、完成标准与审计证据，并对照 NIST AI RMF 框架的四大功能。
 
@@ -15,7 +15,7 @@ AI 治理清单是一份可以逐项验证的管控清单，每一项都有负�
 
 ## 这份清单覆盖什么
 
-这是一份针对模型 API 使用的运营型清单，范围是 API 密钥、模型访问、数据边界、费用与事件响应。偏见与公平性测试、透明度与可解释性、模型验证，以及 AI 决策对人的影响，都不在范围内。这些请参考 [NIST AI 风险管理框架](https://www.nist.gov/itl/ai-risk-management-framework)（AI RMF 1.0，2023 年 1 月 26 日发布）及其生成式 AI 配置文件 NIST-AI-600-1（2024 年 7 月 26 日发布）。
+这是一份针对模型 API 使用的运营型清单，范围是 API 密钥、模型访问、数据边界、费用与事件响应。偏见与公平性测试、透明度与可解释性、模型验证，以及 AI 决策对人的影响，都不在范围内。这些请参考 [NIST AI 风险管理框架](https://www.nist.gov/itl/ai-risk-management-framework)（AI RMF 1.0，2023 年 1 月 26 日发布）及其生成式 AI 配置文件 NIST AI 600-1（2024 年 7 月 26 日发布）。NIST 已于 2026 年 12 月 9 日发布 SI 风险管理框架 2.0 草案，公开征求意见至 2027 年 2 月 8 日。
 
 ## 12 个检查项一览
 
@@ -170,7 +170,7 @@ ATP Token 覆盖发生在 API 路径上的检查项。数据分级（第 5 项�
 | 3、7 | 点数按组织 → 工作区 → 项目分配，项目只能花被分配到的额度；用量页显示各层级的已分配与已消耗 | [配置团队预算上限](https://atptoken.ai/zh-cn/docs/cb-budget-caps) |
 | 4 | 允许的模型按项目设置（至少一个）；调用其他模型会在发到厂商之前返回 `403` | [工作区与项目](https://atptoken.ai/zh-cn/docs/resources)、[工作原理](https://atptoken.ai/zh-cn/docs/how-it-works) |
 | 8 | 逐条请求日志，含时间、范围、模型、状态、请求 ID 与输入／输出 token；每个响应都带 `x-request-id`；保留 7 天，审计期间较长时需导出 | [用量与日志](https://atptoken.ai/zh-cn/docs/monitoring)、[请求日志 API](https://atptoken.ai/zh-cn/docs/console-api-logs) |
-| 9 | 11 家厂商 70+ 个模型用同一种单位：1 点数 = 0.01 美元；用量页按模型和密钥拆分 | [点数如何运作](https://atptoken.ai/zh-cn/docs/credits)、[跟踪花费](https://atptoken.ai/zh-cn/docs/spend) |
+| 9 | 100+ 个模型用同一种单位：1 点数 = 0.01 美元；用量页按模型和密钥拆分 | [点数如何运作](https://atptoken.ai/zh-cn/docs/credits)、[跟踪花费](https://atptoken.ai/zh-cn/docs/spend) |
 | 11、12 | 活动日志记录登录、邀请、额度变更与资源更新；用量页的每把密钥 token 总数可找出闲置密钥 | [用量与日志](https://atptoken.ai/zh-cn/docs/monitoring) |
 
 第 8 项中，保留 7 天的请求日志定位是排障用。如果审计期间更长，就定期调用 Console API 的请求日志接口，把结果存到自己的存储里。

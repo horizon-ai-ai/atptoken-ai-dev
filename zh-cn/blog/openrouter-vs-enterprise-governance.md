@@ -1,14 +1,14 @@
 # OpenRouter 替代方案（团队版）：费用、预算与模型管控对比（2026）
 
 > 来源: https://atptoken.ai/zh-cn/blog/openrouter-vs-enterprise-governance/
-> 发表于: 2026-08-26 · 作者: hung-chien (AI 增长与品牌经理)
+> 发表于: 2026-08-26 · 作者: hung-chien (技术商务经理)
 
 OpenRouter 替代方案对比：OpenRouter 怎么收费、预算和模型白名单怎么运作，以及 LiteLLM、Vercel AI Gateway、ATP Token 各自适合什么场景。
 
 ## 重点摘要
 
-- 截至 2026 年 10 月，OpenRouter 按量付费方案在购买点数时，银行卡支付收 5.5% 平台费（Business 方案 8%，最低 0.80 美元），模型 token 按供应商原价计费。
-- OpenRouter 已经有组织、工作区和 guardrails，可以对成员或密钥设置预算和模型白名单。团队换掉它的原因在别处：必须自建、计费方式、按项目预付的预算，或需要的 SDK 格式和模型。
+- 截至 2026 年 10 月，OpenRouter 按量付费方案在购买点数时，银行卡支付收 5.5% 平台费（最低 0.80 美元），Business 方案收 8%，模型 token 按供应商原价计费。
+- OpenRouter 已经有组织、各套餐都能用的工作区预算，也能用 guardrails 对成员或密钥设置预算和模型白名单。团队换掉它的原因在别处：必须自建、计费方式、按项目预付的预算，或需要的 SDK 格式和模型。
 - 必须自建选 LiteLLM，已经部署在 Vercel 选 Vercel AI Gateway；如果希望每个项目有预付点数额度和自己的模型白名单，覆盖文本、图像和视频模型，选 ATP Token。
 
 OpenRouter 替代方案，指的是当 OpenRouter 的计费、管控或模型目录不符合团队的采购和治理方式时，另一种“用一个 API 调用多家模型”的做法。本文整理截至 2026 年 10 月 OpenRouter 的收费和管控功能，用同一份清单对比 LiteLLM、Vercel AI Gateway 和 ATP Token，最后附上迁移代码。
@@ -18,14 +18,16 @@ OpenRouter 替代方案，指的是当 OpenRouter 的计费、管控或模型目
 | | OpenRouter | LiteLLM | Vercel AI Gateway | ATP Token |
 |---|---|---|---|---|
 | 部署方式 | 托管 | 自建、开源 | 托管 | 托管 |
-| 你付的钱 | 供应商价格＋购买点数的手续费 | 自己的供应商账单＋服务器成本 | 供应商标价，可能另有支付手续费 | 预付点数，按各模型标价扣减 |
-| 预算挂在哪里 | API 密钥、成员；工作区需 Enterprise | 密钥、用户、团队、客户 | 团队、项目、密钥、成员 | 组织 → 工作区之下的项目额度 |
+| 你付的钱 | 供应商价格＋购买点数的手续费 | 自己的供应商账单＋服务器成本 | 供应商标价，可能另有支付手续费 | 预付点数；公开价格表，不收平台费 |
+| 预算挂在哪里 | API 密钥、成员、工作区 | 密钥、用户、团队、客户 | 团队、项目、密钥、成员 | 组织 → 工作区之下的项目额度 |
 | 达到上限时 | 拒绝请求 | 拒绝请求 | HTTP 402（软上限） | 项目余额用完返回 HTTP 402 |
-| 模型白名单 | 对成员或密钥设置 guardrails | 按密钥或团队设置 access group | 供应商白名单（付费增购） | 每个项目一份，在发往供应商之前检查（403） |
+| 模型白名单 | 对成员或密钥设置 guardrails | 按密钥或团队设置 access group | 全团队的模型或供应商限制（付费增购） | 每个项目一份，在发往供应商之前检查（403） |
 | API 格式 | OpenAI 兼容、Anthropic Messages | OpenAI 兼容 | AI SDK、OpenAI Chat 与 Responses、Anthropic | OpenAI、Anthropic、Gemini |
-| 模型目录 | 500+ 模型、80+ 供应商 | 你配置的任何供应商 | 文本、图像、视频、语音、向量 | 70+ 个文本、图像、视频、音频和向量模型 |
+| 模型目录 | 700+ 模型、100+ 供应商 | 你配置的任何供应商 | 文本、图像、视频、语音、向量 | 100+ 个文本、图像、视频、音频和向量模型 |
 
-资料来源：[OpenRouter 定价](https://openrouter.ai/pricing)、[OpenRouter guardrails](https://openrouter.ai/docs/guides/features/guardrails)、[LiteLLM 预算](https://docs.litellm.ai/docs/proxy/users)、[Vercel AI Gateway 预算](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets)、[ATP 运作方式](https://atptoken.ai/zh-cn/docs/how-it-works)。
+资料来源：[OpenRouter 定价](https://openrouter.ai/pricing)、[OpenRouter guardrails](https://openrouter.ai/docs/guides/features/guardrails)、[LiteLLM 预算](https://docs.litellm.ai/docs/proxy/budgets)、[Vercel AI Gateway 预算](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets)、[ATP 运作方式](https://atptoken.ai/zh-cn/docs/how-it-works)。
+
+逐项对比与出处：[ATP Token vs OpenRouter](https://atptoken.ai/zh-cn/compare/atp-token-vs-openrouter/)、[ATP Token vs LiteLLM](https://atptoken.ai/zh-cn/compare/atp-token-vs-litellm/)、[ATP Token vs Vercel AI Gateway](https://atptoken.ai/zh-cn/compare/atp-token-vs-vercel-ai-gateway/)。
 
 ## OpenRouter 怎么收费（截至 2026 年 10 月）
 
@@ -44,11 +46,11 @@ OpenRouter 不在 token 价格上加价，官方说法是按供应商价格转�
 有些对比文章（包括本文旧版）把 OpenRouter 描述成没有团队管控的开发者钱包，这已经过时了。
 
 - 组织共用一个点数池，只有管理员能购买点数、修改账务、供应商和隐私设置。
-- [工作区](https://openrouter.ai/docs/guides/features/workspaces)可以把 API 密钥、路由默认值、guardrails 和监控分开，例如分成测试和生产环境。
+- [工作区](https://openrouter.ai/docs/guides/features/workspaces)可以把 API 密钥、路由默认值、guardrails 和监控分开，例如分成测试和生产环境。每个工作区可以设置每日、每周、每月和终身预算，各套餐都能用（[工作区预算](https://openrouter.ai/docs/guides/features/workspaces/workspace-budgets)，2026 年 12 月 22 日查证）。
 - [Guardrails](https://openrouter.ai/docs/guides/features/guardrails) 可以挂在成员或密钥上，组合按天、周、月重置的美元预算、模型白名单、供应商白名单、零数据保留规则，以及提示注入或个人信息过滤。多条同时生效时，以最严格的为准。
 - 每个 API 密钥都能设置自己的点数上限，所有方案都支持。
 - 所有方案都有活动日志和导出，可以按模型、密钥或成员分组。
-- Claude Code 可以接入 OpenRouter 的 Anthropic 兼容端点（[配置说明](https://openrouter.ai/docs/guides/guides/claude-code-integration)）。
+- Claude Code 可以接入 OpenRouter 的 Anthropic 兼容端点（[配置说明](https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration)）。
 
 如果这些管控已经够用，手续费也能接受，继续用 OpenRouter 是合理的。
 
@@ -57,8 +59,8 @@ OpenRouter 不在 token 价格上加价，官方说法是按供应商价格转�
 常见原因，每一条都对应文档里查得到的差异：
 
 1. 网关必须部署在公司网络内，或者流量只能发往公司自己持有的供应商账号。
-2. 财务希望预算绑定到产品线或成本中心。OpenRouter 在 Enterprise 以下，预算挂在成员和密钥上；工作区预算需要 Enterprise。
-3. 财务希望使用不会过期的预付点数，提前拨给每个项目。
+2. 财务希望提前把钱拨给各产品线或成本中心。OpenRouter 的工作区在各套餐都能设置预算，但它限制的是从组织共用点数花掉多少，不会先把点数拨出来。
+3. 财务希望预付点数不会过期。OpenRouter 保留在购买一年后让未用点数失效的权利。
 4. 部分应用用的是 Google GenAI SDK，团队希望网关直接支持这个格式，不必改写。
 
 下面每个替代方案分别回应其中几项。
@@ -77,15 +79,15 @@ OpenRouter 不在 token 价格上加价，官方说法是按供应商价格转�
 - 适合：已经部署在 Vercel 的团队，或想要托管网关、又不想在 token 上付平台费的人。
 - 费用：token 不加价、不收平台费；可能有支付手续费；Enterprise 可开发票（[定价](https://vercel.com/docs/ai-gateway/pricing)）。
 - 管控：可以对团队、项目、API 密钥或成员设置预算，按天、周、月或不重置；超出后返回 HTTP 402；在 50%、75%、100% 发邮件提醒。
-- 需要注意：Vercel 自己说明预算是软上限，越过上限的那一笔请求仍会完成。使用自带供应商密钥的消费不计入预算。团队级供应商白名单每 1,000 次请求收 0.10 美元。
+- 需要注意：Vercel 自己说明预算是软上限，越过上限的那一笔请求仍会完成。使用自带供应商密钥的消费不计入预算。团队级模型或供应商限制每 1,000 次计费请求收 0.10 美元；单次请求的供应商筛选免费。
 
 ### ATP Token：项目预付额度＋每个项目自己的模型白名单
 
 - 适合：多个团队共用一笔 AI 预算，财务希望每个项目先拨款、并且只能调用审核过的模型。
-- 费用：按输入和输出 token、以各模型标价计量，从点数中扣减。1 点 = 0.01 美元，充值 5 美元起，按量付费的点数不会过期（[点数](https://atptoken.ai/zh-cn/docs/credits)、[充值](https://atptoken.ai/zh-cn/docs/topup)、[定价](https://atptoken.ai/zh-cn/pricing)）。
+- 费用：按输入和输出 token、以公开价格表上的各模型价格计量，从点数中扣减，不收平台费。1 点 = 0.01 美元，充值 5 美元起，按量付费的点数不会过期（[点数](https://atptoken.ai/zh-cn/docs/credits)、[充值](https://atptoken.ai/zh-cn/docs/topup)、[定价](https://atptoken.ai/zh-cn/pricing)）。
 - 管控：点数从组织往下拨到工作区、再到项目，项目只能花被拨到的额度，用完返回 402。每个项目有允许的模型清单，调用清单外的模型会在发往供应商之前返回 403（[运作方式](https://atptoken.ai/zh-cn/docs/how-it-works)）。
 - 格式：OpenAI、Anthropic、Google GenAI 官方 SDK 都能直接使用，只需更换 base URL 和密钥（[OpenAI SDK](https://atptoken.ai/zh-cn/docs/sdk-openai)、[Google GenAI SDK](https://atptoken.ai/zh-cn/docs/sdk-google)）。
-- 需要注意：模型目录比 OpenRouter 小（11 家供应商、70+ 个模型，对比 500+）。点数不可退款。请求日志保留 7 天，月度复盘需要的数据请提前导出。
+- 需要注意：模型目录比 OpenRouter 小（100+ 个模型，对比 700+）。点数不可退款。请求日志保留 7 天，月度复盘需要的数据请提前导出。
 
 Portkey 和 Helicone 也常出现在“OpenRouter 替代方案”清单里，放在 [LLM 网关对比](https://atptoken.ai/zh-cn/blog/ai-gateway-comparison-2026)中一起讨论。
 
@@ -118,7 +120,7 @@ Portkey 和 Helicone 也常出现在“OpenRouter 替代方案”清单里，放
 如果你的代码用 OpenAI SDK 调用 OpenRouter，迁移只需更换 base URL、密钥和模型 id。
 
 1. 在控制台创建项目，勾选允许的模型，例如 [claude-sonnet-4-6](https://atptoken.ai/zh-cn/models/claude-sonnet-4-6/) 和 [deepseek-v4-flash](https://atptoken.ai/zh-cn/models/deepseek-v4-flash/)（[工作区与项目](https://atptoken.ai/zh-cn/docs/resources)）。
-2. 给项目拨点数，这个金额就是它的上限（[预算上限配置](https://atptoken.ai/zh-cn/docs/cb-budget-caps)）。
+2. 给项目拨点数，项目从这笔额度扣点，用完后拒绝请求（[预算上限配置](https://atptoken.ai/zh-cn/docs/cb-budget-caps)）。
 3. 为项目创建密钥，以 `atp-` 开头，只显示一次（[管理密钥](https://atptoken.ai/zh-cn/docs/console-keys)）。
 4. 修改 client 和模型 id。OpenRouter 的 id 带供应商前缀（`vendor/model`）；ATP 的 id 以 `GET /v1/models` 返回的为准。
 
@@ -159,7 +161,7 @@ Claude Code 也是同样的做法，设置四个环境变量即可（[在 ATP �
 
 ### OpenRouter 能设置消费上限吗？
 
-能。每个 API 密钥都可以设置点数上限，按天、周或月重置；组织管理员还可以用 guardrails 对成员或密钥设置预算、模型白名单和供应商白名单。工作区级别的预算属于 Enterprise 方案。
+能。每个 API 密钥都可以设置点数上限，按天、周或月重置；组织管理员还可以用 guardrails 对成员或密钥设置预算、模型白名单和供应商白名单。工作区预算各套餐都能用（2026 年 12 月 22 日查证）。
 
 ### OpenRouter 和 LiteLLM 有什么区别？
 

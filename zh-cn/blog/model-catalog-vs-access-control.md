@@ -1,7 +1,7 @@
 # 模型目录与访问控制：GET /v1/models 列出菜单，项目白名单决定能不能用（2026）
 
 > 来源: https://atptoken.ai/zh-cn/blog/model-catalog-vs-access-control/
-> 发表于: 2026-08-28 · 作者: hung-chien (AI 增长与品牌经理)
+> 发表于: 2026-08-28 · 作者: hung-chien (技术商务经理)
 
 GET /v1/models 列出 LLM 平台提供哪些模型；模型白名单决定密钥能调用哪些。附请求与响应示例、403 的含义与白名单设计。
 
@@ -9,9 +9,9 @@ GET /v1/models 列出 LLM 平台提供哪些模型；模型白名单决定密钥
 
 - 在 ATP Token，GET /v1/models 返回的是平台目录。密钥能调用什么由项目的允许模型清单决定，清单外的模型在接触任何供应商之前就会收到 403。
 - OpenAI 用每个项目的 Model usage 设置做同一件事；OpenRouter 则用 guardrail 里的模型白名单。
-- 白名单按工作负载设计，写明模型与标价，例如客服机器人只允许 claude-haiku-4-5 与 gemini-3-5-flash。
+- 白名单按工作负载设计，写明模型与价格，例如客服机器人只允许 claude-haiku-4-5 与 gemini-3-5-flash。
 
-模型目录是平台能提供的模型 ID 清单，模型访问控制则是决定某个密钥能调用其中哪些 ID 的规则。在 ATP Token，`GET /v1/models` 返回目录，而项目的允许模型清单会在每次请求时检查，不符合的请求在联系任何供应商之前就返回 403。本文列出请求与响应、说明 403 的含义、对比 OpenAI 与 OpenRouter 的做法，并提供四份附标价的白名单模板。
+模型目录是平台能提供的模型 ID 清单，模型访问控制则是决定某个密钥能调用其中哪些 ID 的规则。在 ATP Token，`GET /v1/models` 返回目录，而项目的允许模型清单会在每次请求时检查，不符合的请求在联系任何供应商之前就返回 403。本文列出请求与响应、说明 403 的含义、对比 OpenAI 与 OpenRouter 的做法，并提供四份附价格的白名单模板。
 
 ## 两个不同的问题
 
@@ -51,7 +51,7 @@ curl https://api.atptoken.ai/v1/models \
 
 ATP Token 返回 403，表示密钥有效、模型 ID 也存在，但这个模型没有在密钥所属的项目中启用。[常见响应](https://atptoken.ai/zh-cn/docs/errors)页面只用一行描述：模型未在此项目启用。请求停在授权步骤，不会发到任何供应商。和所有 ATP 错误一样，响应带有 `request_id`，并采用你所调用 SDK 的错误格式。
 
-典型情况：一位开发者在目录里看到 `claude-opus-4-8`，在功能分支把客服机器人换成它。客服机器人的项目只允许 claude-haiku-4-5 与 gemini-3-5-flash，所以 staging 第一笔请求就返回 403。这正是白名单该做的事。按 ATP 标价计算，2,000 token 的提示加 300 token 的回复，在 [claude-opus-4-8](https://atptoken.ai/zh-cn/models/claude-opus-4-8/)（每百万 token 输入 USD 5、输出 USD 25）需要 1.75 点，在 [claude-haiku-4-5](https://atptoken.ai/zh-cn/models/claude-haiku-4-5/)（USD 1 与 USD 5）只需 0.35 点，每条回复相差五倍。
+典型情况：一位开发者在目录里看到 `claude-opus-4-8`，在功能分支把客服机器人换成它。客服机器人的项目只允许 claude-haiku-4-5 与 gemini-3-5-flash，所以 staging 第一笔请求就返回 403。这正是白名单该做的事。按 ATP 价格计算，2,000 token 的提示加 300 token 的回复，在 [claude-opus-4-8](https://atptoken.ai/zh-cn/models/claude-opus-4-8/)（每百万 token 输入 USD 5、输出 USD 25）需要 1.75 点，在 [claude-haiku-4-5](https://atptoken.ai/zh-cn/models/claude-haiku-4-5/)（USD 1 与 USD 5）只需 0.35 点，每条回复相差五倍。
 
 由此得出两条客户端规则。不要重试 403，它每次都会以同样方式失败。把它连同请求 ID 记录下来，交给项目负责人，由对方修改代码里的模型，或请 Admin 放宽清单。
 
@@ -67,7 +67,7 @@ ATP Token 返回 403，表示密钥有效、模型 ID 也存在，但这个模�
 
 ## 白名单设计：四个项目模板
 
-| 项目 | 允许的模型 | ATP 标价，每百万 token（输入 / 输出） | 分配建议 |
+| 项目 | 允许的模型 | ATP 价格，每百万 token（输入 / 输出） | 分配建议 |
 |---|---|---|---|
 | support-bot-prod | [claude-haiku-4-5](https://atptoken.ai/zh-cn/models/claude-haiku-4-5/)、[gemini-3-5-flash](https://atptoken.ai/zh-cn/models/gemini-3-5-flash/) | USD 1 / 5；USD 1.5 / 9 | 按回复量推算 |
 | coding-agent | [claude-sonnet-4-6](https://atptoken.ai/zh-cn/models/claude-sonnet-4-6/)、[gpt-5.4](https://atptoken.ai/zh-cn/models/gpt-5.4/) | USD 3 / 15；USD 2.5 / 15 | 按团队分配，每周复核 |

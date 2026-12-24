@@ -2,7 +2,7 @@
 
 > Source: https://atptoken.ai/docs/cb-budget-caps/
 
-Give a team its own spending limit by allocating credits down the organization → workspace → project tree. A project can only spend what it was allocated, so the allocation is the cap.
+Give a team its own spending limit by allocating credits down the organization → workspace → project tree. A project spends from what it was allocated. Charges settle after a request finishes, so a project can end up over its allocation; it then refuses requests until it gets more credits.
 
 ## 1. Create a Team organization
 
@@ -14,7 +14,7 @@ In Resources, create a workspace to group related work, then a project inside it
 
 ## 3. Allocate the budget (the cap)
 
-Credits flow down the tree: organization → workspace → project. Allocate a fixed amount to the project — that amount is its ceiling. When it spends more than allocated, the project is flagged **In debt** until topped up. See [How credits work](https://atptoken.ai/docs/credits/).
+Credits flow down the tree: organization → workspace → project. Allocate a fixed amount to the project; it spends from that amount. Because charges settle after each request finishes, the last requests can take it past the allocation. The project is then flagged **In debt** and refuses requests until it gets more credits. See [How credits work](https://atptoken.ai/docs/credits/).
 
 ## 4. Add people with the right role
 
@@ -28,7 +28,7 @@ The Usage page shows Allocated versus Consumed at each level, so you can see a p
 >
 > In a team organization, keys spend from the org's allocated credits — not an individual's wallet. Top-ups credit your personal account; allocate from there to the org in Resources. See [Top up & wallet](https://atptoken.ai/docs/topup/).
 
-For the design rationale behind allocation-as-ceiling, see [AI spending caps that work](https://atptoken.ai/blog/ai-spending-caps-that-work/).
+For the design rationale behind allocation-based budgets, see [AI spending caps that work](https://atptoken.ai/blog/ai-spending-caps-that-work/).
 
 ## Next steps
 

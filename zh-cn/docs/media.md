@@ -6,7 +6,7 @@
 
 > **Preview 状态**
 >
-> 媒体生成正以 preview 形式陆续开放。价格页上标示 **Preview** 的模型已上线，按价格页的牌价计费，但开放过程中仍可能调整。若你的团队想要规模化抢先使用，[告诉我们你的使用情境](https://atptoken.ai/zh-cn/enterprise-plan/)。
+> 媒体生成正以 preview 形式陆续开放。价格页上标示 **Preview** 的模型已上线，按价格页的价格计费，但开放过程中仍可能调整。若你的团队想要规模化抢先使用，[告诉我们你的使用情境](https://atptoken.ai/zh-cn/enterprise-plan/)。
 
 ## 先确认能用哪些模型
 
@@ -40,7 +40,7 @@ cost = video_tokens × per-1M rate for the resolution tier
 
 `in_dur` 是输入影片秒数、`out_dur` 是输出秒数、`W × H` 是输出宽高。模型自己回报用量时，以回报的为准。
 
-每秒单价速查（牌价，16:9、无影片输入）：
+每秒单价速查（现行价格，16:9、无影片输入）：
 
 | 解析度 | 约略单价 / 秒 |
 | --- | --- |
@@ -51,7 +51,7 @@ cost = video_tokens × per-1M rate for the resolution tier
 
 下单前值得知道的事：
 
-- **长宽比会影响价格。** 费用按实际的宽 × 高计算——同为 720p，1:1 比 16:9 便宜约 44%。
+- **长宽比会影响价格。** 费用按实际的宽 × 高计算——同为 720p，1:1 比 16:9 费用约少 44%。
 - **时长交给模型决定时，按实际秒数计费**，不是按请求上的数字。
 - **带参考影片会切换费率档。** 加入输入影片后改按 with-input 档计费，且输入秒数会进公式。
 - **可用解析度依模型而定**，见[影片生成](https://atptoken.ai/zh-cn/docs/media-video/)各系列的说明；费率见[价格页](https://atptoken.ai/zh-cn/pricing/)。
@@ -62,11 +62,11 @@ Seedance 的参数与范例见 [Seedance](https://atptoken.ai/zh-cn/docs/seedanc
 
 ## 图像
 
-文生图也是非同步任务：建立任务后轮询，结果在 `data[].url`。按**张数**计费，依尺寸档位（1K、2K、4K）而定；部分模型改按 token 计费。牌价见[价格页](https://atptoken.ai/zh-cn/pricing/)，也可以用[计费试算](https://atptoken.ai/zh-cn/docs/pricing-model/)估算一次请求。
+文生图也是非同步任务：建立任务后轮询，结果在 `data[].url`。按**张数**计费，依尺寸档位（1K、2K、4K）而定；部分模型改按 token 计费。价格见[价格页](https://atptoken.ai/zh-cn/pricing/)，也可以用[计费试算](https://atptoken.ai/zh-cn/docs/pricing-model/)估算一次请求。
 
 ## 语音（text-to-speech）
 
-TTS 是非同步任务，结果在 `audio_url`。按输入文字的**字元数**计费，不是 token。牌价见[价格页](https://atptoken.ai/zh-cn/pricing/)，也可以用[计费试算](https://atptoken.ai/zh-cn/docs/pricing-model/)估算一次请求。
+TTS 是非同步任务，结果在 `audio_url`。按输入文字的**字元数**计费，不是 token。价格见[价格页](https://atptoken.ai/zh-cn/pricing/)，也可以用[计费试算](https://atptoken.ai/zh-cn/docs/pricing-model/)估算一次请求。
 
 ## 决策（TypeSafe）
 

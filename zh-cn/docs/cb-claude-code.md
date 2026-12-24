@@ -39,10 +39,10 @@ curl https://api.atptoken.ai/v1/project/models \
 
 > **Codex 也一样**
 >
-> 同样的做法适用于 Codex 与其他会说 OpenAI 或 Anthropic wire format 的 agent——Codex 设定见 [Coding agents](https://atptoken.ai/zh-cn/docs/agents/)。
+> 同样的做法适用于 Codex 与其他会说 OpenAI 或 Anthropic wire format 的智能体——Codex 设定见 [编程智能体](https://atptoken.ai/zh-cn/docs/agents/)。
 
 ## 下一步
 
-- [Coding agents](https://atptoken.ai/zh-cn/docs/agents/) — 在同一个 Gateway 上接 Codex、Cline 与其他 agent。
+- [编程智能体](https://atptoken.ai/zh-cn/docs/agents/) — 在同一个 Gateway 上接 Codex、Cline 与其他智能体。
 - [模型查询](https://atptoken.ai/zh-cn/docs/models/) — 列出可以设成 `ANTHROPIC_MODEL` 的模型 ID。
 - [用量与记录](https://atptoken.ai/zh-cn/docs/monitoring/) — 找到每一次 Claude Code 呼叫与它花掉的点数。

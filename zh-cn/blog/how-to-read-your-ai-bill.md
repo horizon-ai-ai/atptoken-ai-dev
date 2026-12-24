@@ -1,7 +1,7 @@
 # LLM token 成本怎么算？计算公式、5 个模型实算与 AI 账单读法（2026）
 
 > 来源: https://atptoken.ai/zh-cn/blog/how-to-read-your-ai-bill/
-> 发表于: 2026-07-21 · 作者: hung-chien (AI 增长与品牌经理)
+> 发表于: 2026-07-21 · 作者: hung-chien (技术商务经理)
 
 LLM token 成本怎么算：单次请求计算公式、同一请求在 5 个模型上的实际花费、输入与输出价差、缓存与推理 token，以及 AI 账单该看哪些字段。
 
@@ -13,7 +13,7 @@ LLM token 成本怎么算：单次请求计算公式、同一请求在 5 个模�
 
 LLM token 成本，是模型读入（输入）与写出（输出）的 token 产生的费用，两者分别按每 100 万 token 的单价计算。本文给出计算公式，拿一笔真实大小的请求在五个模型上实算，说明输出、缓存与推理 token 如何改变算式，并列出月度账单对不上时该看哪些字段。
 
-以下单价均为各模型页上的 ATP 标价，截至 2026 年 10 月。引用的厂商单价都附上厂商定价页链接。
+以下单价均为各模型页上的 ATP 价格，截至 2026 年 10 月。
 
 ## token 成本计算公式
 
@@ -40,7 +40,7 @@ LLM token 成本，是模型读入（输入）与写出（输出）的 token 产
 SDK 返回的内容本身就带有 token 数。OpenAI 格式的字段是 `usage.prompt_tokens` 与 `usage.completion_tokens`，Anthropic 格式则是 `usage.input_tokens` 与 `usage.output_tokens`。
 
 ```python
-RATES = {  # 每 100 万 token 美元：(输入, 输出)，ATP 标价
+RATES = {  # 每 100 万 token 美元：(输入, 输出)，ATP 价格
     "gpt-5.5": (5.00, 30.00),
     "claude-sonnet-4-6": (3.00, 15.00),
     "gemini-3-5-flash": (1.50, 9.00),
@@ -60,7 +60,7 @@ print(token_cost("claude-sonnet-4-6", 1284, 412))  # 约 (0.010032, 1.0032)
 
 把输入 1,284、输出 412 的请求放到五个模型上计价。qwen-3-7-flash 采用提示在 32K token 以内的档位单价。
 
-| 模型 | ATP 标价（每 100 万 token 输入 / 输出） | 单次成本 | 单次点数 | 每 10 万次 |
+| 模型 | ATP 价格（每 100 万 token 输入 / 输出） | 单次成本 | 单次点数 | 每 10 万次 |
 |---|---|---|---|---|
 | [gpt-5.5](https://atptoken.ai/zh-cn/models/gpt-5.5/) | $5 / $30 | $0.01878 | 1.878 | $1,878.00 |
 | [claude-sonnet-4-6](https://atptoken.ai/zh-cn/models/claude-sonnet-4-6/) | $3 / $15 | $0.010032 | 1.0032 | $1,003.20 |
@@ -88,7 +88,7 @@ print(token_cost("claude-sonnet-4-6", 1284, 412))  # 约 (0.010032, 1.0032)
 
 ### 缓存输入是厂商的计价功能
 
-部分厂商对命中缓存的重复提示前缀另定较低单价。OpenAI 列出 GPT-5.5 的缓存输入为每 100 万 token $0.50，普通输入是 $5（[OpenAI 定价](https://developers.openai.com/api/docs/pricing)）。Anthropic 多数模型的缓存读取是基础输入单价的 0.1 倍，缓存写入为 1.25 倍（5 分钟）或 2 倍（1 小时）（[Anthropic 定价](https://platform.claude.com/docs/en/about-claude/pricing)）。这些是按各厂商缓存规则直接调用时的厂商单价。ATP Token 按[计价模式](https://atptoken.ai/zh-cn/docs/pricing-model)以输入与输出 token 计费，所以 ATP 预算请按输入与输出标价来估算。
+部分厂商对命中缓存的重复提示前缀另定较低单价，费率与规则因厂商和模型而异。ATP Token 按[计价模式](https://atptoken.ai/zh-cn/docs/pricing-model)以输入与输出 token 计费，所以 ATP 预算请按输入与输出价格来估算。
 
 ### 推理 token 按输出计费
 
@@ -147,7 +147,7 @@ print(token_cost("claude-sonnet-4-6", 1284, 412))  # 约 (0.010032, 1.0032)
 
 - [企业 AI 成本管理与 LLM 成本优化指南](https://atptoken.ai/zh-cn/blog/enterprise-ai-cost-management-guide)
 - [上线后 AI 账单为什么会暴增](https://atptoken.ai/zh-cn/blog/why-ai-bills-explode-after-go-live)
-- [什么是 agent tax？](https://atptoken.ai/zh-cn/blog/what-is-the-agent-tax)
+- [什么是智能体税？](https://atptoken.ai/zh-cn/blog/what-is-the-agent-tax)
 
 ## 常见问题
 
@@ -157,7 +157,7 @@ print(token_cost("claude-sonnet-4-6", 1284, 412))  # 约 (0.010032, 1.0032)
 
 ### 为什么输出 token 比输入 token 贵？
 
-厂商对生成的定价高于读取。按 ATP 标价，gpt-5.5 的输出是输入的 6 倍、claude-sonnet-4-6 是 5 倍、deepseek-v4-flash 是 2 倍，所以提示短、回答长的请求，成本大多落在输出上。
+厂商对生成的定价高于读取。按 ATP 价格，gpt-5.5 的输出是输入的 6 倍、claude-sonnet-4-6 是 5 倍、deepseek-v4-flash 是 2 倍，所以提示短、回答长的请求，成本大多落在输出上。
 
 ### 推理 token 要付费吗？
 

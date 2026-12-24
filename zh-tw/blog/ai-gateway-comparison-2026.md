@@ -1,7 +1,7 @@
 # LLM 閘道比較 2026：OpenRouter、Vercel AI Gateway、LiteLLM、Portkey、Helicone 與 ATP Token
 
 > 來源: https://atptoken.ai/zh-tw/blog/ai-gateway-comparison-2026/
-> 發表於: 2026-08-21 · 作者: hung-chien (AI 成長與品牌經理)
+> 發表於: 2026-08-21 · 作者: hung-chien (技術商務經理)
 
 LLM 閘道是做什麼的，以及截至 2026 年 10 月，六個閘道在部署方式、計費、花費上限、模型白名單與 API 格式上的差異。
 
@@ -29,14 +29,16 @@ LLM 閘道是位於應用與模型供應商之間的服務：程式只對一個 
 
 | | 跑在哪裡 | 你付的錢 | 預算綁在 | 到上限時 | 模型白名單 | API 格式 |
 |---|---|---|---|---|---|---|
-| [OpenRouter](https://openrouter.ai/pricing) | 代管 | 供應商價格＋購買點數刷卡 5.5%（Standard） | API 金鑰、成員；工作區需 Enterprise | 拒絕 | 對成員或金鑰設 guardrails | OpenAI 相容、Anthropic Messages |
-| [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/pricing) | 代管 | 供應商定價，token 不加價；可能有金流手續費 | 團隊、專案、金鑰、成員 | 402，軟上限 | 供應商白名單（付費加購） | AI SDK、OpenAI Chat 與 Responses、Anthropic Messages |
-| [LiteLLM](https://docs.litellm.ai/docs/proxy/users) | 自架（開源） | 自家供應商帳單＋主機；可選 Enterprise 授權 | 金鑰、使用者、團隊、客戶 | 拒絕 | 依金鑰或團隊設 access group | OpenAI 相容 |
-| [Portkey](https://portkey.ai/pricing) | 代管；另有開源與 VPC 選項 | 免費方案、Production 每月 49 美元、Enterprise 另議 | 供應商或虛擬金鑰（Enterprise 與部分 Pro） | 金鑰到上限即失效 | 本文未比較 | OpenAI 相容 |
-| [Helicone](https://docs.helicone.ai/gateway/overview) | 開源（Apache）或代管 | 見廠商說明 | 本文未比較 | — | 本文未比較 | OpenAI 相容 |
-| [ATP Token](https://atptoken.ai/zh-tw/docs/how-it-works) | 代管 | 預付點數，依各模型定價扣抵；5 美元起 | 專案，額度由工作區與組織往下撥 | 餘額用完回傳 402 | 每個專案一份，送到供應商前檢查（403） | OpenAI、Anthropic、Gemini |
+| [OpenRouter](https://openrouter.ai/pricing) | 代管 | 供應商價格＋購買點數刷卡 5.5%（Standard） | API 金鑰、成員、工作區 | 拒絕 | 對成員或金鑰設 guardrails | OpenAI 相容、Anthropic Messages |
+| [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/pricing) | 代管 | 供應商定價，token 不加價；可能有金流手續費 | 團隊、專案、金鑰、成員 | 402，軟上限 | 全團隊的模型或供應商限制（付費加購）；單次請求的供應商篩選免費 | AI SDK、OpenAI Chat 與 Responses、Anthropic Messages |
+| [LiteLLM](https://docs.litellm.ai/docs/proxy/budgets) | 自架（開源） | 自家供應商帳單＋主機；可選 Enterprise 授權 | 金鑰、使用者、團隊、客戶 | 拒絕 | 依金鑰或團隊設 access group | OpenAI 相容 |
+| [Portkey](https://portkey.ai/docs/introduction/what-is-portkey) | 代管；另有開源與 VPC 選項 | 現以 Prisma AIRS AI Gateway 名義銷售，定價頁轉到 Palo Alto Networks 業務 | 供應商或虛擬金鑰（Enterprise 與部分 Pro） | 金鑰到上限即失效 | 本文未比較 | OpenAI 相容 |
+| [Helicone](https://docs.helicone.ai/gateway/overview) | 開源或代管 | 見廠商說明 | 本文未比較 | — | 本文未比較 | OpenAI 相容 |
+| [ATP Token](https://atptoken.ai/zh-tw/docs/how-it-works) | 代管 | 預付點數，公開價格表，不收平台費；5 美元起 | 專案，額度由工作區與組織往下撥 | 餘額用完回傳 402 | 每個專案一份，送到供應商前檢查（403） | OpenAI、Anthropic、Gemini |
 
 「本文未比較」代表我們在廠商公開文件中沒有找到該項細節，正式採用前請向廠商確認。
+
+逐項比較與出處：[ATP Token vs OpenRouter](https://atptoken.ai/zh-tw/compare/atp-token-vs-openrouter/)、[ATP Token vs LiteLLM](https://atptoken.ai/zh-tw/compare/atp-token-vs-litellm/)、[ATP Token vs Vercel AI Gateway](https://atptoken.ai/zh-tw/compare/atp-token-vs-vercel-ai-gateway/)、[ATP Token vs Portkey](https://atptoken.ai/zh-tw/compare/atp-token-vs-portkey/)。
 
 ## 怎麼選：六個問題
 
@@ -50,7 +52,7 @@ LLM 閘道是位於應用與模型供應商之間的服務：程式只對一個 
 
 - 供應商價格加上儲值手續費。OpenRouter：Standard 刷卡 5.5%（最低 0.80 美元）、Business 8%（[FAQ](https://openrouter.ai/docs/faq)）。
 - 照供應商定價、token 不加價。Vercel AI Gateway，可能有金流手續費（[定價](https://vercel.com/docs/ai-gateway/pricing)）。
-- 預付點數，依各模型定價扣抵。ATP Token：1 點 = 0.01 美元，按量付費點數不會過期，儲值 5 美元起（[點數](https://atptoken.ai/zh-tw/docs/credits)）。各模型費率見[定價頁](https://atptoken.ai/zh-tw/pricing)。
+- 預付點數，公開價格表，不收平台費。ATP Token：1 點 = 0.01 美元，按量付費點數不會過期，儲值 5 美元起（[點數](https://atptoken.ai/zh-tw/docs/credits)）。各模型費率見[定價頁](https://atptoken.ai/zh-tw/pricing)。
 
 自架閘道沒有平台費，成本在供應商帳單與工程時間。
 
@@ -58,7 +60,7 @@ LLM 閘道是位於應用與模型供應商之間的服務：程式只對一個 
 
 這是各閘道差最多的地方。
 
-- OpenRouter：guardrails 裡的預算掛在成員或金鑰上，按日、週、月重置；工作區預算需 Enterprise（[guardrails](https://openrouter.ai/docs/guides/features/guardrails)）。
+- OpenRouter：guardrails 裡的預算掛在成員或金鑰上，按日、週、月重置（[guardrails](https://openrouter.ai/docs/guides/features/guardrails)）；工作區預算從每日到終身都能設，各方案可用（[工作區預算](https://openrouter.ai/docs/guides/features/workspaces/workspace-budgets)，2026 年 12 月 22 日查證）。
 - Vercel：團隊、專案、金鑰、成員四種預算。Vercel 稱之為軟上限：跨過上限的那一筆仍會完成，之後的請求回傳 402（[預算](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets)）。
 - LiteLLM：依金鑰、使用者、團隊或客戶設預算，重置週期如 `30d`。
 - ATP Token：點數沿組織 → 工作區 → 專案往下撥，專案只能花自己的額度。沒有重置週期，專案用到餘額為零就回傳 402，直到有人再撥款（[預算上限設定](https://atptoken.ai/zh-tw/docs/cb-budget-caps)）。
@@ -71,11 +73,11 @@ LLM 閘道是位於應用與模型供應商之間的服務：程式只對一個 
 
 ### 5. 需要哪些模型與模態？
 
-OpenRouter 列出 80+ 家供應商、500+ 個模型。ATP Token 有 11 家供應商、70+ 個模型，包含 [Seedance 2.0](https://atptoken.ai/zh-tw/models/seedance-2-0/)、[Kling v3 Pro](https://atptoken.ai/zh-tw/models/kling-v3-pro/) 等影片模型，以及 [Nano Banana Pro](https://atptoken.ai/zh-tw/models/nano-banana-pro/) 等圖像模型（[媒體模型](https://atptoken.ai/zh-tw/docs/media)）。如果只需要幾個前沿 LLM，目錄大小沒有其他問題重要。
+截至 2026 年 12 月，OpenRouter 定價頁列出 100+ 家供應商、700+ 個模型。ATP Token 有 100+ 個模型，包含 [Seedance 2.0](https://atptoken.ai/zh-tw/models/seedance-2-0/)、[Kling v3 Pro](https://atptoken.ai/zh-tw/models/kling-v3-pro/) 等影片模型，以及 [Nano Banana Pro](https://atptoken.ai/zh-tw/models/nano-banana-pro/) 等圖像模型（[媒體模型](https://atptoken.ai/zh-tw/docs/media)）。如果只需要幾個前沿 LLM，目錄大小沒有其他問題重要。
 
 ### 6. 紀錄保留什麼、保留多久？
 
-Portkey 公布各方案的保留期：免費方案紀錄 3 天，Production 30 天。ATP Token 的請求紀錄保留 7 天，定位是除錯視圖，帳務以帳務事件為準（[請求紀錄 API](https://atptoken.ai/zh-tw/docs/console-api-logs)）。如果每月檢討花費，請每週匯出或彙整。
+ATP Token 的請求紀錄保留 7 天，定位是除錯視圖，帳務以帳務事件為準（[請求紀錄 API](https://atptoken.ai/zh-tw/docs/console-api-logs)）。如果每月檢討花費，請每週匯出或彙整。
 
 ## 各閘道細看
 
@@ -100,14 +102,14 @@ Portkey 公布各方案的保留期：免費方案紀錄 3 天，Production 30 �
 ### Portkey
 
 - 適合：希望閘道、觀測與 guardrails 在同一個產品裡的團隊。
-- 控管：對供應商或虛擬金鑰設預算上限，可設通知門檻、每週或每月重置，適用 Enterprise 與部分 Pro 方案（[預算上限](https://portkey.ai/docs/product/ai-gateway/virtual-keys/budget-limits)）。每月 49 美元的 Production 方案起有角色權限控管。
-- 要注意：各方案有紀錄額度（免費每月 1 萬筆，Production 10 萬筆）。
+- 控管：對供應商或虛擬金鑰設預算上限，可設通知門檻、每週或每月重置，適用 Enterprise 與部分 Pro 方案（[預算上限](https://portkey.ai/docs/product/ai-gateway/virtual-keys/budget-limits)）。
+- 要注意：Portkey 現在以 Prisma AIRS AI Gateway 的名義出現（[Portkey 文件](https://portkey.ai/docs/introduction/what-is-portkey)），定價頁轉到 Palo Alto Networks 業務，截至 2026 年 12 月已查不到公開的方案價格與紀錄額度。
 
 ### Helicone
 
-- 適合：以觀測為主的團隊；閘道開源，以 Rust 撰寫。
+- 適合：以觀測為主的團隊；閘道開源。
 - 控管：記錄每筆請求的 token 與費用，支援 100+ 個模型的路由、容錯與快取。
-- 要注意：預算與存取控管功能請依需求向廠商確認，閘道總覽文件中沒有看到。
+- 要注意：Mintlify 在 2026 年 3 月宣布收購 Helicone，Helicone 將以維護模式營運，持續提供安全更新、錯誤修正與新模型（[Mintlify](https://www.mintlify.com/blog/mintlify-acquires-helicone)）。預算與存取控管功能請依需求向廠商確認，閘道總覽文件中沒有看到。
 
 ### ATP Token
 
@@ -130,6 +132,8 @@ Portkey 公布各方案的保留期：免費方案紀錄 3 天，Production 30 �
 
 ## 延伸閱讀
 
+- [ATP Token vs Cloudflare AI Gateway](https://atptoken.ai/zh-tw/compare/atp-token-vs-cloudflare-ai-gateway/)
+- [ATP Token vs Kong AI Gateway](https://atptoken.ai/zh-tw/compare/atp-token-vs-kong-ai-gateway/)
 - [OpenRouter 替代方案（團隊版）](https://atptoken.ai/zh-tw/blog/openrouter-vs-enterprise-governance)
 - [OpenAI API 與 OpenAI 相容閘道](https://atptoken.ai/zh-tw/blog/openai-api-vs-enterprise-ai-gateway)
 - [AI API 花費上限比較](https://atptoken.ai/zh-tw/blog/ai-spending-caps-that-work)

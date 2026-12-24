@@ -1,14 +1,14 @@
 # OpenRouter alternatives for teams: pricing, budgets and model controls compared (2026)
 
 > Source: https://atptoken.ai/blog/openrouter-vs-enterprise-governance/
-> Published: 2026-08-26 · By: hung-chien (AI Growth & Brand Manager)
+> Published: 2026-08-26 · By: hung-chien (Technical Partnerships Manager)
 
 OpenRouter alternatives compared: what OpenRouter charges, how its budgets and allowlists work, and when LiteLLM, Vercel AI Gateway or ATP Token fit better.
 
 ## TL;DR
 
-- OpenRouter charges a 5.5% fee on card credit purchases on its pay-as-you-go plan (8% on Business, $0.80 minimum) and passes provider token prices through without markup, as of October 2026.
-- OpenRouter already has organizations, workspaces and guardrails with per-member and per-key budgets and model allowlists. Teams switch for other reasons: self-hosting, billing model, project-level prepaid budgets, or the formats and models they need.
+- OpenRouter charges a 5.5% fee on card credit purchases on its pay-as-you-go plan ($0.80 minimum) and 8% on Business, and passes provider token prices through without markup, as of October 2026.
+- OpenRouter already has organizations, workspace budgets on every plan, and guardrails with per-member and per-key budgets and model allowlists. Teams switch for other reasons: self-hosting, billing model, project-level prepaid budgets, or the formats and models they need.
 - LiteLLM fits if you must self-host, Vercel AI Gateway if you already deploy on Vercel, and ATP Token if each project should get a prepaid credit allocation and its own model allowlist across text, image and video models.
 
 An OpenRouter alternative is another way to call many AI models through one API when OpenRouter's pricing, controls or catalog don't match how your team buys and governs model usage. This guide lays out what OpenRouter charges and controls as of October 2026, compares LiteLLM, Vercel AI Gateway and ATP Token on the same checklist, and ends with a migration snippet.
@@ -18,14 +18,16 @@ An OpenRouter alternative is another way to call many AI models through one API 
 | | OpenRouter | LiteLLM | Vercel AI Gateway | ATP Token |
 |---|---|---|---|---|
 | How you run it | Hosted | Self-hosted, open source | Hosted | Hosted |
-| What you pay | Provider prices + fee on credit purchases | Your provider bills + your infrastructure | Provider list prices, payment processing fees may apply | Prepaid credits at each model's list rate |
-| Budget unit | API key, member; workspace on Enterprise | Key, user, team, customer | Team, project, key, member | Project allocation inside org → workspace |
+| What you pay | Provider prices + fee on credit purchases | Your provider bills + your infrastructure | Provider list prices, payment processing fees may apply | Prepaid credits; public price list, no platform fee |
+| Budget unit | API key, member, workspace | Key, user, team, customer | Team, project, key, member | Project allocation inside org → workspace |
 | At the limit | Requests rejected | Requests rejected | HTTP 402 (soft cap) | HTTP 402 when the project balance is used up |
-| Model allowlist | Guardrails per member or key | Access groups per key or team | Provider allowlist (paid add-on) | Per project, enforced before any provider (403) |
+| Model allowlist | Guardrails per member or key | Access groups per key or team | Team-wide model or provider restriction (paid add-on) | Per project, enforced before any provider (403) |
 | API formats | OpenAI-compatible, Anthropic Messages | OpenAI-compatible | AI SDK, OpenAI Chat and Responses, Anthropic | OpenAI, Anthropic, Gemini |
-| Catalog | 500+ models, 80+ providers | Any provider you configure | Text, image, video, speech, embeddings | 70+ text, image, video, audio and embedding models |
+| Catalog | 700+ models, 100+ providers | Any provider you configure | Text, image, video, speech, embeddings | 100+ text, image, video, audio and embedding models |
 
-Sources: [OpenRouter pricing](https://openrouter.ai/pricing), [OpenRouter guardrails](https://openrouter.ai/docs/guides/features/guardrails), [LiteLLM budgets](https://docs.litellm.ai/docs/proxy/users), [Vercel AI Gateway budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets), [ATP how it works](https://atptoken.ai/docs/how-it-works).
+Sources: [OpenRouter pricing](https://openrouter.ai/pricing), [OpenRouter guardrails](https://openrouter.ai/docs/guides/features/guardrails), [LiteLLM budgets](https://docs.litellm.ai/docs/proxy/budgets), [Vercel AI Gateway budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets), [ATP how it works](https://atptoken.ai/docs/how-it-works).
+
+Side-by-side pages with sources: [ATP Token vs OpenRouter](https://atptoken.ai/compare/atp-token-vs-openrouter/), [ATP Token vs LiteLLM](https://atptoken.ai/compare/atp-token-vs-litellm/), [ATP Token vs Vercel AI Gateway](https://atptoken.ai/compare/atp-token-vs-vercel-ai-gateway/).
 
 ## OpenRouter pricing (as of October 2026)
 
@@ -44,11 +46,11 @@ Two terms matter for finance teams. OpenRouter reserves the right to expire unus
 Some comparisons, including an earlier version of this article, describe OpenRouter as a developer wallet without team controls. That is out of date.
 
 - Organizations share central credits; only admins buy credits and change billing, provider and privacy settings.
-- [Workspaces](https://openrouter.ai/docs/guides/features/workspaces) separate API keys, routing defaults, guardrails and observability, for example staging and production.
+- [Workspaces](https://openrouter.ai/docs/guides/features/workspaces) separate API keys, routing defaults, guardrails and observability, for example staging and production. Each one can have daily, weekly, monthly and lifetime budgets, on every plan ([workspace budgets](https://openrouter.ai/docs/guides/features/workspaces/workspace-budgets), checked 22 December 2026).
 - [Guardrails](https://openrouter.ai/docs/guides/features/guardrails) attach to a member or a key and can combine a USD budget that resets daily, weekly or monthly, a model allowlist, a provider allowlist, zero-data-retention rules and prompt-injection or PII filters. When several apply, the strictest wins.
 - Every API key can have its own credit limit, on any plan.
 - Activity logs and export are available on all plans, grouped by model, key or member.
-- Claude Code can point at OpenRouter's Anthropic-compatible endpoint ([setup guide](https://openrouter.ai/docs/guides/guides/claude-code-integration)).
+- Claude Code can point at OpenRouter's Anthropic-compatible endpoint ([setup guide](https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration)).
 
 If those controls cover your needs and the fee is acceptable, staying on OpenRouter is reasonable.
 
@@ -57,8 +59,8 @@ If those controls cover your needs and the fee is acceptable, staying on OpenRou
 Common reasons, each tied to a documented difference:
 
 1. The gateway has to run inside the company network, or traffic may only go to provider accounts the company owns.
-2. Finance wants budgets attached to a product or cost center. On OpenRouter below Enterprise, budgets attach to members and keys; workspace budgets need Enterprise.
-3. Finance wants prepaid credits that don't expire, allocated to each project in advance.
+2. Finance wants each product or cost center funded in advance. An OpenRouter workspace can carry its own budget on every plan, but that budget caps spending from the organization's shared credits; it does not set credits aside.
+3. Finance wants prepaid credits that don't expire. OpenRouter reserves the right to expire unused credits after one year.
 4. Some apps use the Google GenAI SDK, and the team wants a gateway that accepts that format so the apps don't need rewriting.
 
 Each alternative below answers a different subset of these.
@@ -77,15 +79,15 @@ Each alternative below answers a different subset of these.
 - Fits: teams already deploying on Vercel, or anyone who wants a hosted gateway without a platform fee on tokens.
 - Pricing: no markup or platform fee on tokens; payment processing fees may apply; invoicing on Enterprise ([pricing](https://vercel.com/docs/ai-gateway/pricing)).
 - Controls: budgets per team, project, API key or member, resetting daily, weekly, monthly or never; HTTP 402 when exceeded; email alerts at 50, 75 and 100%.
-- Watch out for: Vercel describes budgets as a soft cap, so the request that crosses the limit still completes. Spend through your own provider keys is not counted in budgets. A team-wide provider allowlist costs $0.10 per 1,000 requests.
+- Watch out for: Vercel describes budgets as a soft cap, so the request that crosses the limit still completes. Spend through your own provider keys is not counted in budgets. A team-wide model or provider restriction costs $0.10 per 1,000 billed requests; filtering providers per request is free.
 
 ### ATP Token: prepaid project budgets and per-project model allowlists
 
 - Fits: companies where several teams share one AI budget and finance wants each project funded in advance and limited to a reviewed list of models.
-- Pricing: usage is metered on input and output tokens at each model's list rate and paid from credits. 1 credit = USD 0.01, top-ups start at USD 5, and pay-as-you-go credits don't expire ([credits](https://atptoken.ai/docs/credits), [top up](https://atptoken.ai/docs/topup), [pricing](https://atptoken.ai/pricing)).
+- Pricing: usage is metered on input and output tokens at each model's price on the public price list and paid from credits, with no platform fee. 1 credit = USD 0.01, top-ups start at USD 5, and pay-as-you-go credits don't expire ([credits](https://atptoken.ai/docs/credits), [top up](https://atptoken.ai/docs/topup), [pricing](https://atptoken.ai/pricing)).
 - Controls: credits flow from organization to workspace to project, and a project can only spend what it was allocated. When the balance is used up, requests return 402. Each project has an allowed-model list; a request for any other model returns 403 before it reaches a provider ([how it works](https://atptoken.ai/docs/how-it-works)).
 - Formats: official OpenAI, Anthropic and Google GenAI SDKs unchanged, by changing the base URL and key ([OpenAI SDK](https://atptoken.ai/docs/sdk-openai), [Google GenAI SDK](https://atptoken.ai/docs/sdk-google)).
-- Watch out for: a smaller catalog than OpenRouter (70+ models from 11 vendors, against 500+). Credits are non-refundable. Request logs are kept for 7 days, so export what you need for monthly reviews.
+- Watch out for: a smaller catalog than OpenRouter (100+ models, against 700+). Credits are non-refundable. Request logs are kept for 7 days, so export what you need for monthly reviews.
 
 Portkey and Helicone are also common names on "OpenRouter alternatives" lists; they are covered in the [LLM gateway comparison](https://atptoken.ai/blog/ai-gateway-comparison-2026).
 
@@ -109,7 +111,7 @@ A five-person team testing models usually starts on OpenRouter. A bank that cann
 | One developer comparing 30 models this week | OpenRouter |
 | The gateway must run in your own VPC | LiteLLM |
 | Apps deploy on Vercel and you want budgets per Vercel project | Vercel AI Gateway |
-| Four product teams share one budget; finance wants each team prepaid with a hard balance | ATP Token |
+| Four product teams share one budget; finance wants each team to have its own prepaid credit allocation | ATP Token |
 | Apps are split across the OpenAI, Anthropic and Google GenAI SDKs and should keep their SDK | ATP Token |
 | Research needs the long tail of models; production needs a fixed allowlist | OpenRouter for research, a governed gateway for production |
 
@@ -118,7 +120,7 @@ A five-person team testing models usually starts on OpenRouter. A bank that cann
 If your code uses the OpenAI SDK against OpenRouter, the move is a base URL, a key and model ids.
 
 1. In the console, create a project and pick its allowed models, for example [claude-sonnet-4-6](https://atptoken.ai/models/claude-sonnet-4-6/) and [deepseek-v4-flash](https://atptoken.ai/models/deepseek-v4-flash/) ([workspaces and projects](https://atptoken.ai/docs/resources)).
-2. Allocate credits to the project. That amount is its ceiling ([budget caps recipe](https://atptoken.ai/docs/cb-budget-caps)).
+2. Allocate credits to the project. It spends from that amount and refuses requests once it is used up ([budget caps recipe](https://atptoken.ai/docs/cb-budget-caps)).
 3. Create a key for the project. It starts with `atp-` and is shown once ([managing keys](https://atptoken.ai/docs/console-keys)).
 4. Change the client and the model id. OpenRouter ids carry a vendor prefix (`vendor/model`); ATP ids come from `GET /v1/models`.
 
@@ -159,7 +161,7 @@ As of October 2026, OpenRouter passes through provider token prices and charges 
 
 ### Does OpenRouter have spending limits?
 
-Yes. Any API key can have a credit limit that resets daily, weekly or monthly, and organization admins can apply guardrails with budgets, model allowlists and provider allowlists to members or keys. Workspace-level budgets are an Enterprise feature.
+Yes. Any API key can have a credit limit that resets daily, weekly or monthly, and organization admins can apply guardrails with budgets, model allowlists and provider allowlists to members or keys. Workspace budgets are available on every plan (checked 22 December 2026).
 
 ### What is the difference between OpenRouter and LiteLLM?
 

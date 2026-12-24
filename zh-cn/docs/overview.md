@@ -8,8 +8,8 @@ ATP 是一个统一 API，让你通过单一端点存取多种 AI 模型，同�
   六个步骤，从充值到在控制台看到第一笔请求。
 - [API 参考](https://atptoken.ai/zh-cn/docs/chat/)
   端点、参数、回应与错误码。
-- [SDK 与 coding agent](https://atptoken.ai/zh-cn/docs/agents/)
-  把 OpenAI、Anthropic、Google SDK，或 Claude Code、Codex 指向 Gateway，或加上 ATP 的 MCP 伺服器（https://mcp.atptoken.ai/mcp）。
+- [SDK 与编程智能体](https://atptoken.ai/zh-cn/docs/agents/)
+  把 OpenAI、Anthropic、Google SDK，或 Claude Code、Codex 指向 Gateway，或加上 ATP 的 MCP 伺服器（<https://mcp.atptoken.ai/mcp>）。
 - [使用控制台](https://atptoken.ai/zh-cn/docs/console-setup/)
   设定组织、项目与密钥，再追踪用量与账单。
 
@@ -41,7 +41,7 @@ curl https://api.atptoken.ai/v1/chat/completions \
 |---|---|
 | API | 完整控制、任何语言、零相依 |
 | SDK | 用你既有的 OpenAI / Anthropic / Google SDK，型别安全 |
-| Coding agent | Claude Code、Codex 等支持上述格式的开发代理工具 |
+| 编程智能体 | Claude Code、Codex 等支持上述格式的开发智能体工具 |
 
 ## AI 成本与闸道相关文章
 

@@ -1,7 +1,7 @@
 # 决策模型 API：带类型的问题、概率，以及如何调用 Jev（2026）
 
 > 来源: https://atptoken.ai/zh-cn/blog/decision-model-api-typed-questions-jev/
-> 发表于: 2026-12-16 · 作者: hung-chien (AI 成长与品牌经理)
+> 发表于: 2026-12-16 · 作者: hung-chien (技术商务经理)
 
 决策模型 API 用一次同步调用，针对一段文字回答带类型的问题并附上概率。本文说明请求格式、三种问题类型、SDK 设置，以及在 ATP Token 上的计费。
 
@@ -123,7 +123,7 @@ Jev 和平台上其他模型一样受治理：项目的允许清单有列它，�
 
 ## 费用与存取
 
-决策调用只按输入 token 计费，所以费用跟著 `state` 加上问题文字的长度走，和答案长度无关。费率请看[价格页](https://atptoken.ai/zh-cn/pricing)。要核对一笔费用，[怎么看懂 AI 账单](https://atptoken.ai/zh-cn/blog/how-to-read-your-ai-bill)的逐步方法同样适用，因为每次决策调用都是项目请求记录里的一笔，有自己的输入 token 数。
+决策调用只按输入 token 计费，所以费用跟著 `state` 加上问题文字的长度走，和答案长度无关。jev 的费率尚未公布，[价格页](https://atptoken.ai/zh-cn/pricing)目前标示为即将公布。要核对一笔费用，[怎么看懂 AI 账单](https://atptoken.ai/zh-cn/blog/how-to-read-your-ai-bill)的逐步方法同样适用，因为每次决策调用都是项目请求记录里的一笔，有自己的输入 token 数。
 
 允许清单是逐项目检查的，所以你可以让一个团队调用 Jev、另一个团队不能，密钥外泄时也只能碰到所属项目的模型。
 

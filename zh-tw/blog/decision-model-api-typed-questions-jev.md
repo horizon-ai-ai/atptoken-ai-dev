@@ -1,7 +1,7 @@
 # 決策模型 API：具型別的問題、機率，以及如何呼叫 Jev（2026）
 
 > 來源: https://atptoken.ai/zh-tw/blog/decision-model-api-typed-questions-jev/
-> 發表於: 2026-12-16 · 作者: hung-chien (AI 成長與品牌經理)
+> 發表於: 2026-12-16 · 作者: hung-chien (技術商務經理)
 
 決策模型 API 用一次同步呼叫，針對一段文字回答具型別的問題並附上機率。本文說明請求格式、三種問題類型、SDK 設定，以及在 ATP Token 上的計費。
 
@@ -123,7 +123,7 @@ Jev 和平台上其他模型一樣受治理：專案的允許清單有列它，�
 
 ## 費用與存取
 
-決策呼叫只按輸入 token 計費，所以費用跟著 `state` 加上問題文字的長度走，和答案長度無關。費率請看[價格頁](https://atptoken.ai/zh-tw/pricing)。要核對一筆費用，[怎麼看懂 AI 帳單](https://atptoken.ai/zh-tw/blog/how-to-read-your-ai-bill)的逐步方法同樣適用，因為每次決策呼叫都是專案請求紀錄裡的一筆，有自己的輸入 token 數。
+決策呼叫只按輸入 token 計費，所以費用跟著 `state` 加上問題文字的長度走，和答案長度無關。jev 的費率尚未公布，[價格頁](https://atptoken.ai/zh-tw/pricing)目前標示為即將公布。要核對一筆費用，[怎麼看懂 AI 帳單](https://atptoken.ai/zh-tw/blog/how-to-read-your-ai-bill)的逐步方法同樣適用，因為每次決策呼叫都是專案請求紀錄裡的一筆，有自己的輸入 token 數。
 
 允許清單是逐專案檢查的，所以你可以讓一個團隊呼叫 Jev、另一個團隊不能，金鑰外洩時也只能碰到所屬專案的模型。
 

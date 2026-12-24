@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
-3:I[51713,["/_next/static/chunks/3qn3q05ru2uue.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1tf9m4roaf2_i.js","/_next/static/chunks/0jc8a8y1y_w79.js","/_next/static/chunks/0t2a6shtbb87a.js"],"default"]
-9:I[97367,["/_next/static/chunks/3qn3q05ru2uue.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1tf9m4roaf2_i.js"],"OutletBoundary"]
+3:I[51713,["/_next/static/chunks/3qn3q05ru2uue.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/43apxzu9figkw.js","/_next/static/chunks/3tq9kpmr874c-.js","/_next/static/chunks/23yr8t3uh89f6.js"],"default"]
+9:I[97367,["/_next/static/chunks/3qn3q05ru2uue.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/43apxzu9figkw.js"],"OutletBoundary"]
 a:"$Sreact.suspense"
 :HL["/_next/static/chunks/1jwevguitou0r.css","style"]
-2:T4e3,{"@context":"https://schema.org","@type":"BlogPosting","headline":"LLM 网关对比 2026：OpenRouter、Vercel AI Gateway、LiteLLM、Portkey、Helicone 与 ATP Token","description":"LLM 网关是做什么的，以及截至 2026 年 10 月，六个网关在部署方式、计费、消费上限、模型白名单和 API 格式上的差异。","datePublished":"2026-08-21","dateModified":"2026-08-21","inLanguage":"zh-Hans-CN","keywords":"LLM 网关, AI 网关, ATP","url":"https://atptoken.ai/zh-cn/blog/ai-gateway-comparison-2026/","mainEntityOfPage":"https://atptoken.ai/zh-cn/blog/ai-gateway-comparison-2026/","image":"https://atptoken.ai/og/zh-cn/blog/ai-gateway-comparison-2026.jpg","author":{"@type":"Person","name":"hung-chien","jobTitle":"AI 增长与品牌经理","worksFor":{"@id":"https://www.horizon-ai.ai/#organization"}},"publisher":{"@id":"https://www.horizon-ai.ai/#organization"},"isPartOf":{"@type":"Blog","@id":"https://atptoken.ai/#blog","name":"ATP Token 观点","url":"https://atptoken.ai/blog/","description":"ATP Token 团队的实务笔记：企业 AI 治理、AI Token 用量账务，以及用一把密钥管理多个模型的日常。","inLanguage":"zh-Hans-CN","publisher":{"@id":"https://www.horizon-ai.ai/#organization"}}}4:T315b,<p>LLM 网关是位于应用和模型供应商之间的服务：代码只对一个 API 调用多家模型，密钥、路由与故障切换、请求日志和消费上限由网关处理。本文用同一份清单对比 2026 年团队常考虑的六个网关，每一项价格和功能都附上该厂商截至 2026 年 10 月的官方文档链接。</p>
+2:T4dd,{"@context":"https://schema.org","@type":"BlogPosting","headline":"LLM 网关对比 2026：OpenRouter、Vercel AI Gateway、LiteLLM、Portkey、Helicone 与 ATP Token","description":"LLM 网关是做什么的，以及截至 2026 年 10 月，六个网关在部署方式、计费、消费上限、模型白名单和 API 格式上的差异。","datePublished":"2026-08-21","dateModified":"2026-12-22","inLanguage":"zh-Hans-CN","keywords":"LLM 网关, AI 网关, ATP","url":"https://atptoken.ai/zh-cn/blog/ai-gateway-comparison-2026/","mainEntityOfPage":"https://atptoken.ai/zh-cn/blog/ai-gateway-comparison-2026/","image":"https://atptoken.ai/og/zh-cn/blog/ai-gateway-comparison-2026.jpg","author":{"@type":"Person","name":"hung-chien","jobTitle":"技术商务经理","worksFor":{"@id":"https://www.horizon-ai.ai/#organization"}},"publisher":{"@id":"https://www.horizon-ai.ai/#organization"},"isPartOf":{"@type":"Blog","@id":"https://atptoken.ai/#blog","name":"ATP Token 观点","url":"https://atptoken.ai/blog/","description":"ATP Token 团队的实务笔记：企业 AI 治理、AI Token 用量账务，以及用一把密钥管理多个模型的日常。","inLanguage":"zh-Hans-CN","publisher":{"@id":"https://www.horizon-ai.ai/#organization"}}}4:T360f,<p>LLM 网关是位于应用和模型供应商之间的服务：代码只对一个 API 调用多家模型，密钥、路由与故障切换、请求日志和消费上限由网关处理。本文用同一份清单对比 2026 年团队常考虑的六个网关，每一项价格和功能都附上该厂商截至 2026 年 10 月的官方文档链接。</p>
 <h2 id="llm-网关做哪些事">LLM 网关做哪些事</h2>
 <p>按请求经过的顺序，一共五件事：</p>
 <ol>
@@ -31,7 +31,7 @@ a:"$Sreact.suspense"
 <td><a href="https://openrouter.ai/pricing" target="_blank" rel="noopener noreferrer">OpenRouter</a></td>
 <td>托管</td>
 <td>供应商价格＋购买点数银行卡 5.5%（Standard）</td>
-<td><a class="doc-term" href="/zh-cn/docs/console-keys/" data-def="以 atp- 开头的密钥，继承所属 项目 的允许模型清单与点数余额。">API 密钥</a>、成员；工作区需 Enterprise</td>
+<td><a class="doc-term" href="/zh-cn/docs/console-keys/" data-def="以 atp- 开头的密钥，继承所属 项目 的允许模型清单与点数余额。">API 密钥</a>、成员、工作区</td>
 <td>拒绝</td>
 <td>对成员或密钥设置 guardrails</td>
 <td>OpenAI 兼容、Anthropic Messages</td>
@@ -42,11 +42,11 @@ a:"$Sreact.suspense"
 <td>供应商标价，token 不加价；可能有支付手续费</td>
 <td>团队、项目、密钥、成员</td>
 <td>402，软上限</td>
-<td>供应商白名单（付费增购）</td>
+<td>全团队的模型或供应商限制（付费增购）；单次请求的供应商筛选免费</td>
 <td>AI SDK、OpenAI Chat 与 Responses、Anthropic Messages</td>
 </tr>
 <tr>
-<td><a href="https://docs.litellm.ai/docs/proxy/users" target="_blank" rel="noopener noreferrer">LiteLLM</a></td>
+<td><a href="https://docs.litellm.ai/docs/proxy/budgets" target="_blank" rel="noopener noreferrer">LiteLLM</a></td>
 <td>自建（开源）</td>
 <td>自己的供应商账单＋服务器；可选 Enterprise 许可</td>
 <td>密钥、用户、团队、客户</td>
@@ -55,9 +55,9 @@ a:"$Sreact.suspense"
 <td>OpenAI 兼容</td>
 </tr>
 <tr>
-<td><a href="https://portkey.ai/pricing" target="_blank" rel="noopener noreferrer">Portkey</a></td>
+<td><a href="https://portkey.ai/docs/introduction/what-is-portkey" target="_blank" rel="noopener noreferrer">Portkey</a></td>
 <td>托管；另有开源和 VPC 选项</td>
-<td>免费方案、Production 每月 49 美元、Enterprise 另议</td>
+<td>现以 Prisma AIRS AI Gateway 名义销售，定价页转到 Palo Alto Networks 销售</td>
 <td>供应商或虚拟密钥（Enterprise 和部分 Pro）</td>
 <td>密钥达到上限即失效</td>
 <td>本文未对比</td>
@@ -65,7 +65,7 @@ a:"$Sreact.suspense"
 </tr>
 <tr>
 <td><a href="https://docs.helicone.ai/gateway/overview" target="_blank" rel="noopener noreferrer">Helicone</a></td>
-<td>开源（Apache）或托管</td>
+<td>开源或托管</td>
 <td>见厂商说明</td>
 <td>本文未对比</td>
 <td>—</td>
@@ -75,7 +75,7 @@ a:"$Sreact.suspense"
 <tr>
 <td><a href="/zh-cn/docs/how-it-works/">ATP Token</a></td>
 <td>托管</td>
-<td>预付点数，按各模型标价扣减；5 美元起</td>
+<td>预付点数，公开价格表，不收平台费；5 美元起</td>
 <td>项目，额度由工作区和<a class="doc-term" href="/zh-cn/docs/console-setup/" data-def="账号的最上层，底下再分 工作区 与 项目。">组织</a>往下拨</td>
 <td>余额用完返回 402</td>
 <td>每个项目一份，发往供应商前检查（403）</td>
@@ -83,6 +83,7 @@ a:"$Sreact.suspense"
 </tr>
 </tbody></table>
 <p>“本文未对比”表示我们在厂商公开文档中没有找到该项细节，正式采用前请向厂商确认。</p>
+<p>逐项对比与出处：<a href="/zh-cn/compare/atp-token-vs-openrouter/">ATP Token vs OpenRouter</a>、<a href="/zh-cn/compare/atp-token-vs-litellm/">ATP Token vs LiteLLM</a>、<a href="/zh-cn/compare/atp-token-vs-vercel-ai-gateway/">ATP Token vs Vercel AI Gateway</a>、<a href="/zh-cn/compare/atp-token-vs-portkey/">ATP Token vs Portkey</a>。</p>
 <h2 id="怎么选-六个问题">怎么选：六个问题</h2>
 <h3 id="1-网关必须部署在哪里">1. 网关必须部署在哪里？</h3>
 <p>如果流量不能经过第三方，候选名单就是自建：LiteLLM proxy、Helicone 开源网关，或 Portkey 的开源和 VPC 选项。本文其他选项都是托管服务。</p>
@@ -91,13 +92,13 @@ a:"$Sreact.suspense"
 <ul>
 <li>供应商价格加充值手续费。OpenRouter：Standard 银行卡 5.5%（最低 0.80 美元）、Business 8%（<a href="https://openrouter.ai/docs/faq" target="_blank" rel="noopener noreferrer">FAQ</a>）。</li>
 <li>按供应商标价、token 不加价。Vercel AI Gateway，可能有支付手续费（<a href="https://vercel.com/docs/ai-gateway/pricing" target="_blank" rel="noopener noreferrer">定价</a>）。</li>
-<li>预付点数，按各模型标价扣减。ATP Token：1 点 = 0.01 美元，按量付费点数不会过期，充值 5 美元起（<a href="/zh-cn/docs/credits/" class="doc-term-def" data-def="计费单位。1 点＝USD 0.01；用量依各模型牌价换算成点数扣抵。">点数</a>）。各模型费率见<a href="/zh-cn/pricing/">定价页</a>。</li>
+<li>预付点数，公开价格表，不收平台费。ATP Token：1 点 = 0.01 美元，按量付费点数不会过期，充值 5 美元起（<a href="/zh-cn/docs/credits/" class="doc-term-def" data-def="计费单位。1 点＝USD 0.01；用量按各模型价格换算成点数扣抵。">点数</a>）。各模型费率见<a href="/zh-cn/pricing/">定价页</a>。</li>
 </ul>
 <p>自建网关没有平台费，成本在供应商账单和工程时间上。</p>
 <h3 id="3-预算绑定在什么上面-是硬上限吗">3. 预算绑定在什么上面？是硬上限吗？</h3>
 <p>这是各网关差异最大的地方。</p>
 <ul>
-<li>OpenRouter：guardrails 里的预算挂在成员或密钥上，按天、周、月重置；工作区预算需要 Enterprise（<a href="https://openrouter.ai/docs/guides/features/guardrails" target="_blank" rel="noopener noreferrer">guardrails</a>）。</li>
+<li>OpenRouter：guardrails 里的预算挂在成员或密钥上，按天、周、月重置（<a href="https://openrouter.ai/docs/guides/features/guardrails" target="_blank" rel="noopener noreferrer">guardrails</a>）；工作区预算从每日到终身都能设置，各套餐可用（<a href="https://openrouter.ai/docs/guides/features/workspaces/workspace-budgets" target="_blank" rel="noopener noreferrer">工作区预算</a>，2026 年 12 月 22 日查证）。</li>
 <li>Vercel：团队、项目、密钥、成员四种预算。Vercel 称之为软上限：越过上限的那一笔仍会完成，之后的请求返回 402（<a href="https://vercel.com/docs/ai-gateway/observability-and-spend/budgets" target="_blank" rel="noopener noreferrer">预算</a>）。</li>
 <li>LiteLLM：按密钥、用户、团队或客户设置预算，重置周期如 <code>30d</code>。</li>
 <li>ATP Token：点数沿组织 → 工作区 → 项目往下拨，项目只能花自己的额度。没有重置周期，项目用到余额为零就返回 402，直到有人再拨款（<a href="/zh-cn/docs/cb-budget-caps/">预算上限配置</a>）。</li>
@@ -106,9 +107,9 @@ a:"$Sreact.suspense"
 <h3 id="4-应用现在用哪些-sdk-格式">4. 应用现在用哪些 SDK 格式？</h3>
 <p>大多数网关支持 OpenAI 格式。如果有服务用 Anthropic SDK（Claude Code 就是）或 Google GenAI SDK，要确认是否原生支持：OpenRouter 和 Vercel 有 Anthropic Messages 文档；ATP Token 可以直接使用 OpenAI、Anthropic、Google GenAI 三种官方 SDK（<a href="/zh-cn/docs/sdk-openai/">OpenAI SDK</a>、<a href="/zh-cn/docs/sdk-anthropic/">Anthropic SDK</a>、<a href="/zh-cn/docs/sdk-google/">Google GenAI SDK</a>）。</p>
 <h3 id="5-需要哪些模型和模态">5. 需要哪些模型和模态？</h3>
-<p>OpenRouter 列出 80+ 家供应商、500+ 个模型。ATP Token 有 11 家供应商、70+ 个模型，包括 <a href="/zh-cn/models/seedance-2-0/">Seedance 2.0</a>、<a href="/zh-cn/models/kling-v3-pro/">Kling v3 Pro</a> 等视频模型，以及 <a href="/zh-cn/models/nano-banana-pro/">Nano Banana Pro</a> 等图像模型（<a href="/zh-cn/docs/media/">媒体模型</a>）。如果只需要几个前沿 LLM，目录大小没有其他问题重要。</p>
+<p>截至 2026 年 12 月，OpenRouter 定价页列出 100+ 家供应商、700+ 个模型。ATP Token 有 100+ 个模型，包括 <a href="/zh-cn/models/seedance-2-0/">Seedance 2.0</a>、<a href="/zh-cn/models/kling-v3-pro/">Kling v3 Pro</a> 等视频模型，以及 <a href="/zh-cn/models/nano-banana-pro/">Nano Banana Pro</a> 等图像模型（<a href="/zh-cn/docs/media/">媒体模型</a>）。如果只需要几个前沿 LLM，目录大小没有其他问题重要。</p>
 <h3 id="6-日志保留什么-保留多久">6. 日志保留什么、保留多久？</h3>
-<p>Portkey 公布了各方案的保留期：免费方案日志 3 天，Production 30 天。ATP Token 的请求日志保留 7 天，定位是排障视图，账务以账务事件为准（<a href="/zh-cn/docs/console-api-logs/">请求日志 API</a>）。如果按月复盘消费，请每周导出或汇总。</p>
+<p>ATP Token 的请求日志保留 7 天，定位是排障视图，账务以账务事件为准（<a href="/zh-cn/docs/console-api-logs/">请求日志 API</a>）。如果按月复盘消费，请每周导出或汇总。</p>
 <h2 id="逐个细看">逐个细看</h2>
 <h3 id="openrouter">OpenRouter</h3>
 <ul>
@@ -131,14 +132,14 @@ a:"$Sreact.suspense"
 <h3 id="portkey">Portkey</h3>
 <ul>
 <li>适合：希望网关、监控和 guardrails 在同一个产品里的团队。</li>
-<li>管控：对供应商或虚拟密钥设置预算上限，可设提醒阈值、每周或每月重置，适用于 Enterprise 和部分 Pro 方案（<a href="https://portkey.ai/docs/product/ai-gateway/virtual-keys/budget-limits" target="_blank" rel="noopener noreferrer">预算上限</a>）。每月 49 美元的 Production 方案起提供基于角色的权限控制。</li>
-<li>需要注意：各方案有日志额度（免费每月 1 万条，Production 10 万条）。</li>
+<li>管控：对供应商或虚拟密钥设置预算上限，可设提醒阈值、每周或每月重置，适用于 Enterprise 和部分 Pro 方案（<a href="https://portkey.ai/docs/product/ai-gateway/virtual-keys/budget-limits" target="_blank" rel="noopener noreferrer">预算上限</a>）。</li>
+<li>需要注意：Portkey 现在以 Prisma AIRS AI Gateway 的名义出现（<a href="https://portkey.ai/docs/introduction/what-is-portkey" target="_blank" rel="noopener noreferrer">Portkey 文档</a>），定价页转到 Palo Alto Networks 销售，截至 2026 年 12 月已查不到公开的方案价格与日志额度。</li>
 </ul>
 <h3 id="helicone">Helicone</h3>
 <ul>
-<li>适合：以监控为主的团队；网关开源，用 Rust 编写。</li>
+<li>适合：以监控为主的团队；网关开源。</li>
 <li>管控：记录每个请求的 token 和费用，支持 100+ 个模型的路由、故障切换和缓存。</li>
-<li>需要注意：预算和访问控制功能请按需求向厂商确认，网关概览文档中没有看到。</li>
+<li>需要注意：Mintlify 在 2026 年 3 月宣布收购 Helicone，Helicone 将以维护模式运营，持续提供安全更新、错误修复和新模型（<a href="https://www.mintlify.com/blog/mintlify-acquires-helicone" target="_blank" rel="noopener noreferrer">Mintlify</a>）。预算和访问控制功能请按需求向厂商确认，网关概览文档中没有看到。</li>
 </ul>
 <h3 id="atp-token">ATP Token</h3>
 <ul>
@@ -158,12 +159,14 @@ a:"$Sreact.suspense"
 <p><a href="/zh-cn/docs/quickstart/">从快速开始上手</a></p>
 <h2 id="延伸阅读">延伸阅读</h2>
 <ul>
+<li><a href="/zh-cn/compare/atp-token-vs-cloudflare-ai-gateway/">ATP Token vs Cloudflare AI Gateway</a></li>
+<li><a href="/zh-cn/compare/atp-token-vs-kong-ai-gateway/">ATP Token vs Kong AI Gateway</a></li>
 <li><a href="/zh-cn/blog/openrouter-vs-enterprise-governance/">OpenRouter 替代方案（团队版）</a></li>
 <li><a href="/zh-cn/blog/openai-api-vs-enterprise-ai-gateway/">OpenAI API 与 OpenAI 兼容网关</a></li>
 <li><a href="/zh-cn/blog/ai-spending-caps-that-work/">AI API 消费上限对比</a></li>
-</ul>0:{"rsc":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://atptoken.ai/zh-cn/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"观点\",\"item\":\"https://atptoken.ai/zh-cn/blog/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"LLM 网关对比 2026：OpenRouter、Vercel AI Gateway、LiteLLM、Portkey、Helicone 与 ATP Token\",\"item\":\"https://atptoken.ai/zh-cn/blog/ai-gateway-comparison-2026/\"}]}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"什么是 LLM 网关？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"LLM 网关是位于应用和模型供应商之间的服务，对外提供一个可以调用多家模型的 API。根据产品不同，它还负责鉴权、供应商路由与故障切换、请求日志、消费上限和模型权限。\"}},{\"@type\":\"Question\",\"name\":\"最好的 LLM 网关是哪个？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有唯一答案，取决于你的约束条件。必须自建选 LiteLLM，要最大的托管模型目录选 OpenRouter，应用在 Vercel 上选 Vercel AI Gateway，想按项目预付预算并设置模型白名单选 ATP Token。\"}},{\"@type\":\"Question\",\"name\":\"LLM 网关和 LLM proxy 一样吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"基本一样。proxy 把请求转发给供应商、保持稳定的 API；网关是更宽泛的说法，指同时负责密钥、预算、模型权限和日志的 proxy。\"}},{\"@type\":\"Question\",\"name\":\"LiteLLM 免费吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"LiteLLM proxy 开源、自建免费；你支付的是供应商费用和服务器成本。部分功能，例如用户和密钥级别的按模型预算，需要 Enterprise 许可。\"}},{\"@type\":\"Question\",\"name\":\"用了网关还需要供应商账号吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"自建网关需要，因为它用你的密钥调用供应商。OpenRouter、Vercel AI Gateway、ATP Token 这类托管网关可以自己计收模型用量，部分也支持自带供应商密钥。\"}}]}"}}]],["$","$L3",null,{"data":{"lang":"zh-CN","post":{"slug":"ai-gateway-comparison-2026","title":"LLM 网关对比 2026：OpenRouter、Vercel AI Gateway、LiteLLM、Portkey、Helicone 与 ATP Token","metaTitle":"LLM 网关对比 2026：6 个选项怎么选","description":"LLM 网关是做什么的，以及截至 2026 年 10 月，六个网关在部署方式、计费、消费上限、模型白名单和 API 格式上的差异。","date":"2026-08-21","tags":["LLM 网关","AI 网关","ATP"],"author":"hung-chien","authorTitle":"AI 增长与品牌经理","tldr":["LLM 网关让应用用一个 API 调用多家模型，同时处理密钥、供应商路由与故障切换、请求日志和消费上限。","到 2026 年，大多数网关都有预算和日志。真正的区别在于：网关部署在哪里、怎么付费、预算绑定在什么单位上，以及上限是硬还是软。","按约束条件选：必须自建（LiteLLM、Portkey 或 Helicone 开源版）、要最大的模型目录（OpenRouter）、部署在 Vercel（Vercel AI Gateway）、要每个项目预付预算并单独设置模型白名单（ATP Token）。"],"faq":[{"q":"什么是 LLM 网关？","a":"LLM 网关是位于应用和模型供应商之间的服务，对外提供一个可以调用多家模型的 API。根据产品不同，它还负责鉴权、供应商路由与故障切换、请求日志、消费上限和模型权限。"},{"q":"最好的 LLM 网关是哪个？","a":"没有唯一答案，取决于你的约束条件。必须自建选 LiteLLM，要最大的托管模型目录选 OpenRouter，应用在 Vercel 上选 Vercel AI Gateway，想按项目预付预算并设置模型白名单选 ATP Token。"},{"q":"LLM 网关和 LLM proxy 一样吗？","a":"基本一样。proxy 把请求转发给供应商、保持稳定的 API；网关是更宽泛的说法，指同时负责密钥、预算、模型权限和日志的 proxy。"},{"q":"LiteLLM 免费吗？","a":"LiteLLM proxy 开源、自建免费；你支付的是供应商费用和服务器成本。部分功能，例如用户和密钥级别的按模型预算，需要 Enterprise 许可。"},{"q":"用了网关还需要供应商账号吗？","a":"自建网关需要，因为它用你的密钥调用供应商。OpenRouter、Vercel AI Gateway、ATP Token 这类托管网关可以自己计收模型用量，部分也支持自带供应商密钥。"}],"readingMinutes":6,"cover":"ai-gateway-comparison-2026","html":"$4"},"newer":{"slug":"openrouter-vs-enterprise-governance","title":"OpenRouter 替代方案（团队版）：费用、预算与模型管控对比（2026）","date":"2026-08-26","cover":"openrouter-vs-enterprise-governance"},"older":{"slug":"openai-api-vs-enterprise-ai-gateway","title":"OpenAI API 与 OpenAI 兼容网关：什么时候该换、代码要改哪里（2026）","date":"2026-08-19","cover":"openai-api-vs-enterprise-ai-gateway"}}}]],["$L5","$L6","$L7"],"$L8"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"haNozfyuvGIa_AUWbHDrV"}
+</ul>0:{"rsc":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://atptoken.ai/zh-cn/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"观点\",\"item\":\"https://atptoken.ai/zh-cn/blog/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"LLM 网关对比 2026：OpenRouter、Vercel AI Gateway、LiteLLM、Portkey、Helicone 与 ATP Token\",\"item\":\"https://atptoken.ai/zh-cn/blog/ai-gateway-comparison-2026/\"}]}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"什么是 LLM 网关？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"LLM 网关是位于应用和模型供应商之间的服务，对外提供一个可以调用多家模型的 API。根据产品不同，它还负责鉴权、供应商路由与故障切换、请求日志、消费上限和模型权限。\"}},{\"@type\":\"Question\",\"name\":\"最好的 LLM 网关是哪个？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有唯一答案，取决于你的约束条件。必须自建选 LiteLLM，要最大的托管模型目录选 OpenRouter，应用在 Vercel 上选 Vercel AI Gateway，想按项目预付预算并设置模型白名单选 ATP Token。\"}},{\"@type\":\"Question\",\"name\":\"LLM 网关和 LLM proxy 一样吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"基本一样。proxy 把请求转发给供应商、保持稳定的 API；网关是更宽泛的说法，指同时负责密钥、预算、模型权限和日志的 proxy。\"}},{\"@type\":\"Question\",\"name\":\"LiteLLM 免费吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"LiteLLM proxy 开源、自建免费；你支付的是供应商费用和服务器成本。部分功能，例如用户和密钥级别的按模型预算，需要 Enterprise 许可。\"}},{\"@type\":\"Question\",\"name\":\"用了网关还需要供应商账号吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"自建网关需要，因为它用你的密钥调用供应商。OpenRouter、Vercel AI Gateway、ATP Token 这类托管网关可以自己计收模型用量，部分也支持自带供应商密钥。\"}}]}"}}]],["$","$L3",null,{"data":{"lang":"zh-CN","post":{"slug":"ai-gateway-comparison-2026","title":"LLM 网关对比 2026：OpenRouter、Vercel AI Gateway、LiteLLM、Portkey、Helicone 与 ATP Token","metaTitle":"LLM 网关对比 2026：6 个选项怎么选","description":"LLM 网关是做什么的，以及截至 2026 年 10 月，六个网关在部署方式、计费、消费上限、模型白名单和 API 格式上的差异。","date":"2026-08-21","updated":"2026-12-22","tags":["LLM 网关","AI 网关","ATP"],"author":"hung-chien","authorTitle":"技术商务经理","tldr":["LLM 网关让应用用一个 API 调用多家模型，同时处理密钥、供应商路由与故障切换、请求日志和消费上限。","到 2026 年，大多数网关都有预算和日志。真正的区别在于：网关部署在哪里、怎么付费、预算绑定在什么单位上，以及上限是硬还是软。","按约束条件选：必须自建（LiteLLM、Portkey 或 Helicone 开源版）、要最大的模型目录（OpenRouter）、部署在 Vercel（Vercel AI Gateway）、要每个项目预付预算并单独设置模型白名单（ATP Token）。"],"faq":[{"q":"什么是 LLM 网关？","a":"LLM 网关是位于应用和模型供应商之间的服务，对外提供一个可以调用多家模型的 API。根据产品不同，它还负责鉴权、供应商路由与故障切换、请求日志、消费上限和模型权限。"},{"q":"最好的 LLM 网关是哪个？","a":"没有唯一答案，取决于你的约束条件。必须自建选 LiteLLM，要最大的托管模型目录选 OpenRouter，应用在 Vercel 上选 Vercel AI Gateway，想按项目预付预算并设置模型白名单选 ATP Token。"},{"q":"LLM 网关和 LLM proxy 一样吗？","a":"基本一样。proxy 把请求转发给供应商、保持稳定的 API；网关是更宽泛的说法，指同时负责密钥、预算、模型权限和日志的 proxy。"},{"q":"LiteLLM 免费吗？","a":"LiteLLM proxy 开源、自建免费；你支付的是供应商费用和服务器成本。部分功能，例如用户和密钥级别的按模型预算，需要 Enterprise 许可。"},{"q":"用了网关还需要供应商账号吗？","a":"自建网关需要，因为它用你的密钥调用供应商。OpenRouter、Vercel AI Gateway、ATP Token 这类托管网关可以自己计收模型用量，部分也支持自带供应商密钥。"}],"readingMinutes":7,"cover":"ai-gateway-comparison-2026","html":"$4"},"newer":{"slug":"openrouter-vs-enterprise-governance","title":"OpenRouter 替代方案（团队版）：费用、预算与模型管控对比（2026）","date":"2026-08-26","cover":"openrouter-vs-enterprise-governance"},"older":{"slug":"openai-api-vs-enterprise-ai-gateway","title":"OpenAI API 与 OpenAI 兼容网关：什么时候该换、代码要改哪里（2026）","date":"2026-08-19","cover":"openai-api-vs-enterprise-ai-gateway"}}}]],["$L5","$L6","$L7"],"$L8"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"moO0FId5HnMh4nDJHfjLE"}
 5:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1jwevguitou0r.css","precedence":"next"}]
-6:["$","script","script-0",{"src":"/_next/static/chunks/0jc8a8y1y_w79.js","async":true}]
-7:["$","script","script-1",{"src":"/_next/static/chunks/0t2a6shtbb87a.js","async":true}]
+6:["$","script","script-0",{"src":"/_next/static/chunks/3tq9kpmr874c-.js","async":true}]
+7:["$","script","script-1",{"src":"/_next/static/chunks/23yr8t3uh89f6.js","async":true}]
 8:["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]
 b:null

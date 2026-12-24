@@ -2,25 +2,25 @@
 
 > Source: https://atptoken.ai/zh-cn/docs/agent-skills/
 
-ATP Agent Skills 是提供给 Codex、Claude Code 与其他支持 `SKILL.md` 的 agent 使用的公开操作手册。安装后，agent 会知道 ATP 的验证方式、统一模型名称、API payload、非同步媒体任务与常见错误，不需要把上游供应商的介面写进你的项目（project）。
+ATP Agent Skills 是提供给 Codex、Claude Code 与其他支持 `SKILL.md` 的智能体使用的公开操作手册。安装后，智能体会知道 ATP 的验证方式、统一模型名称、API payload、非同步媒体任务与常见错误，不需要把上游供应商的介面写进你的项目（project）。
 
 ## 想用 MCP？ATP 有 MCP 伺服器
 
-同一套指引也有 MCP 版本：`atptoken-api-docs`，网址 `https://mcp.atptoken.ai/mcp`（Streamable HTTP）。它提供 API 文件、即时查模型、送影片任务前的检查。加上它不需要密钥，只有「即时查模型」要带密钥。装进一个 agent 之后，它的 `atptoken_install` 工具可以再帮你装到别的 agent：
+同一套指引也有 MCP 版本：`atptoken-api-docs`，网址 `https://mcp.atptoken.ai/mcp`（Streamable HTTP）。它提供 API 文件、即时查模型、送影片任务前的检查。加上它不需要密钥，只有「即时查模型」要带密钥。装进一个智能体之后，它的 `atptoken_install` 工具可以再帮你装到别的智能体：
 
 ```
 claude mcp add --transport http --scope user atptoken-api-docs https://mcp.atptoken.ai/mcp
 codex mcp add atptoken-api-docs --url https://mcp.atptoken.ai/mcp
 ```
 
-Claude 应用程式、ChatGPT、Cursor 等工具的设定见[加入 ATP MCP 伺服器](https://atptoken.ai/zh-cn/docs/mcp/)。想让 agent 自己接好，把这句话贴给它：`照 https://atptoken.ai/connect.md 的步骤，帮我把 ATP Token 接上。`
+Claude 应用程式、ChatGPT、Cursor 等工具的设定见[加入 ATP MCP 伺服器](https://atptoken.ai/zh-cn/docs/mcp/)。想让智能体自己接好，把这句话贴给它：`照 https://atptoken.ai/connect.md 的步骤，帮我把 ATP Token 接上。`
 
 ## 开始之前
 
-Skills 是接上之后的那一层，不是接上本身。先把 agent 指向 Gateway，再安装这些 Skills。
+Skills 是接上之后的那一层，不是接上本身。先把智能体指向 Gateway，再安装这些 Skills。
 
-- [先接上你的 agent](https://atptoken.ai/zh-cn/docs/agents/)
-  Claude Code、Codex CLI 与其他 agent 的 base URL、密钥与模型设定——另外还有三个需要特别处理的工具。
+- [先接上你的智能体](https://atptoken.ai/zh-cn/docs/agents/)
+  Claude Code、Codex CLI 与其他智能体的 base URL、密钥与模型设定——另外还有三个需要特别处理的工具。
 
 > **Skills 不会保存你的 API 密钥**
 >
@@ -83,7 +83,7 @@ find "${CLAUDE_HOME:-$HOME/.claude}/skills" -maxdepth 2 -name SKILL.md \
   -path "*/atptoken-*"
 ```
 
-接著在 agent 中要求「使用 ATP 产生一张图片」或「用 ATP 建立 Wan 影片任务」。agent 应先以同一把项目密钥呼叫 `GET https://api.atptoken.ai/v1/project/models`（项目的完整清单，媒体模型也在里面），再选择该项目已启用的模型——也就是 [把任何 coding agent 接上 ATP](https://atptoken.ai/zh-cn/docs/agents/) 讲的同一个第一步。这里不能用 `GET /v1/models`：它只列 OpenAI 格式的 chat 模型，图像与影片模型永远不会出现在上面。如果 agent 跳过这一步、自己写死一个模型名，那就是要纠正的行为。
+接著在智能体中要求「使用 ATP 产生一张图片」或「用 ATP 建立 Wan 影片任务」。智能体应先以同一把项目密钥呼叫 `GET https://api.atptoken.ai/v1/project/models`（项目的完整清单，媒体模型也在里面），再选择该项目已启用的模型——也就是 [把任何编程智能体接上 ATP](https://atptoken.ai/zh-cn/docs/agents/) 讲的同一个第一步。这里不能用 `GET /v1/models`：它只列 OpenAI 格式的 chat 模型，图像与影片模型永远不会出现在上面。如果智能体跳过这一步、自己写死一个模型名，那就是要纠正的行为。
 
 > **模型权限仍由项目控管**
 >
@@ -91,6 +91,6 @@ find "${CLAUDE_HOME:-$HOME/.claude}/skills" -maxdepth 2 -name SKILL.md \
 
 ## 下一步
 
-- [把任何 coding agent 接上 ATP](https://atptoken.ai/zh-cn/docs/agents/) — 设好 Skills 依赖的 base URL、密钥与模型。
-- [列出平台可用模型](https://atptoken.ai/zh-cn/docs/models/) — agent 选模型之前应该先读的模型清单。
+- [把任何编程智能体接上 ATP](https://atptoken.ai/zh-cn/docs/agents/) — 设好 Skills 依赖的 base URL、密钥与模型。
+- [列出平台可用模型](https://atptoken.ai/zh-cn/docs/models/) — 智能体选模型之前应该先读的模型清单。
 - [错误码](https://atptoken.ai/zh-cn/docs/errors/) — 请求失败时，每个状态码代表什么。

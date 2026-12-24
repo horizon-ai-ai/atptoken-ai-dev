@@ -1,7 +1,7 @@
 # Why LLM costs explode after launch: 5 control gaps and a worked example (2026)
 
 > Source: https://atptoken.ai/blog/why-ai-bills-explode-after-go-live/
-> Published: 2026-07-29 · By: hung-chien (AI Growth & Brand Manager)
+> Published: 2026-07-29 · By: hung-chien (Technical Partnerships Manager)
 
 LLM cost often jumps after launch because prompts grow. A RAG bot going from 2k to 9k input tokens adds $25,200 a month. Five control gaps and a 5-day fix.
 
@@ -23,7 +23,7 @@ LLM costs explode after launch when production traffic changes how many tokens e
 
 ## A post-launch LLM cost spike, worked out
 
-A support bot answers questions with retrieval-augmented generation on [claude-sonnet-4-6](https://atptoken.ai/models/claude-sonnet-4-6/), ATP list rate $3 input and $15 output per million tokens as of October 2026. It handles 40,000 requests a day and writes about 400 output tokens per answer.
+A support bot answers questions with retrieval-augmented generation on [claude-sonnet-4-6](https://atptoken.ai/models/claude-sonnet-4-6/), priced on ATP at $3 input and $15 output per million tokens as of October 2026. It handles 40,000 requests a day and writes about 400 output tokens per answer.
 
 In the pilot, the average request carries 2,000 input tokens. After launch, users paste contracts and email threads into the chat, and retrieval adds more chunks to answer longer questions. Average input rises to 9,000 tokens.
 
@@ -68,13 +68,13 @@ Symptom: Policy says a mid-tier model by default. Then a developer switches the 
 
 Why launch makes it worse: Volume multiplies the price gap between models. The same post-launch traffic (40,000 requests a day, 9,000 input and 400 output tokens) costs very different amounts:
 
-| Model (ATP list rate) | Per day | Per month |
+| Model (ATP price) | Per day | Per month |
 |---|---|---|
 | [claude-haiku-4-5](https://atptoken.ai/models/claude-haiku-4-5/) ($1 / $5) | $360 + $80 = $440 | $13,200 |
 | claude-sonnet-4-6 ($3 / $15) | $1,080 + $240 = $1,320 | $39,600 |
 | claude-opus-4-8 ($5 / $25) | $1,800 + $400 = $2,200 | $66,000 |
 
-Fix: Keep an allowed-model list on each project. A request for a model outside it is rejected with `403` before it reaches any provider ([how it works](https://atptoken.ai/docs/how-it-works)). `GET /v1/models` shows what a key may call. Changing the bot's model then becomes a change to the project, made by an admin, instead of a one-line code edit.
+Fix: Keep an allowed-model list on each project. A request for a model outside it is rejected with `403` before it reaches any provider ([how it works](https://atptoken.ai/docs/how-it-works)). `GET /v1/project/models` lists every model the key's project may call. Changing the bot's model then becomes a change to the project, made by an admin, instead of a one-line code edit.
 
 ## Gap 5: no review cadence, so problems wait for the invoice
 

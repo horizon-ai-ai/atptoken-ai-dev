@@ -1,7 +1,7 @@
 # OpenAI API 与 OpenAI 兼容网关：什么时候该换、代码要改哪里（2026）
 
 > 来源: https://atptoken.ai/zh-cn/blog/openai-api-vs-enterprise-ai-gateway/
-> 发表于: 2026-08-19 · 作者: hung-chien (AI 增长与品牌经理)
+> 发表于: 2026-08-19 · 作者: hung-chien (技术商务经理)
 
 OpenAI 兼容 API 让 OpenAI SDK 也能调用 Claude、Gemini、DeepSeek。直接用 OpenAI 何时就够、何时该加网关，以及只改两行的代码。
 
@@ -30,7 +30,7 @@ OpenAI 兼容 API 是接受与 OpenAI API 相同请求和响应格式的端点�
 - 项目可以把测试和生产环境分开，各自有密钥、速率上限和消费上限（[生产环境最佳实践](https://developers.openai.com/api/docs/guides/production-best-practices)）。
 - 两种消费管控：消费提醒只发通知，流量照常；硬性消费上限会让受影响的请求返回 429（[速率限制说明](https://developers.openai.com/api/docs/guides/rate-limits)）。
 - 项目级的“Model usage”设置，限制项目可以调用哪些模型（[管理项目](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform)）。
-- 使用量等级（usage tier）会在累计付款达到一定金额前限制每月消费，从 Tier 1 每月 100 美元到 Tier 5 每月 200,000 美元。
+- 使用量等级（usage tier）会在累计付款达到一定金额前限制每月消费，从 Free 每月 100 美元到 Grow 每月 200,000 美元。
 
 如果流量全部是 OpenAI，先把这些功能用好。
 
@@ -68,16 +68,16 @@ for model in ["gpt-5.4", "claude-sonnet-4-6", "gemini-3-5-flash"]:
 
 会变的部分：
 
-- 模型 id 以 `GET /v1/models` 返回的为准（[模型查询](https://atptoken.ai/zh-cn/docs/models)）。OpenAI 模型沿用 `gpt-5.4` 这类熟悉的名称；其他模型用 `claude-sonnet-4-6`、`deepseek-v4-flash` 这类 id。
+- 模型 id 以 `GET /v1/project/models` 返回的为准，它列出密钥所属项目可以调用的所有模型；`GET /v1/models` 只列出 OpenAI 入口提供的模型（[模型查询](https://atptoken.ai/zh-cn/docs/models)）。OpenAI 模型沿用 `gpt-5.4` 这类熟悉的名称；其他模型用 `claude-sonnet-4-6`、`deepseek-v4-flash` 这类 id。
 - 不在项目允许清单上的模型，会在发往任何供应商之前返回 403。
 - 项目点数用完时，请求返回 402（[错误](https://atptoken.ai/zh-cn/docs/errors)）。
-- ATP 的 OpenAI 格式端点是 `/v1/chat/completions`、`/v1/models` 和 `/v1/files`。代码如果调用其他 OpenAI 端点，迁移前先查 [API 参考](https://atptoken.ai/zh-cn/docs/chat)。
+- ATP 的 OpenAI 格式端点是 `/v1/chat/completions`、`/v1/responses`、`/v1/embeddings`、`/v1/files` 和 `/v1/models`。代码如果调用其他 OpenAI 端点，迁移前先查 [API 参考](https://atptoken.ai/zh-cn/docs/chat)。
 
 使用 Anthropic 或 Google GenAI SDK 的团队不必改成 OpenAI 格式：同一个项目密钥也能在 `https://api.atptoken.ai` 配合这两套 SDK 使用（[Anthropic SDK](https://atptoken.ai/zh-cn/docs/sdk-anthropic)、[Google GenAI SDK](https://atptoken.ai/zh-cn/docs/sdk-google)）。
 
 ## 同一个工作负载在六个模型上的花费
 
-假设一个分类服务每月处理 100 万个请求，每个请求输入 1,000 个 token、输出 300 个 token，也就是每月 10 亿个输入 token、3 亿个输出 token。按各模型页的标价：
+假设一个分类服务每月处理 100 万个请求，每个请求输入 1,000 个 token、输出 300 个 token，也就是每月 10 亿个输入 token、3 亿个输出 token。按各模型页的价格：
 
 | 模型 | 输入／输出（每 100 万 token） | 每月输入 | 每月输出 | 每月合计 |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ for model in ["gpt-5.4", "claude-sonnet-4-6", "gemini-3-5-flash"]:
 
 1. 列出代码里每个创建 OpenAI client 的地方，以及各自调用的端点。
 2. 每个服务在 ATP 创建一个项目，只启用该服务需要的模型（[工作区与项目](https://atptoken.ai/zh-cn/docs/resources)）。
-3. 给每个项目拨点数，拨款额度就是上限（[预算上限](https://atptoken.ai/zh-cn/docs/cb-budget-caps)）。
+3. 给每个项目拨点数，项目从拨款额度扣点，用完后拒绝请求（[预算上限](https://atptoken.ai/zh-cn/docs/cb-budget-caps)）。
 4. 每个项目签发一个密钥，存进密钥管理工具（[管理密钥](https://atptoken.ai/zh-cn/docs/console-keys)）。
 5. 先在测试环境修改 base URL、密钥和模型 id，在请求日志里比对输出和 token 数（[用量与日志](https://atptoken.ai/zh-cn/docs/monitoring)）。
 6. 生产环境一次迁移一个服务，最后吊销不再使用的 OpenAI 密钥。

@@ -1,7 +1,7 @@
 # LLM gateway comparison 2026: OpenRouter, Vercel AI Gateway, LiteLLM, Portkey, Helicone and ATP Token
 
 > Source: https://atptoken.ai/blog/ai-gateway-comparison-2026/
-> Published: 2026-08-21 · By: hung-chien (AI Growth & Brand Manager)
+> Published: 2026-08-21 · By: hung-chien (Technical Partnerships Manager)
 
 What an LLM gateway does, and how six gateways compare on hosting, pricing model, spend limits, model allowlists and API formats as of October 2026.
 
@@ -29,14 +29,16 @@ On ATP Token those stages map to status codes you can test: 401 for a bad key, 4
 
 | | Runs where | You pay | Budgets attach to | At the limit | Model allowlist | API formats |
 |---|---|---|---|---|---|---|
-| [OpenRouter](https://openrouter.ai/pricing) | Hosted | Provider prices + 5.5% card fee on credit purchases (Standard) | API key, member; workspace on Enterprise | Rejected | Guardrails per member or key | OpenAI-compatible, Anthropic Messages |
-| [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/pricing) | Hosted | Provider list price, no token markup; payment fees may apply | Team, project, key, member | 402, soft cap | Provider allowlist (paid add-on) | AI SDK, OpenAI Chat and Responses, Anthropic Messages |
-| [LiteLLM](https://docs.litellm.ai/docs/proxy/users) | Self-hosted (open source) | Your provider bills + hosting; Enterprise license optional | Key, user, team, customer | Rejected | Access groups per key or team | OpenAI-compatible |
-| [Portkey](https://portkey.ai/pricing) | Hosted; open-source or VPC options | Free tier, $49/month Production, custom Enterprise | Provider or virtual key (Enterprise, select Pro) | Key expires at the limit | Not compared here | OpenAI-compatible |
-| [Helicone](https://docs.helicone.ai/gateway/overview) | Open source (Apache) or hosted | See vendor | Not compared here | — | Not compared here | OpenAI-compatible |
-| [ATP Token](https://atptoken.ai/docs/how-it-works) | Hosted | Prepaid credits at each model's list rate; from USD 5 | Project, funded from workspace and organization | 402 when the balance is used up | Per project, checked before any provider (403) | OpenAI, Anthropic, Gemini |
+| [OpenRouter](https://openrouter.ai/pricing) | Hosted | Provider prices + 5.5% card fee on credit purchases (Standard) | API key, member, workspace | Rejected | Guardrails per member or key | OpenAI-compatible, Anthropic Messages |
+| [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/pricing) | Hosted | Provider list price, no token markup; payment fees may apply | Team, project, key, member | 402, soft cap | Team-wide model or provider restriction (paid add-on); per-request provider filter free | AI SDK, OpenAI Chat and Responses, Anthropic Messages |
+| [LiteLLM](https://docs.litellm.ai/docs/proxy/budgets) | Self-hosted (open source) | Your provider bills + hosting; Enterprise license optional | Key, user, team, customer | Rejected | Access groups per key or team | OpenAI-compatible |
+| [Portkey](https://portkey.ai/docs/introduction/what-is-portkey) | Hosted; open-source or VPC options | Now sold as Prisma AIRS AI Gateway; the pricing page points to Palo Alto Networks sales | Provider or virtual key (Enterprise, select Pro) | Key expires at the limit | Not compared here | OpenAI-compatible |
+| [Helicone](https://docs.helicone.ai/gateway/overview) | Open source or hosted | See vendor | Not compared here | — | Not compared here | OpenAI-compatible |
+| [ATP Token](https://atptoken.ai/docs/how-it-works) | Hosted | Prepaid credits on a public price list, no platform fee; from USD 5 | Project, funded from workspace and organization | 402 when the balance is used up | Per project, checked before any provider (403) | OpenAI, Anthropic, Gemini |
 
 "Not compared here" means we did not find the detail in the vendor's public docs; check with the vendor before you rely on it.
+
+Side-by-side pages with sources: [ATP Token vs OpenRouter](https://atptoken.ai/compare/atp-token-vs-openrouter/), [ATP Token vs LiteLLM](https://atptoken.ai/compare/atp-token-vs-litellm/), [ATP Token vs Vercel AI Gateway](https://atptoken.ai/compare/atp-token-vs-vercel-ai-gateway/), [ATP Token vs Portkey](https://atptoken.ai/compare/atp-token-vs-portkey/).
 
 ## How to choose: six questions
 
@@ -50,7 +52,7 @@ Three models exist:
 
 - Provider price plus a fee on top-ups. OpenRouter: 5.5% on card purchases on Standard ($0.80 minimum), 8% on Business ([FAQ](https://openrouter.ai/docs/faq)).
 - Provider list price, no token markup. Vercel AI Gateway; payment processing fees may apply ([pricing](https://vercel.com/docs/ai-gateway/pricing)).
-- Prepaid credits at per-model list rates. ATP Token: 1 credit = USD 0.01, pay-as-you-go credits don't expire, top-ups from USD 5 ([credits](https://atptoken.ai/docs/credits)). Rates per model are on the [pricing page](https://atptoken.ai/pricing).
+- Prepaid credits on a public price list, no platform fee. ATP Token: 1 credit = USD 0.01, pay-as-you-go credits don't expire, top-ups from USD 5 ([credits](https://atptoken.ai/docs/credits)). Rates per model are on the [pricing page](https://atptoken.ai/pricing).
 
 Self-hosted gateways add no fee, but your provider bills and engineering time are the cost.
 
@@ -58,7 +60,7 @@ Self-hosted gateways add no fee, but your provider bills and engineering time ar
 
 This is where gateways differ most.
 
-- OpenRouter: budgets in guardrails per member or key, resetting daily, weekly or monthly; workspace budgets on Enterprise ([guardrails](https://openrouter.ai/docs/guides/features/guardrails)).
+- OpenRouter: budgets in guardrails per member or key, resetting daily, weekly or monthly ([guardrails](https://openrouter.ai/docs/guides/features/guardrails)); workspace budgets, daily to lifetime, on every plan ([workspace budgets](https://openrouter.ai/docs/guides/features/workspaces/workspace-budgets), checked 22 December 2026).
 - Vercel: team, project, key and member budgets. Vercel calls them a soft cap: the request that crosses the limit still completes, then requests get 402 ([budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets)).
 - LiteLLM: budgets per key, user, team or customer with reset durations like `30d`.
 - ATP Token: credits are allocated down organization → workspace → project, and a project can only spend its allocation. There is no reset period; the project runs until its balance is used, then gets 402 until someone allocates more ([budget caps recipe](https://atptoken.ai/docs/cb-budget-caps)).
@@ -71,11 +73,11 @@ Most gateways speak the OpenAI format. If some services use the Anthropic SDK (C
 
 ### 5. Which models and modalities?
 
-OpenRouter lists 500+ models from 80+ providers. ATP Token has 70+ models from 11 vendors, including video models such as [Seedance 2.0](https://atptoken.ai/models/seedance-2-0/) and [Kling v3 Pro](https://atptoken.ai/models/kling-v3-pro/) and image models such as [Nano Banana Pro](https://atptoken.ai/models/nano-banana-pro/) ([media models](https://atptoken.ai/docs/media)). If you only need a handful of frontier LLMs, catalog size matters less than the other questions.
+As of December 2026, OpenRouter's pricing page lists 700+ models from 100+ providers. ATP Token has 100+ models, including video models such as [Seedance 2.0](https://atptoken.ai/models/seedance-2-0/) and [Kling v3 Pro](https://atptoken.ai/models/kling-v3-pro/) and image models such as [Nano Banana Pro](https://atptoken.ai/models/nano-banana-pro/) ([media models](https://atptoken.ai/docs/media)). If you only need a handful of frontier LLMs, catalog size matters less than the other questions.
 
 ### 6. What does the log keep, and for how long?
 
-Portkey publishes retention per plan: 3 days of logs on the free tier, 30 days on Production. ATP Token keeps request logs for 7 days as a debugging view, with billing events as the billing record ([request logs API](https://atptoken.ai/docs/console-api-logs)). If you review spend monthly, export or summarise weekly.
+ATP Token keeps request logs for 7 days as a debugging view, with billing events as the billing record ([request logs API](https://atptoken.ai/docs/console-api-logs)). If you review spend monthly, export or summarise weekly.
 
 ## Each gateway in more detail
 
@@ -100,14 +102,14 @@ Portkey publishes retention per plan: 3 days of logs on the free tier, 30 days o
 ### Portkey
 
 - Fits: teams that want a gateway with observability and guardrails in one product.
-- Controls: budget limits on providers or virtual keys with alert thresholds and weekly or monthly reset, on Enterprise and select Pro plans ([budget limits](https://portkey.ai/docs/product/ai-gateway/virtual-keys/budget-limits)). RBAC from the $49 Production plan.
-- Watch out for: log quotas per plan (10k logs a month free, 100k on Production).
+- Controls: budget limits on providers or virtual keys with alert thresholds and weekly or monthly reset, on Enterprise and select Pro plans ([budget limits](https://portkey.ai/docs/product/ai-gateway/virtual-keys/budget-limits)).
+- Watch out for: Portkey now presents itself as Prisma AIRS AI Gateway ([Portkey docs](https://portkey.ai/docs/introduction/what-is-portkey)), and its pricing page redirects to Palo Alto Networks sales, so plan prices and log quotas are no longer published there as of December 2026.
 
 ### Helicone
 
-- Fits: observability-first teams; the gateway is open source and written in Rust.
+- Fits: observability-first teams; the gateway is open source.
 - Controls: request logging with tokens and cost, routing, fallbacks, caching across 100+ models.
-- Watch out for: check budget and access-control features against your requirements; we did not find them in the gateway overview.
+- Watch out for: Mintlify announced in March 2026 that it is acquiring Helicone and that Helicone will run in maintenance mode, with security updates, bug fixes and new models continuing ([Mintlify](https://www.mintlify.com/blog/mintlify-acquires-helicone)). Check budget and access-control features against your requirements; we did not find them in the gateway overview.
 
 ### ATP Token
 
@@ -130,6 +132,8 @@ Many teams end up with two: a large-catalog gateway for research and evaluation,
 
 ## Related reading
 
+- [ATP Token vs Cloudflare AI Gateway](https://atptoken.ai/compare/atp-token-vs-cloudflare-ai-gateway/)
+- [ATP Token vs Kong AI Gateway](https://atptoken.ai/compare/atp-token-vs-kong-ai-gateway/)
 - [OpenRouter alternatives for teams](https://atptoken.ai/blog/openrouter-vs-enterprise-governance)
 - [OpenAI API vs an OpenAI-compatible gateway](https://atptoken.ai/blog/openai-api-vs-enterprise-ai-gateway)
 - [AI API spending limits compared](https://atptoken.ai/blog/ai-spending-caps-that-work)

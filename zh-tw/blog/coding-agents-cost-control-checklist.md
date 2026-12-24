@@ -1,7 +1,7 @@
 # Claude Code 費用怎麼算：每位開發者一天多少錢，以及 10 項控管（2026）
 
 > 來源: https://atptoken.ai/zh-tw/blog/coding-agents-cost-control-checklist/
-> 發表於: 2026-08-14 · 作者: hung-chien (AI 成長與品牌經理)
+> 發表於: 2026-08-14 · 作者: hung-chien (技術商務經理)
 
 Claude Code 費用平均約每位開發者每個活躍日 13 美元。以 25 人團隊試算月預算，並列出 10 項把 coding agent 花費控制在上限內的做法。
 
@@ -25,7 +25,7 @@ Claude Code 費用平均約每位開發者每個活躍日 13 美元。以 25 人
 
 截至 2026 年 10 月，Anthropic 的 [Claude Code 費用說明頁](https://code.claude.com/docs/en/costs)指出，在企業部署中，平均費用約為每位開發者每個活躍日 13 美元、每月 150–250 美元，且 90% 使用者每個活躍日低於 30 美元。Anthropic 建議先用小規模試行團隊建立自己的基準，再擴大導入。
 
-費用怎麼落到你身上，取決於開發者用什麼方式登入。Pro 與 Max 訂閱已包含用量。Team 與 Enterprise 方案的每位成員使用每個席位的額度，依滾動 5 小時與每週兩個區間重置，並與 Claude 對話共用；只有管理員開啟 usage credits 後，成員才能超過額度繼續使用。透過 Claude Console、雲端供應商，或 ATP Token 這類閘道使用時，Claude Code 按 token 向組織計費。
+費用怎麼落到你身上，取決於開發者用什麼方式登入。Pro、Max 與 Ultra 訂閱已包含用量。Team 方案的每位成員使用每個席位的額度，依滾動 5 小時與每週兩個區間重置，並與 Claude 對話共用；只有管理員開啟 usage credits 後，成員才能超過額度繼續使用。Claude Enterprise 則列為席次價加上依 API 單價計算的用量。透過 Claude Console、雲端供應商，或 ATP Token 這類閘道使用時，Claude Code 按 token 向組織計費。
 
 本文討論的是按 token 計費的情況：除了你自己設的上限，沒有任何東西會讓工作階段停下來。
 
@@ -63,7 +63,7 @@ Claude Code 費用平均約每位開發者每個活躍日 13 美元。以 25 人
 
 ### 4. 白名單只開 claude-sonnet-4-6，Opus 放另一個專案
 
-主要的 coding 專案只啟用 [claude-sonnet-4-6](https://atptoken.ai/zh-tw/models/claude-sonnet-4-6/)。以 ATP 牌價計，它是每百萬 token 輸入 3 美元、輸出 15 美元；[claude-opus-4-8](https://atptoken.ai/zh-tw/models/claude-opus-4-8/) 則是 5 美元與 25 美元，每個 token 約貴 1.67 倍。若有人切換到專案未允許的模型，閘道會在請求抵達任何供應商之前回傳 `403`。需要用 Opus 做架構設計的開發者，另開第二個專案並給較小的額度，例如 50,000 點。
+主要的 coding 專案只啟用 [claude-sonnet-4-6](https://atptoken.ai/zh-tw/models/claude-sonnet-4-6/)。以 ATP 價格計，它是每百萬 token 輸入 3 美元、輸出 15 美元；[claude-opus-4-8](https://atptoken.ai/zh-tw/models/claude-opus-4-8/) 則是 5 美元與 25 美元，每個 token 約貴 1.67 倍。若有人切換到專案未允許的模型，閘道會在請求抵達任何供應商之前回傳 `403`。需要用 Opus 做架構設計的開發者，另開第二個專案並給較小的額度，例如 50,000 點。
 
 ### 5. 固定 ANTHROPIC_MODEL
 
@@ -71,7 +71,7 @@ Claude Code 費用平均約每位開發者每個活躍日 13 美元。以 25 人
 
 ### 6. 養成 /usage 與 /clear 的習慣
 
-`/usage` 的 Session 區塊會顯示 token 用量，以及 Claude Code 在本機依牌價估算的金額；專案實際被扣多少，以 ATP 用量頁為準。Anthropic 建議的省錢習慣：
+`/usage` 的 Session 區塊會顯示 token 用量，以及 Claude Code 在本機依公開價格估算的金額；專案實際被扣多少，以 ATP 用量頁為準。Anthropic 建議的省錢習慣：
 
 - 切換到不相關的工作時執行 `/clear`。舊的上下文會隨每則訊息重送，而 `/clear` 本身不花錢。
 - 簡單任務用 `/effort` 調低思考強度。思考 token 以輸出 token 計費。
@@ -119,7 +119,7 @@ Base URL 不加 `/v1`，因為 Claude Code 會自己補上 `/v1/messages`。把 
 export ANTHROPIC_BASE_URL="https://api.atptoken.ai"
 export ANTHROPIC_AUTH_TOKEN="atp-..."
 export ANTHROPIC_API_KEY=""
-export ANTHROPIC_MODEL="claude-sonnet-4-6"   # any model from GET /v1/models
+export ANTHROPIC_MODEL="claude-sonnet-4-6"   # a model from GET /v1/project/models
 claude
 ```
 
@@ -143,11 +143,11 @@ Anthropic 表示，在企業部署中平均約為每位開發者每個活躍日 
 
 ### Claude Code 是按訂閱收費，還是按 API 用量收費？
 
-兩種都有。Pro 與 Max 訂閱已包含用量；Team 與 Enterprise 成員使用每個席位的額度，依滾動 5 小時與每週兩個區間重置。透過 Claude Console、雲端供應商或閘道使用時，則按 token 計費。
+兩種都有。Pro、Max 與 Ultra 訂閱已包含用量；Team 成員使用每個席位的額度，依滾動 5 小時與每週兩個區間重置；Claude Enterprise 則列為席次價加上依 API 單價計算的用量。透過 Claude Console、雲端供應商或閘道使用時，則按 token 計費。
 
 ### 怎麼幫 Claude Code 設花費上限？
 
-把 Claude Code 的流量放進獨立專案，並分配固定點數給它；分配額度就是上限，餘額用完後請求會回傳 402。以腳本執行時，可再加上 Claude Code 在 print 模式下的 --max-budget-usd 參數，作為單次執行的停止點。
+把 Claude Code 的流量放進獨立專案，並分配固定點數給它；餘額用完後請求會回傳 402。扣款在請求完成後才結算，所以最後幾筆請求可能讓專案超出分配額。以腳本執行時，可再加上 Claude Code 在 print 模式下的 --max-budget-usd 參數，作為單次執行的停止點。
 
 ### Claude Code 可以用 API 金鑰代替訂閱嗎？
 

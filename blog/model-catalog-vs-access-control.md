@@ -1,7 +1,7 @@
 # Model catalog vs access control: GET /v1/models lists the menu, the project allowlist decides (2026)
 
 > Source: https://atptoken.ai/blog/model-catalog-vs-access-control/
-> Published: 2026-08-28 · By: hung-chien (AI Growth & Brand Manager)
+> Published: 2026-08-28 · By: hung-chien (Technical Partnerships Manager)
 
 GET /v1/models lists what an LLM platform offers; a model allowlist decides what a key may call. Request and response examples, the 403, and allowlist design.
 
@@ -9,9 +9,9 @@ GET /v1/models lists what an LLM platform offers; a model allowlist decides what
 
 - On ATP Token, GET /v1/models returns the platform catalog. The project's allowed-model list decides what a key may call, and a model outside it gets 403 before any provider is contacted.
 - OpenAI does the same job with a per-project Model usage setting; OpenRouter does it with a model allowlist inside a guardrail.
-- Design allowlists per workload with named models and their list rates, for example a support bot limited to claude-haiku-4-5 and gemini-3-5-flash.
+- Design allowlists per workload with named models and their prices, for example a support bot limited to claude-haiku-4-5 and gemini-3-5-flash.
 
-A model catalog is the list of model ids a platform can serve, and model access control is the rule that decides which of those ids a given key may call. On ATP Token, `GET /v1/models` returns the catalog, and the project's allowed-model list is checked on every request, with a 403 before any provider is contacted. This post shows the request and response, explains what the 403 means, compares OpenAI and OpenRouter, and gives four allowlists with their list rates.
+A model catalog is the list of model ids a platform can serve, and model access control is the rule that decides which of those ids a given key may call. On ATP Token, `GET /v1/models` returns the catalog, and the project's allowed-model list is checked on every request, with a 403 before any provider is contacted. This post shows the request and response, explains what the 403 means, compares OpenAI and OpenRouter, and gives four allowlists with their prices.
 
 ## Two different questions
 
@@ -51,7 +51,7 @@ The [model discovery docs](https://atptoken.ai/docs/models) state that this list
 
 A 403 from ATP Token means the key is valid and the model id is real, but the model is not enabled for the key's project. The [common responses](https://atptoken.ai/docs/errors) page describes it in one line: the model is not enabled for this project. The request stops at the authorization step and never reaches a provider. Like every ATP error, the response carries a `request_id` and uses the error format of the SDK you called.
 
-A typical case: a developer sees `claude-opus-4-8` in the catalog and switches the support bot to it in a feature branch. The support bot's project allows only claude-haiku-4-5 and gemini-3-5-flash, so staging returns 403 on the first request. That is the allowlist doing its job. At ATP list rates, a 2,000-token prompt with a 300-token reply costs 1.75 credits on [claude-opus-4-8](https://atptoken.ai/models/claude-opus-4-8/) (USD 5 input and USD 25 output per million tokens) against 0.35 credits on [claude-haiku-4-5](https://atptoken.ai/models/claude-haiku-4-5/) (USD 1 and USD 5), five times more per reply.
+A typical case: a developer sees `claude-opus-4-8` in the catalog and switches the support bot to it in a feature branch. The support bot's project allows only claude-haiku-4-5 and gemini-3-5-flash, so staging returns 403 on the first request. That is the allowlist doing its job. At ATP prices, a 2,000-token prompt with a 300-token reply costs 1.75 credits on [claude-opus-4-8](https://atptoken.ai/models/claude-opus-4-8/) (USD 5 input and USD 25 output per million tokens) against 0.35 credits on [claude-haiku-4-5](https://atptoken.ai/models/claude-haiku-4-5/) (USD 1 and USD 5), five times more per reply.
 
 Two client rules follow. Do not retry a 403, because it will fail the same way every time. Log it with the request ID and route it to the project owner, who either changes the model in code or asks an Admin to widen the list.
 
@@ -67,7 +67,7 @@ In OpenAI's model, the Model usage setting sits next to the project's monthly sp
 
 ## Designing allowlists: four project templates
 
-| Project | Allowed models | ATP list rate per 1M tokens (input / output) | Allocation guidance |
+| Project | Allowed models | ATP price per 1M tokens (input / output) | Allocation guidance |
 |---|---|---|---|
 | support-bot-prod | [claude-haiku-4-5](https://atptoken.ai/models/claude-haiku-4-5/), [gemini-3-5-flash](https://atptoken.ai/models/gemini-3-5-flash/) | USD 1 / 5; USD 1.5 / 9 | Sized from reply volume |
 | coding-agent | [claude-sonnet-4-6](https://atptoken.ai/models/claude-sonnet-4-6/), [gpt-5.4](https://atptoken.ai/models/gpt-5.4/) | USD 3 / 15; USD 2.5 / 15 | Per team, reviewed weekly |

@@ -1,19 +1,19 @@
 # LLM cost optimization: the enterprise AI cost management guide, with 10 levers (2026)
 
 > Source: https://atptoken.ai/blog/enterprise-ai-cost-management-guide/
-> Published: 2026-08-05 · By: hung-chien (AI Growth & Brand Manager)
+> Published: 2026-08-05 · By: hung-chien (Technical Partnerships Manager)
 
 LLM cost optimization for enterprises: four layers of AI cost management, 10 levers with sourced or worked effects, model choices by task, and a 30-day plan.
 
 ## TL;DR
 
 - LLM cost management runs on four layers: price per request, one settlement unit, an owner for every key, and a cap per project. Each layer has one practice you can set up this month.
-- The biggest levers are model choice and output length. Moving a support reply from claude-sonnet-4-6 to claude-haiku-4-5 cuts it from $0.010032 to $0.003344 at ATP list rates, if quality holds.
-- Vendor Batch APIs at OpenAI and Anthropic price asynchronous work at 50% of standard, and Anthropic cache reads cost 0.1× base input. Use them where you call vendors directly.
+- The biggest levers are model choice and output length. Moving a support reply from claude-sonnet-4-6 to claude-haiku-4-5 cuts it from $0.010032 to $0.003344 at ATP prices, if quality holds.
+- Project controls cap the cost of mistakes: a project allowed only gpt-5.6-luna ($1.20 output) cannot call gpt-5.5 ($30 output), and a staging project allocated 5,000 credits stops near $50.
 
 LLM cost management is the practice of pricing, attributing and capping what your company spends on language models, and LLM cost optimization is lowering that spend per useful output without losing quality. This guide gives you four layers with one concrete practice each, a 10-lever optimization table, model choices by task, and a 30-day rollout plan.
 
-All model rates are ATP list rates from the model pages, as of October 2026. Vendor pricing facts link to the vendor's own pages.
+All model rates are ATP prices from the model pages, as of October 2026.
 
 | Layer | Practice to set up first | ATP doc |
 |---|---|---|
@@ -44,13 +44,13 @@ Six services in staging and production means 12 projects and 12 keys. A key belo
 
 The practice: give every project a fixed allocation, and look at usage once a week.
 
-A project can only spend what it was allocated. A staging project with 5,000 credits has a $50 ceiling: when its balance runs out, calls return `402`, and a project that ends up past its allocation is flagged In debt until topped up. The staging job that ran all weekend costs about $50.
+A project spends from what it was allocated. A staging project with 5,000 credits stops at about $50: when its balance runs out, calls return `402`. Charges settle after a request finishes, so the last requests can take it past its allocation; it is then flagged In debt and refuses requests until it gets more credits. The staging job that ran all weekend costs about $50.
 
 For the review, ATP [request logs](https://atptoken.ai/docs/monitoring) keep 7 days of per-request rows (model, status, input and output tokens, request ID), so a weekly look catches anomalies while the detail still exists. Month-end reconciliation uses [billing events](https://atptoken.ai/docs/console-api-billing), the 90-day ledger that is the billing source of truth.
 
 ## 10 levers for LLM cost optimization
 
-Effects are either quoted from the vendor's pricing page or worked out with the support-reply example above (1,284 in / 412 out on claude-sonnet-4-6, $0.010032).
+Worked effects use the support-reply example above (1,284 in / 412 out on claude-sonnet-4-6, $0.010032).
 
 | # | Lever | Typical effect | Where to set it |
 |---|---|---|---|
@@ -58,9 +58,9 @@ Effects are either quoted from the vendor's pricing page or worked out with the 
 | 2 | Cap output length | 412 → 250 output tokens saves $0.00243 per request (24%) | `max_tokens`, response format, prompt instructions |
 | 3 | Set the reasoning budget | 1,500 thinking tokens add $0.0225 per request, since reasoning bills as output | Reasoning effort or thinking budget parameter |
 | 4 | Trim context | A 20,000-token document on every turn costs $0.06 of input per turn; a 2,000-token retrieved excerpt costs $0.006 | Context assembly in your app |
-| 5 | Use vendor prompt caching | Anthropic cache reads cost 0.1× base input ([Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)); OpenAI lists GPT-5.5 cached input at $0.50 vs $5 | Vendor caching settings, on direct vendor calls |
-| 6 | Batch asynchronous jobs | OpenAI Batch and Flex are 50% of standard ([OpenAI pricing](https://developers.openai.com/api/docs/pricing)); Anthropic Batch API is 50% of standard | Vendor Batch API, for evals, backfills, nightly jobs |
-| 7 | Allow only the models a project needs | Keeps a project built for gpt-5.6-luna ($6 output) from calling gpt-5.5 ($30 output), a 5× output rate | ATP project allowed models; other models return `403` |
+| 5 | Use vendor prompt caching | Lowers the input cost of repeated prompt prefixes; rates and rules differ by vendor and model | Vendor caching settings, on direct vendor calls |
+| 6 | Batch asynchronous jobs | Runs work asynchronously on batch terms set by each vendor | Vendor Batch API, for evals, backfills, nightly jobs |
+| 7 | Allow only the models a project needs | Keeps a project built for gpt-5.6-luna ($1.20 output) from calling gpt-5.5 ($30 output), a 25× output rate | ATP project allowed models; other models return `403` |
 | 8 | Fixed allocation per project | Staging allocated 5,000 credits stops near $50 | ATP Resources, allocation tree |
 | 9 | Limit agent steps and retries | 10 steps resending 30,000 tokens = 300,000 input tokens = $0.90 per task; 5 steps = $0.45 | Agent framework configuration |
 | 10 | Weekly review and idle-key cleanup | No fixed percentage; finds the top-spending key while 7-day request detail exists | Usage page by key; API keys page |
@@ -71,9 +71,9 @@ Levers 1 to 4 and 9 apply to any provider. Levers 5 and 6 are vendor pricing pro
 
 Lever 1 usually saves the most, and it needs an evaluation first. Run 50 to 100 real prompts from each workload through two or three candidates and compare quality before moving traffic.
 
-| Workload | Candidates (ATP list rate, input / output per 1M) | Side-by-side page |
+| Workload | Candidates (ATP price, input / output per 1M) | Side-by-side page |
 |---|---|---|
-| High-volume classification, routing, tagging | qwen-3-7-flash $0.03 / $0.13; [deepseek-v4-flash](https://atptoken.ai/models/deepseek-v4-flash/) $0.20 / $0.40 | [Qwen vs DeepSeek](https://atptoken.ai/compare/qwen-vs-deepseek/) |
+| High-volume classification, routing, tagging | qwen-3-7-flash $0.03 / $0.13 (prompts up to 32K tokens); [deepseek-v4-flash](https://atptoken.ai/models/deepseek-v4-flash/) $0.20 / $0.40 | [Qwen vs DeepSeek](https://atptoken.ai/compare/qwen-vs-deepseek/) |
 | Support replies and internal assistants | claude-haiku-4-5 $1 / $5; gemini-3-5-flash $1.50 / $9; claude-sonnet-4-6 $3 / $15 | [Gemini vs GPT](https://atptoken.ai/compare/gemini-vs-gpt/) |
 | Coding and long reasoning | [claude-opus-4-8](https://atptoken.ai/models/claude-opus-4-8/) $5 / $25; gpt-5.5 $5 / $30; deepseek-v4-pro $2.40 / $4.80 | [DeepSeek vs Claude](https://atptoken.ai/compare/deepseek-vs-claude/), [best LLM for coding](https://atptoken.ai/guides/best-llm-for-coding/) |
 
@@ -137,7 +137,7 @@ Agents send many requests per job, and each step can resend the full context. Tr
 
 ### Does batch processing reduce LLM cost?
 
-At the vendor level, yes. OpenAI prices Batch and Flex at 50% of standard rates, and Anthropic's Batch API is 50% of standard, in exchange for asynchronous completion. It suits evaluations, backfills and nightly jobs.
+Vendor batch APIs run work asynchronously on batch terms that each vendor sets, so check the vendor's own terms before planning on it. It suits evaluations, backfills and nightly jobs.
 
 ---
 

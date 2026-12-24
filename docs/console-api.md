@@ -16,7 +16,7 @@ The full, always-in-sync specification is served as a live Swagger UI at [admin.
 
 `POST /api/users/login` requires a human-verification answer in its body, and only a browser can produce one. There is no API key, no service account and no machine sign-in for the Console API: every call on these pages is made with the session token of a person who signed in at [atptoken.ai](https://atptoken.ai).
 
-That is a decision, not a gap waiting to be filled. Sign-in is the surface password-guessing scripts attack, and the per-account attempt limit that used to be the only brake punished the wrong party — the script moved on to the next account while the real holder sat locked out of their own. A human check stops that run at its first request, so it applies to every sign-in, with no threshold to cross and no exemption to earn.
+That is a decision, not a gap waiting to be filled. Sign-in is the surface password-guessing scripts attack, and the per-account attempt limit that used to be the only brake punished the wrong party — the script moved on to the next account while the real holder sat locked out of their own. A human check stops that run at its first request, so it applies to every password sign-in, with no threshold to cross and no exemption to earn. The Google and GitHub sign-in buttons do not show the check, because that path has no password to guess. Connecting Google or GitHub to an account for the first time does.
 
 Sign in in your browser, and the console holds that session token in `localStorage` under `atp_token` — it is the `$TOKEN` in the examples below. The token is a Bearer token valid for roughly **2 hours**, and `POST /api/users/logout` ends it early.
 

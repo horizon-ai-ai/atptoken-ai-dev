@@ -2,7 +2,7 @@
 
 > Source: https://atptoken.ai/zh-tw/docs/cb-budget-caps/
 
-沿組織 → 工作區 → 專案（project）樹往下撥點數，給團隊自己的花費上限。專案只能花被分配到的額度，所以「分配額」就是上限。
+沿組織 → 工作區 → 專案（project）樹往下撥點數，給團隊自己的花費上限。專案從被分配到的額度扣點；扣款在請求完成後才結算，所以專案可能超出分配額，超出後會拒絕請求，直到再撥點數給它。
 
 ## 1. 建立 Team 組織
 
@@ -14,7 +14,7 @@
 
 ## 3. 撥預算（上限）
 
-點數沿樹往下流：組織 → 工作區 → 專案。撥一筆固定金額給專案——這個金額就是它的天花板。花超過分配額時，專案會被標為 **In debt**，直到再儲值。見 [點數如何運作](https://atptoken.ai/zh-tw/docs/credits/)。
+點數沿樹往下流：組織 → 工作區 → 專案。撥一筆固定金額給專案，專案從這筆額度扣點。因為扣款在每筆請求完成後才結算，最後幾筆請求可能讓它超出分配額；這時專案會被標為 **In debt**，並拒絕請求，直到再撥點數給它。見 [點數如何運作](https://atptoken.ai/zh-tw/docs/credits/)。
 
 ## 4. 加人並給對的角色
 
@@ -28,7 +28,7 @@
 >
 > 在 team 組織裡，金鑰花的是 org 被分配到的點數——不是個人錢包。儲值是充進你的個人帳戶；再從那裡於「資源」撥給 org。見 [儲值與錢包](https://atptoken.ai/zh-tw/docs/topup/)。
 
-「分配額即上限」的設計理由見 [有效的 AI 花費上限](https://atptoken.ai/zh-tw/blog/ai-spending-caps-that-work/)。
+用分配額當預算的設計理由見 [有效的 AI 花費上限](https://atptoken.ai/zh-tw/blog/ai-spending-caps-that-work/)。
 
 ## 下一步
 

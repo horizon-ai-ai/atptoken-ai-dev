@@ -1,7 +1,7 @@
 # API key management for LLM APIs: one project, one key, and a 30-day migration runbook (2026)
 
 > Source: https://atptoken.ai/blog/one-project-one-key/
-> Published: 2026-08-07 · By: hung-chien (AI Growth & Brand Manager)
+> Published: 2026-08-07 · By: hung-chien (Technical Partnerships Manager)
 
 API key management for LLM APIs: what breaks with a shared key, how to issue one key per project, where each key lives, and a 30-day migration runbook.
 

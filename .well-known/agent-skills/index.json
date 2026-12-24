@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Get an agent from zero to a working ATP Token integration — one API key, then OpenAI-, Anthropic-, or Gemini-compatible calls to text, image, video, audio, and embedding models. Read this first; it tells you which of the detailed skills to load next.",
       "url": "/.well-known/agent-skills/atptoken-onboarding/SKILL.md",
-      "digest": "sha256:b496e8be1f33c335baca1e2fcca1e03851d10f9a29cb56d5fc950be387ce8bab"
+      "digest": "sha256:85536486db1a8ce2c9f91f8c291d6f8e0f51835670706ee51a449f2cca6a099e"
     },
     {
       "name": "atptoken-gateway",

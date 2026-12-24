@@ -1,9 +1,9 @@
 # What is shadow AI? Risks, examples and how to bring it under control (2026)
 
 > Source: https://atptoken.ai/blog/shadow-ai-governed-control-plane/
-> Published: 2026-09-02 · By: hung-chien (AI Growth & Brand Manager)
+> Published: 2026-09-02 · By: hung-chien (Technical Partnerships Manager)
 
-Shadow AI is employees using AI tools, accounts or API keys without IT approval. 5 examples, 2025 IBM and Verizon data, how to detect it and replace it.
+Shadow AI is employees using AI tools, accounts or API keys without IT approval. 5 examples, IBM 2025 and Verizon 2026 data, how to detect it and replace it.
 
 ## TL;DR
 
@@ -11,7 +11,7 @@ Shadow AI is employees using AI tools, accounts or API keys without IT approval.
 - The common forms are personal chatbot accounts, personal API keys on company cards, unreviewed SaaS AI features, browser extensions and unsanctioned coding agents. Expense reports, SSO logs, DNS logs and secret scanning find most of them.
 - Bans move the usage somewhere you can't see. Replace it with an approved path that is faster: a project key in minutes, a model allowlist, a small sandbox budget and per-request logs.
 
-Shadow AI is the use of AI tools or applications by employees without the approval or oversight of the IT department, in [IBM's definition](https://www.ibm.com/think/topics/shadow-ai). In practice it means a personal ChatGPT account with a customer contract pasted in, or a personal API key running a nightly job on a company card. This guide covers five concrete forms, the 2025 numbers, four ways to detect it and a setup that makes the approved path quicker than the shadow one.
+Shadow AI is the use of AI tools or applications by employees without the approval or oversight of the IT department, in [IBM's definition](https://www.ibm.com/think/topics/shadow-ai). In practice it means a personal ChatGPT account with a customer contract pasted in, or a personal API key running a nightly job on a company card. This guide covers five concrete forms, the latest IBM and Verizon numbers, four ways to detect it and a setup that makes the approved path quicker than the shadow one.
 
 ## Shadow AI at a glance
 
@@ -25,7 +25,7 @@ Shadow AI is the use of AI tools or applications by employees without the approv
 
 Shadow AI is a subset of shadow IT. The difference is that every prompt is a data transfer, and API usage is billed per token, so one unreviewed script can create both a data question and a spend question in the same week.
 
-## How common shadow AI is: 2025 data
+## How common shadow AI is: IBM and Verizon data
 
 [IBM's 2025 Cost of a Data Breach report](https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls) (published July 2025) found:
 
@@ -34,9 +34,9 @@ Shadow AI is a subset of shadow IT. The difference is that every prompt is a dat
 - 13% reported breaches of AI models or applications, and 97% of those organizations lacked proper AI access controls.
 - Only 37% have policies to manage AI or detect shadow AI.
 
-The [Verizon 2025 Data Breach Investigations Report](https://www.verizon.com/business/resources/reports/2025-dbir-data-breach-investigations-report.pdf) adds the identity angle. 15% of employees routinely accessed generative AI on corporate devices. Of those, 72% used non-corporate email addresses as the account identifier, and 17% used corporate email without integrated authentication.
+The [Verizon 2026 Data Breach Investigations Report executive summary](https://www.verizon.com/business/resources/executivebriefs/2026-dbir-executive-summary.pdf) adds the identity angle. 45% of employees are now regular users of AI on their corporate devices, up from 15% the year before, and 67% of users access AI services with non-corporate accounts on corporate devices.
 
-The 72% figure matters for offboarding. An account registered to a personal email address is outside your identity provider, so disabling the employee's SSO login does not close it.
+The 67% figure matters for offboarding. A personal account is outside your identity provider, so disabling the employee's SSO login does not close it.
 
 ## Five shadow AI examples
 
@@ -46,7 +46,7 @@ A finance analyst pastes a draft board memo into a personal chatbot account to t
 
 ### 2. A personal API key in a script, paid with a company card
 
-A sales-ops analyst writes a script that summarises 2,000 call transcripts every night with GPT-5.5. At 6,000 input and 800 output tokens per transcript, that is 12M input tokens (USD 60) and 1.6M output tokens (USD 48) at OpenAI's [published rate](https://developers.openai.com/api/docs/pricing) of USD 5 / USD 30 per 1M tokens, as of October 2026. About USD 108 a night, roughly USD 3,240 over a 30-day month, expensed as "software" with no cap.
+A sales-ops analyst writes a script that summarises 2,000 call transcripts every night with GPT-5.5. At 6,000 input and 800 output tokens per transcript, that is 12M input tokens (USD 60) and 1.6M output tokens (USD 48) at USD 5 / USD 30 per 1M tokens, the [gpt-5.5](https://atptoken.ai/models/gpt-5.5/) rate on the ATP Token public price list. About USD 108 a night, roughly USD 3,240 over a 30-day month, expensed as "software" with no cap.
 
 ### 3. AI features switched on inside approved SaaS
 
@@ -100,7 +100,7 @@ The shadow path takes about five minutes: sign up, add a card, copy a key. The a
 
 ## Setting this up in ATP Token
 
-ATP Token gives each team a project key that reaches 70+ models from 11 vendors through the OpenAI, Anthropic and Gemini SDKs, with the controls above enforced at the gateway.
+ATP Token gives each team a project key that reaches 100+ models through the OpenAI, Anthropic and Gemini SDKs, with the controls above enforced at the gateway.
 
 ### Step 1: Create a Team organization and a sandbox workspace
 
@@ -112,7 +112,7 @@ In Resources, create a project and choose its allowed models (at least one). A c
 
 ### Step 3: Allocate a small budget
 
-Allocate, for example, 2,000 credits (USD 20, since 1 credit = USD 0.01) to the sandbox project. The project can only spend what it was allocated, so the allocation is the cap; when the balance is exhausted, requests return `402`. The [team budget caps recipe](https://atptoken.ai/docs/cb-budget-caps) walks through it, and [AI spending caps that work](https://atptoken.ai/blog/ai-spending-caps-that-work) covers how to size them.
+Allocate, for example, 2,000 credits (USD 20, since 1 credit = USD 0.01) to the sandbox project. The project spends from that allocation; when the balance is exhausted, requests return `402`. Charges settle after a request finishes, so the last requests can take it past the allocation. The [team budget caps recipe](https://atptoken.ai/docs/cb-budget-caps) walks through it, and [AI spending caps that work](https://atptoken.ai/blog/ai-spending-caps-that-work) covers how to size them.
 
 ### Step 4: Issue a key and swap it into the shadow script
 

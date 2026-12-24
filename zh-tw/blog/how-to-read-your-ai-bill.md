@@ -1,7 +1,7 @@
 # LLM token 成本怎麼算？計算公式、5 個模型實算與 AI 帳單讀法（2026）
 
 > 來源: https://atptoken.ai/zh-tw/blog/how-to-read-your-ai-bill/
-> 發表於: 2026-07-21 · 作者: hung-chien (AI 成長與品牌經理)
+> 發表於: 2026-07-21 · 作者: hung-chien (技術商務經理)
 
 LLM token 成本怎麼算：單次請求計算公式、同一請求在 5 個模型上的實際花費、輸入與輸出價差、快取與推理 token，以及 AI 帳單該看哪些欄位。
 
@@ -13,7 +13,7 @@ LLM token 成本怎麼算：單次請求計算公式、同一請求在 5 個模�
 
 LLM token 成本，是模型讀進（輸入）與寫出（輸出）的 token 所產生的費用，兩者各自以每 100 萬 token 的單價計算。這篇整理計算公式，拿一筆真實大小的請求在五個模型上實算，說明輸出、快取與推理 token 怎麼改變算式，也列出月帳對不上時該看哪些欄位。
 
-以下單價都是各模型頁上的 ATP 牌價，截至 2026 年 10 月。引用的原廠單價都附上原廠定價頁連結。
+以下單價都是各模型頁上的 ATP 價格，截至 2026 年 10 月。
 
 ## token 成本計算公式
 
@@ -40,7 +40,7 @@ LLM token 成本，是模型讀進（輸入）與寫出（輸出）的 token 所
 SDK 回傳的內容本來就帶有 token 數。OpenAI 格式的欄位是 `usage.prompt_tokens` 與 `usage.completion_tokens`，Anthropic 格式則是 `usage.input_tokens` 與 `usage.output_tokens`。
 
 ```python
-RATES = {  # 每 100 萬 token 美元：(輸入, 輸出)，ATP 牌價
+RATES = {  # 每 100 萬 token 美元：(輸入, 輸出)，ATP 價格
     "gpt-5.5": (5.00, 30.00),
     "claude-sonnet-4-6": (3.00, 15.00),
     "gemini-3-5-flash": (1.50, 9.00),
@@ -60,7 +60,7 @@ print(token_cost("claude-sonnet-4-6", 1284, 412))  # 約 (0.010032, 1.0032)
 
 把輸入 1,284、輸出 412 的請求放到五個模型上計價。qwen-3-7-flash 採用提示在 32K token 以內的級距單價。
 
-| 模型 | ATP 牌價（每 100 萬 token 輸入 / 輸出） | 單次成本 | 單次點數 | 每 10 萬次 |
+| 模型 | ATP 價格（每 100 萬 token 輸入 / 輸出） | 單次成本 | 單次點數 | 每 10 萬次 |
 |---|---|---|---|---|
 | [gpt-5.5](https://atptoken.ai/zh-tw/models/gpt-5.5/) | $5 / $30 | $0.01878 | 1.878 | $1,878.00 |
 | [claude-sonnet-4-6](https://atptoken.ai/zh-tw/models/claude-sonnet-4-6/) | $3 / $15 | $0.010032 | 1.0032 | $1,003.20 |
@@ -88,7 +88,7 @@ print(token_cost("claude-sonnet-4-6", 1284, 412))  # 約 (0.010032, 1.0032)
 
 ### 快取輸入是原廠的計價功能
 
-部分原廠對從快取命中的重複提示前綴另訂較低單價。OpenAI 列出 GPT-5.5 的快取輸入為每 100 萬 token $0.50，一般輸入是 $5（[OpenAI 定價](https://developers.openai.com/api/docs/pricing)）。Anthropic 多數模型的快取讀取是基本輸入單價的 0.1 倍，快取寫入為 1.25 倍（5 分鐘）或 2 倍（1 小時）（[Anthropic 定價](https://platform.claude.com/docs/en/about-claude/pricing)）。這些是依各原廠快取規則直接呼叫時的原廠單價。ATP Token 依[計價模式](https://atptoken.ai/zh-tw/docs/pricing-model)以輸入與輸出 token 計費，所以 ATP 預算請用輸入與輸出牌價來估。
+部分原廠對從快取命中的重複提示前綴另訂較低單價，費率與規則依原廠和模型而不同。ATP Token 依[計價模式](https://atptoken.ai/zh-tw/docs/pricing-model)以輸入與輸出 token 計費，所以 ATP 預算請用輸入與輸出價格來估。
 
 ### 推理 token 按輸出計費
 
@@ -157,7 +157,7 @@ print(token_cost("claude-sonnet-4-6", 1284, 412))  # 約 (0.010032, 1.0032)
 
 ### 為什麼輸出 token 比輸入 token 貴？
 
-供應商對生成的定價高於讀取。以 ATP 牌價來看，gpt-5.5 的輸出是輸入的 6 倍、claude-sonnet-4-6 是 5 倍、deepseek-v4-flash 是 2 倍，所以提示短、回答長的請求，成本大多落在輸出。
+供應商對生成的定價高於讀取。以 ATP 價格來看，gpt-5.5 的輸出是輸入的 6 倍、claude-sonnet-4-6 是 5 倍、deepseek-v4-flash 是 2 倍，所以提示短、回答長的請求，成本大多落在輸出。
 
 ### 推理 token 要付費嗎？
 

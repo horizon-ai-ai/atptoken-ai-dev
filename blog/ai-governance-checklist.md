@@ -1,7 +1,7 @@
 # AI governance checklist: 12 verifiable checks for model API usage (2026)
 
 > Source: https://atptoken.ai/blog/ai-governance-checklist/
-> Published: 2026-07-14 · By: hung-chien (AI Growth & Brand Manager)
+> Published: 2026-07-14 · By: hung-chien (Technical Partnerships Manager)
 
 AI governance checklist for model API usage: 12 checks with an owner, a done criterion and audit evidence for each, mapped to the NIST AI RMF framework.
 
@@ -15,7 +15,7 @@ An AI governance checklist is a list of controls you can verify, each with an ow
 
 ## What this checklist covers
 
-It is an operational checklist for model API usage: API keys, model access, data boundaries, spend and incident response. It does not cover bias and fairness testing, transparency and explainability, model validation or the impact of AI decisions on people. For those, use the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) (AI RMF 1.0, released January 26, 2023) and its Generative AI Profile, NIST-AI-600-1, released July 26, 2024.
+It is an operational checklist for model API usage: API keys, model access, data boundaries, spend and incident response. It does not cover bias and fairness testing, transparency and explainability, model validation or the impact of AI decisions on people. For those, use the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) (AI RMF 1.0, released January 26, 2023) and its Generative AI Profile, NIST AI 600-1, released July 26, 2024. On December 9, 2026, NIST released a draft SI Risk Management Framework 2.0 for public comment until February 8, 2027.
 
 ## The 12 checks at a glance
 
@@ -170,7 +170,7 @@ ATP Token covers the checks that live in the API path. Data classification (chec
 | 3, 7 | Credits are allocated organization → workspace → project, and a project can only spend what it was allocated; the Usage page shows Allocated vs Consumed per level | [Set up a team with budget caps](https://atptoken.ai/docs/cb-budget-caps) |
 | 4 | Allowed models are set per project (at least one); a call to any other model returns `403` before reaching a provider | [Workspaces & projects](https://atptoken.ai/docs/resources), [How it works](https://atptoken.ai/docs/how-it-works) |
 | 8 | Request logs per call with time, scope, model, status, request ID and input / output tokens; every response carries `x-request-id`; retention is 7 days, so export for longer audit periods | [Usage & logs](https://atptoken.ai/docs/monitoring), [Request logs API](https://atptoken.ai/docs/console-api-logs) |
-| 9 | One unit across 70+ models from 11 vendors: 1 credit = USD 0.01; Usage page by model and by key | [How credits work](https://atptoken.ai/docs/credits), [Tracking spend](https://atptoken.ai/docs/spend) |
+| 9 | One unit across 100+ models: 1 credit = USD 0.01; Usage page by model and by key | [How credits work](https://atptoken.ai/docs/credits), [Tracking spend](https://atptoken.ai/docs/spend) |
 | 11, 12 | Activity log of sign-ins, invites, quota changes and resource updates; per-key token totals on the Usage page to find idle keys | [Usage & logs](https://atptoken.ai/docs/monitoring) |
 
 For check 8, the 7-day request log is a debugging view. If your audit period is longer, call the Console API's request logs endpoint on a schedule and keep the results in your own storage.

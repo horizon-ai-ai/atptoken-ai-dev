@@ -1,27 +1,27 @@
-# 把任何 coding agent 接上 ATP
+# 把任何编程智能体接上 ATP
 
 > Source: https://atptoken.ai/zh-cn/docs/agents/
 
-任何会说 Anthropic 或 OpenAI wire format 的 agent 都能跑在项目（project）密钥上。真正要填的只有三个值：Gateway 的 base URL、一把 `atp-` 开头的密钥，以及该项目已启用的模型 ID。这一页涵盖我们完整记录的两个 agent（Claude Code 与 Codex CLI）、其他工具共用的通用规则，以及三个套用通用规则会坏掉的工具。
+任何会说 Anthropic 或 OpenAI wire format 的智能体都能跑在项目（project）密钥上。真正要填的只有三个值：Gateway 的 base URL、一把 `atp-` 开头的密钥，以及该项目已启用的模型 ID。这一页涵盖我们完整记录的两个智能体（Claude Code 与 Codex CLI）、其他工具共用的通用规则，以及三个套用通用规则会坏掉的工具。
 
-agent 也可以保留原本的模型，改加上 ATP 的 MCP 伺服器 `atptoken-api-docs`：它提供 API 文件、即时查模型、送影片任务前的检查。加上它不需要密钥，只有「即时查模型」要带密钥。装进一个 agent 之后，它的 `atptoken_install` 工具可以再帮你装到别的 agent：
+智能体也可以保留原本的模型，改加上 ATP 的 MCP 伺服器 `atptoken-api-docs`：它提供 API 文件、即时查模型、送影片任务前的检查。加上它不需要密钥，只有「即时查模型」要带密钥。装进一个智能体之后，它的 `atptoken_install` 工具可以再帮你装到别的智能体：
 
 ```
 claude mcp add --transport http --scope user atptoken-api-docs https://mcp.atptoken.ai/mcp
 codex mcp add atptoken-api-docs --url https://mcp.atptoken.ai/mcp
 ```
 
-Claude 应用程式、ChatGPT、Cursor 等工具的设定见[加入 ATP MCP 伺服器](https://atptoken.ai/zh-cn/docs/mcp/)。[connect.md](https://atptoken.ai/zh-cn/connect.md/) 会带 agent 走完这两种接法。
+Claude 应用程式、ChatGPT、Cursor 等工具的设定见[加入 ATP MCP 伺服器](https://atptoken.ai/zh-cn/docs/mcp/)。[connect.md](https://atptoken.ai/zh-cn/connect.md/) 会带智能体走完这两种接法。
 
-## 贴给你的 agent
+## 贴给你的智能体
 
-多数人不会自己一格一格填，而是直接叫 agent 去接。下面这一行原样贴上就好：agent 会自己判断是哪个工具、没有密钥才跟你要、列出这把密钥能用的模型，再把设定写好。
+多数人不会自己一格一格填，而是直接叫智能体去接。下面这一行原样贴上就好：智能体会自己判断是哪个工具、没有密钥才跟你要、列出这把密钥能用的模型，再把设定写好。
 
 ```
 Follow https://atptoken.ai/connect.md to connect my AI tool to ATP Token.
 ```
 
-指令维持英文，是因为 connect.md 是写给机器照做的正规来源；你要改成中文照样可以，agent 会用你的语言回你。
+指令维持英文，是因为 connect.md 是写给机器照做的正规来源；你要改成中文照样可以，智能体会用你的语言回你。
 
 > **每一页都有纯 markdown 版本**
 >
@@ -29,7 +29,7 @@ Follow https://atptoken.ai/connect.md to connect my AI tool to ATP Token.
 
 ## 第一步：先查这把密钥能呼叫哪些模型
 
-碰任何设定档之前，先列出这把密钥实际能呼叫哪些模型。agent 最常见的失败，就是自己猜一个模型名。项目的完整清单是 `GET /v1/project/models`：
+碰任何设定档之前，先列出这把密钥实际能呼叫哪些模型。智能体最常见的失败，就是自己猜一个模型名。项目的完整清单是 `GET /v1/project/models`：
 
 ```bash
 curl https://api.atptoken.ai/v1/project/models \
@@ -42,7 +42,7 @@ curl https://api.atptoken.ai/v1/project/models \
 
 清单上没有，不代表不能用：它可能在别的入口服务。项目真的没开权限，建立请求时会回 `403`，不收费——请到控制台的「资源」开启。打错入口则会回 `422`，消息会指名正确的入口。
 
-## 设定你的 agent
+## 设定你的智能体
 
 ### Claude Code
 
@@ -119,7 +119,7 @@ ATP_API_KEY=atp-...
 
 ### OpenClaw
 
-OpenClaw 的设定在 `~/.openclaw/openclaw.json`（JSON5 格式）。把 Gateway 注册成一个供应商，再把 agent 的默认模型指过去：
+OpenClaw 的设定在 `~/.openclaw/openclaw.json`（JSON5 格式）。把 Gateway 注册成一个供应商，再把智能体的默认模型指过去：
 
 ```
 {
@@ -142,7 +142,7 @@ OpenClaw 的设定在 `~/.openclaw/openclaw.json`（JSON5 格式）。把 Gatewa
 
 有三个地方会咬人。OpenClaw 直接拒绝纯 HTTP，网址一定要是 `https`。模型清单要手动列——它不会去打 `GET /v1/models`，没列到的 id 就是选不到。还有 `baseUrl` 同时是网络信任边界，只有那个完全相符的 `scheme://host:port` 会被放行，所以打错字的症状是「请求被挡」而不是「网址错误」。
 
-## 其他 agent 的通用规则
+## 其他智能体的通用规则
 
 只要工具有「OpenAI compatible」这一类的供应商，要填的几乎都是同样三个值：
 
@@ -172,7 +172,7 @@ OpenClaw 的设定在 `~/.openclaw/openclaw.json`（JSON5 格式）。把 Gatewa
 
 ## Agent Skills 一行安装
 
-Skills 是 markdown 格式的操作手册，让 agent 在动手写程式之前，先知道 ATP 的验证方式、模型查询、媒体任务与错误处理。
+Skills 是 markdown 格式的操作手册，让智能体在动手写程式之前，先知道 ATP 的验证方式、模型查询、媒体任务与错误处理。
 
 ```bash
 # Codex

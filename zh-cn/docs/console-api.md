@@ -4,7 +4,7 @@
 
 ATP Token 网页控制台看得到的数据，都有对应的 REST API：`https://admin.atptoken.ai/api`——即时余额、每月各模型用量、计费活动、模型目录、组织／工作区／项目（project）结构。可用来做仪表板、预算告警、或自动切换模型。
 
-完整且永远与实作同步的规格是线上 Swagger：[admin.atptoken.ai/api/docs](https://admin.atptoken.ai/api/docs)，以下各页的每个端点都能在那里直接试打。同一份规格也有一份静态、方便 agent 读取的镜像版本，含 operation ID 与型别化参数，发布于 [/openapi.json](https://atptoken.ai/openapi.json)。
+完整且永远与实作同步的规格是线上 Swagger：[admin.atptoken.ai/api/docs](https://admin.atptoken.ai/api/docs)，以下各页的每个端点都能在那里直接试打。同一份规格也有一份静态、方便智能体读取的镜像版本，含 operation ID 与型别化参数，发布于 [/openapi.json](https://atptoken.ai/openapi.json)。
 
 ## 认证
 
@@ -16,7 +16,7 @@ ATP Token 网页控制台看得到的数据，都有对应的 REST API：`https:
 
 `POST /api/users/login` 的 body 必须带人机验证的答案，而只有浏览器产生得出来。控制台 API 没有 API 密钥、没有服务账号，也没有给机器登录的端点：这几页上的每一个呼叫，用的都是某个真人在 [atptoken.ai](https://atptoken.ai) 登录后拿到的 session token。
 
-这是一个决定，不是还没做完的功能。登录页正是脚本猜密码会打的地方，而原本唯一的防线——单一账号的失败次数上限——罚错了人：脚本换下一个账号继续猜，被锁在外面的却是真正的持有人。人机验证在第一个请求就挡下整轮，所以它对每一次登录都生效，没有门槛可以跨过，也没有例外可以申请。
+这是一个决定，不是还没做完的功能。登录页正是脚本猜密码会打的地方，而原本唯一的防线——单一账号的失败次数上限——罚错了人：脚本换下一个账号继续猜，被锁在外面的却是真正的持有人。人机验证在第一个请求就挡下整轮，所以它对每一次密码登录都生效，没有门槛可以跨过，也没有例外可以申请。登录页的 Google、GitHub 按钮不经过这道验证，因为那条路上没有密码可以猜；第一次把 Google 或 GitHub 连接到账号时则要验证。
 
 在浏览器登录之后，控制台把那个 session token 放在 `localStorage` 的 `atp_token`——它就是以下范例里的 `$TOKEN`。这是 Bearer token，效期约 **2 小时**，`POST /api/users/logout` 可以提前结束它。
 

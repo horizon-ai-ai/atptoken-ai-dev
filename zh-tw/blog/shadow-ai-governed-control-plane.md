@@ -1,9 +1,9 @@
 # 什麼是 Shadow AI（影子 AI）？風險、實例與收回管控的做法（2026）
 
 > 來源: https://atptoken.ai/zh-tw/blog/shadow-ai-governed-control-plane/
-> 發表於: 2026-09-02 · 作者: hung-chien (AI 成長與品牌經理)
+> 發表於: 2026-09-02 · 作者: hung-chien (技術商務經理)
 
-Shadow AI 是員工未經 IT 核准使用 AI 工具、帳號或 API 金鑰。整理 5 個實例、IBM 與 Verizon 2025 數據、偵測方法，以及如何用核准路徑取代。
+Shadow AI 是員工未經 IT 核准使用 AI 工具、帳號或 API 金鑰。整理 5 個實例、IBM 2025 與 Verizon 2026 數據、偵測方法，以及如何用核准路徑取代。
 
 ## 重點摘要
 
@@ -11,7 +11,7 @@ Shadow AI 是員工未經 IT 核准使用 AI 工具、帳號或 API 金鑰。整
 - 常見樣態是個人聊天機器人帳號、刷公司卡的個人 API 金鑰、未經審查就開啟的 SaaS AI 功能、瀏覽器擴充功能，以及未核准的程式碼 Agent。費用報銷、SSO 紀錄、DNS 紀錄與機密掃描能找出大部分。
 - 全面禁止只會讓使用轉到你看不到的地方。改成提供更快的核准路徑：幾分鐘內拿到專案金鑰、模型白名單、小額沙盒預算與逐筆請求紀錄。
 
-依照 [IBM 的定義](https://www.ibm.com/think/topics/shadow-ai)，Shadow AI（影子 AI）是員工在 IT 部門未正式核准或監督的情況下使用 AI 工具或應用程式。實際上，它可能是一個貼進客戶合約的個人 ChatGPT 帳號，或是一支每晚刷公司卡、用個人 API 金鑰執行的腳本。本文整理五種具體樣態、2025 年的數據、四種偵測方法，以及一套讓核准路徑比影子路徑更快的設定。
+依照 [IBM 的定義](https://www.ibm.com/think/topics/shadow-ai)，Shadow AI（影子 AI）是員工在 IT 部門未正式核准或監督的情況下使用 AI 工具或應用程式。實際上，它可能是一個貼進客戶合約的個人 ChatGPT 帳號，或是一支每晚刷公司卡、用個人 API 金鑰執行的腳本。本文整理五種具體樣態、IBM 與 Verizon 最新一版的數據、四種偵測方法，以及一套讓核准路徑比影子路徑更快的設定。
 
 ## Shadow AI 一覽
 
@@ -25,7 +25,7 @@ Shadow AI 是員工未經 IT 核准使用 AI 工具、帳號或 API 金鑰。整
 
 Shadow AI 是 Shadow IT 的一個子集。差別在於每一次提示都是一次資料傳輸，而 API 用量按 token 計費，所以一支沒人審過的腳本，可能在同一週同時帶來資料問題與費用問題。
 
-## Shadow AI 有多普遍：2025 年數據
+## Shadow AI 有多普遍：IBM 與 Verizon 數據
 
 [IBM 2025 年資料外洩成本報告](https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls)（2025 年 7 月發布）指出：
 
@@ -34,9 +34,9 @@ Shadow AI 是 Shadow IT 的一個子集。差別在於每一次提示都是一�
 - 13% 的組織回報 AI 模型或應用程式遭入侵，其中 97% 缺乏適當的 AI 存取控管。
 - 只有 37% 的組織有管理 AI 或偵測 Shadow AI 的政策。
 
-[Verizon 2025 年資料外洩調查報告（DBIR）](https://www.verizon.com/business/resources/reports/2025-dbir-data-breach-investigations-report.pdf)補上身分這一面：15% 的員工經常在公司裝置上使用生成式 AI；其中 72% 以非公司電子郵件作為帳號識別，17% 使用公司電子郵件但沒有整合身分驗證。
+[Verizon 2026 年資料外洩調查報告（DBIR）執行摘要](https://www.verizon.com/business/resources/executivebriefs/2026-dbir-executive-summary.pdf)補上身分這一面：45% 的員工已是經常在公司裝置上使用 AI 的使用者，前一年是 15%；67% 的使用者在公司裝置上用非公司帳號存取 AI 服務。
 
-72% 這個數字和離職流程直接相關。用個人信箱註冊的帳號不在你的身分提供者管轄範圍內，停用員工的 SSO 登入並不會關掉它。
+67% 這個數字和離職流程直接相關。個人帳號不在你的身分提供者管轄範圍內，停用員工的 SSO 登入並不會關掉它。
 
 ## 五個 Shadow AI 實例
 
@@ -46,7 +46,7 @@ Shadow AI 是 Shadow IT 的一個子集。差別在於每一次提示都是一�
 
 ### 2. 腳本裡的個人 API 金鑰，刷公司卡
 
-業務營運分析師寫了一支腳本，每晚用 GPT-5.5 摘要 2,000 份通話逐字稿。每份 6,000 個輸入 token、800 個輸出 token，合計 1,200 萬輸入 token（60 美元）與 160 萬輸出 token（48 美元），以 OpenAI [公告價格](https://developers.openai.com/api/docs/pricing)每 100 萬 token 輸入 5 美元、輸出 30 美元計算（截至 2026 年 10 月）。一晚約 108 美元，30 天約 3,240 美元，以「軟體」名目報銷，沒有任何上限。
+業務營運分析師寫了一支腳本，每晚用 GPT-5.5 摘要 2,000 份通話逐字稿。每份 6,000 個輸入 token、800 個輸出 token，合計 1,200 萬輸入 token（60 美元）與 160 萬輸出 token（48 美元），以 ATP Token 公開價格表上 [gpt-5.5](https://atptoken.ai/zh-tw/models/gpt-5.5/) 的每 100 萬 token 輸入 5 美元、輸出 30 美元計算。一晚約 108 美元，30 天約 3,240 美元，以「軟體」名目報銷，沒有任何上限。
 
 ### 3. 已核准 SaaS 裡被開啟的 AI 功能
 
@@ -100,7 +100,7 @@ CRM 或客服系統推出 AI 助理，某位工作區管理員就把它開了。
 
 ## 在 ATP Token 上怎麼設定
 
-ATP Token 讓每個團隊用一把專案金鑰，透過 OpenAI、Anthropic 與 Gemini SDK 使用 11 家廠商的 70+ 個模型，上述控管都在閘道層執行。
+ATP Token 讓每個團隊用一把專案金鑰，透過 OpenAI、Anthropic 與 Gemini SDK 使用 100+ 個模型，上述控管都在閘道層執行。
 
 ### 步驟 1：建立 Team 組織與沙盒工作區
 
@@ -112,7 +112,7 @@ ATP Token 讓每個團隊用一把專案金鑰，透過 OpenAI、Anthropic 與 G
 
 ### 步驟 3：分配一筆小額預算
 
-例如分配 2,000 點數（20 美元，1 點數 = 0.01 美元）給沙盒專案。專案只能花被分配到的額度，分配額就是上限；餘額用完時請求會回傳 `402`。操作步驟見[團隊預算上限設定](https://atptoken.ai/zh-tw/docs/cb-budget-caps)，額度怎麼抓可參考[有效的 AI 花費上限](https://atptoken.ai/zh-tw/blog/ai-spending-caps-that-work)。
+例如分配 2,000 點數（20 美元，1 點數 = 0.01 美元）給沙盒專案。專案從被分配到的額度扣點；餘額用完時請求會回傳 `402`。扣款在請求完成後才結算，所以最後幾筆請求可能讓它超出分配額。操作步驟見[團隊預算上限設定](https://atptoken.ai/zh-tw/docs/cb-budget-caps)，額度怎麼抓可參考[有效的 AI 花費上限](https://atptoken.ai/zh-tw/blog/ai-spending-caps-that-work)。
 
 ### 步驟 4：發一把金鑰，換掉影子腳本裡的那把
 

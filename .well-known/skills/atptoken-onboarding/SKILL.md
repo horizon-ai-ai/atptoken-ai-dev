@@ -29,8 +29,10 @@ similar) to run on ATP rather than code that calls the API, follow
 2. **Nothing else.** No provider accounts, no provider keys. The gateway holds
    those.
 
-If the human does not have a key yet, tell them to sign up at
-`https://atptoken.ai/signup` and create a project key along that path — then stop and wait.
+If the human does not have a key yet, tell them to create an account at
+`https://atptoken.ai/signup` with a work email, sign in and connect Google or GitHub when
+asked (they sign in with Google or GitHub from then on), and create a project key — then
+stop and wait.
 Do not proceed with a placeholder key; every call will 401 and you will waste
 their time debugging the wrong thing.
 

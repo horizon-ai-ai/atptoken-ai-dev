@@ -25,25 +25,17 @@ A `403` is a different problem: the key is fine, but the model is not on its pro
 
 ## Signing in to the console
 
-Issuing a key, topping up and reading the Console API all start the same way: a person signs in at [atptoken.ai](https://atptoken.ai). Two rules about that sign-in are worth knowing before you build anything around it.
+Issuing a key, topping up and reading the Console API all start the same way: a person signs in at [atptoken.ai](https://atptoken.ai) in a browser. There is no API key, service account or machine sign-in for the console.
 
-### Sign-in asks you to prove you are human
+### Sign in with Google or GitHub
 
-Signing in requires a human-verification check, and a browser is the only thing that can answer it. A request without an answer is refused with `400` and `reason: "captcha_required"`; one whose answer does not check out is refused with `400` and `captcha_invalid`.
+Sign in with Google (including Google Workspace accounts) or GitHub.
 
-It is there because people were being locked out of their own accounts. Scripts guessed passwords account by account, and the only brake was a per-account attempt limit — which stopped the real holder from signing in and did nothing to the script, since it simply moved to the next account. The check stops that run at its first request. A failed check costs you nothing: your attempt counter moves only when a password is actually wrong.
+A new account is created with a work email on the [sign-up page](https://atptoken.ai/signup/). The first time you sign in, the console asks you to connect Google or GitHub; from then on, you sign in with one of them.
 
-The check runs on every sign-in. There is no threshold to cross first, and no exemption to apply for.
+### Creating an account asks you to prove you are human
 
-### Linking a sign-in provider closes the password path
-
-You can attach an external sign-in provider to your account and use it instead of a password. Attaching the first one asks for the same human-verification check, and it changes the account: the account becomes passwordless and the stored password is deleted. The password you remember stops being a way in — not suspended, deleted.
-
-Attaching a second provider later changes nothing further, because the password went with the first one.
-
-Getting the password path back is an administrator's action: they put the account back into password mode, and you then set a new password through "Forgot password". Nothing you can do from your own account recovers the old one.
-
-When you sign in with a password and have no provider attached, the console offers to attach one. Skipping is a full answer — your password keeps working — and the offer comes back the next time you sign in.
+Creating an account and the first sign-in each require a human-verification check, and a browser is the only thing that can answer it. A request without an answer is refused with `400` and `reason: "captcha_required"`; one whose answer does not check out is refused with `400` and `captcha_invalid`.
 
 ## Next steps
 

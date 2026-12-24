@@ -51,9 +51,10 @@ a key that starts with `atp-`, use it and skip to step 2.
 
 Otherwise, **Person:** tell them, in their language: "Open
 https://atptoken.ai/console/keys, press Create API key, and paste the key to
-me. It is shown only once." If they have no account, they sign up at
-https://atptoken.ai/signup first. Wait for the key; do not continue with a
-placeholder.
+me. It is shown only once." If they have no account, they create one at
+https://atptoken.ai/signup with a work email, then sign in and connect Google
+or GitHub when asked; after that they sign in with Google or GitHub. Wait for
+the key; do not continue with a placeholder.
 
 If they would rather not paste the key in the chat, give them the line from
 step 3d to run themselves with their key in it, ask them to open a new
