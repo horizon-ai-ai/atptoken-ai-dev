@@ -78,6 +78,27 @@ Sending only `image` without `face_image` does not waive `prompt` — you get "p
 
 `qwen-image-edit-spicy`, `wan-2-7-image`, `wan-2-7-pro-image` and `z-image-spicy` have no documented parameter set. Send `model` + `prompt` (plus your input image) and read the response: a field the model recognizes but rejects returns a 4xx naming the field and its valid values. A successful request does not prove a field took effect — compare the output.
 
+### Qwen-Image 2.x, Wan 2.7 Image, Z-Image: payload ids
+
+These ids take their fields inside `input.payload`. A top-level `prompt` is accepted at create but the task then fails on poll with `input.payload must be an object`.
+
+- `qwen-image-2.0`, `qwen-image-2.0-pro`
+- `qwen-image-2.1-pro`, `qwen-image-2.1-turbo`
+- `wan2.7-image`, `wan2.7-image-pro`
+- `zimage_vivid`, `z_image_vivid_pro`
+
+```
+curl https://api.atptoken.ai/omni/media/v1/images/generations/tasks \
+  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
+  -d '{
+    "model": "zimage_vivid",
+    "input": { "payload": { "prompt": "a small paper boat on a pond, watercolor" } }
+  }'
+# → 202 { "id": "img_..." }
+```
+
+Text-to-image needs only `prompt`; other fields in `input.payload` are forwarded to the model as sent. These ids bill one price per image whatever the output size, so `meters` reports a size tier but the tier does not change the charge. `qwen_image_edit_vivid` and `qwen_image2.1_edit_vivid` are the editing ids of this group (one to three reference images, also inside `input.payload`).
+
 ## Editing: where the input image goes
 
 Same endpoint, same flow — but **each model family puts the input image in a different place**:

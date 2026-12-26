@@ -157,6 +157,46 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
   `content` 会被丢掉，`input` 会被拆开并到顶层，都不要用。
 - 两个 spicy 模型跟 `wan-3-0-video*` 同一种扁平格式，栏位名规则相同。
 
+## Payload 一组：Wan 3.0 Standard 与 Prime、HappyWan 1.0、Wan 2.x Vivid
+
+另一组 Wan 系列的 id 把栏位放在 `input.payload`，不用 `content[]` 也不放顶层。没有 `input.payload` 的请求会回 `400 invalid_request_error`。
+
+| Id | 模式 | 输出 |
+| --- | --- | --- |
+| `wan3.0-stand`、`wan3.0-prime` | 文生影片 | `480P`、`720P`、`1080P` |
+| `wan3.0-stand480p-sr`、`wan3.0-prime480p-sr` 与各自的 720p／1080p 版本 | 文生影片，先以 id 里的解析度生成再超分 | 更高的档位，最高 4K |
+| `happywan1.0`、`happywan1.0-prime` 及各自的 `-480p-sr`／`-720p-sr`／`-1080p-sr` | 参考影片生影片 | 同上 |
+| `hh-1.1-i2v`、`wan2.5-i2v-preview`、`wan2.6-i2v-flash`、`wan2.7-i2v` | 图生影片（`image`） | 各模型见[价格页](https://atptoken.ai/zh-cn/pricing/) |
+| `wan2.7-r2v` | 参考视频生视频（视频放 `media`，type `reference_video`） | 720P／1080P；参考视频的秒数也计费 |
+| `w2.2_vivid`、`w2.2_i2v_lora`、`w2.7_vivid` | 图生影片（`image`） | 480p／720p；2.7 为 720p／1080p |
+| `wan2.7-videoedit` | 影片编辑 | `720P`、`1080P` |
+
+```
+curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
+  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
+  -d '{
+    "model": "wan3.0-stand",
+    "input": { "payload": {
+      "prompt": "a paper boat drifting on still water",
+      "resolution": "480P",
+      "duration": 2
+    } }
+  }'
+# → 202 { "id": "cgt_..." }
+```
+
+| 栏位（在 `input.payload` 内） | 可用值 | 说明 |
+| --- | --- | --- |
+| `prompt` | 字串 | 必填 |
+| `image` | 公开的 HTTPS 图片 URL | 图生影片 id 的首帧；没带时任务会失败并回 `key 'image' is required` |
+| `media` | `[{ "type": "reference_video", "url": "https://…mp4" }]` | `wan2.7-r2v` 的参考视频；平放 `video` 或 `reference_video` 键会被拒绝，回 `… is not supported by this model`。参考视频的秒数会并入计费秒数 |
+| `resolution` | 480P、720P、1080P、2K、4K | 指**输出**档位：`-sr` 的 id 填超分后的尺寸，价格也看它。大小写跟著模型：Wan 3.0 各 id 收大写（480P）；`w2.2_vivid` 收小写（480p），写错会在轮询时失败并回 `'resolution' is not one of [720p, 480p]` |
+| `duration` | 整数秒 | 各模型允许的值不同；不支持的值在建立时就被拒绝，回 `duration has an unsupported value for this model` |
+
+- `input.payload` 里的其他栏位原样转给模型。
+- 计费看交付的影片：video tokens＝宽 × 高 × 秒数 × 25 ÷ 1024，乘输出解析度的单价。480P 可能出成 832×480 或 854×480，所以扣款会跟每秒速查表略有出入。
+- 轮询与下载跟其他影片模型一样：`GET /omni/media/v1/contents/generations/tasks/{id}` → `content.video_url`。
+
 ## 下一步
 
 - [影片生成](https://atptoken.ai/zh-cn/docs/media-video/) — 所有影片模型的建立、轮询、下载、计费与错误。

@@ -29,7 +29,7 @@
 
 ## 影片
 
-影片模型包含 Seedance（`seedance-2-0`、`-fast`、`-mini`、`seedance-2-5`）、Kling、Wan、HappyHorse 與 MiniMax 系列。不同系列的請求格式不一樣，完整清單與寫法見[影片生成](https://atptoken.ai/zh-tw/docs/media-video/)。各模型費率見[價格頁](https://atptoken.ai/zh-tw/pricing/)。
+影片模型包含 Seedance（`seedance-2-0`、`-fast`、`-mini`、`seedance-2-5`）、Kling、Wan、HappyHorse、HappyWan 與 MiniMax 系列。不同系列的請求格式不一樣，完整清單與寫法見[影片生成](https://atptoken.ai/zh-tw/docs/media-video/)。各模型費率見[價格頁](https://atptoken.ai/zh-tw/pricing/)。
 
 影片生成按 **video tokens** 計費，任務結束後依實際用量結算：
 

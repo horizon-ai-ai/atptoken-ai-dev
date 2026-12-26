@@ -10,8 +10,8 @@
 
 | 模型 ID | 輸入 | 備註 |
 | --- | --- | --- |
-| `zimage-1.0-pro-prompt` | `text` | 只有文字。 |
-| `berry-0.2-pro-prompt` | `text` + `image` | `image` 必填：公開的 HTTPS 首幀網址。 |
+| `zimage-1.0-pro-prompt` | `input.payload.text` | 只有文字。 |
+| `berry-0.2-pro-prompt` | `input.payload.text` + `input.payload.image` | `image` 必填：公開的 HTTPS 首幀網址。 |
 
 ## 計費
 
@@ -22,7 +22,7 @@
 ```
 curl https://api.atptoken.ai/omni/media/v1/prompts/generations/tasks \
   -H "Authorization: Bearer $ATP_API_KEY" -H "Content-Type: application/json" \
-  -d '{ "model": "zimage-1.0-pro-prompt", "text": "a cat leaps onto a windowsill at dusk" }'
+  -d '{ "model": "zimage-1.0-pro-prompt", "input": { "payload": { "text": "a cat leaps onto a windowsill at dusk" } } }'
 ```
 
 狀態、輪詢、錯誤與完整請求格式見[提示詞生成](https://atptoken.ai/zh-tw/docs/prompt/)。

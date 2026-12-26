@@ -6,7 +6,7 @@
 
 > **開始前需要**
 >
-> - ATP Token 帳號：用工作信箱[免費建立](https://atptoken.ai/zh-tw/signup/)，之後用 Google 或 GitHub 登入
+> - ATP Token 帳號：用工作信箱[免費建立](https://atptoken.ai/zh-tw/signup/)，或直接用 Google 或 GitHub 登入，沒有帳號會替你建立
 > - 至少 USD 5 的點數（500 點）。沒有點數時請求會回 `402`。
 > - 已安裝 Python 或 Node.js，或只用終端機的 curl。
 
@@ -17,7 +17,7 @@
 
 ## 1. 建立帳號並儲值
 
-登入[主控台](https://atptoken.ai/zh-tw/console/)，第一次登入時依提示連結 Google 或 GitHub。帳號建立時就附有個人組織。接著到「帳單」按「儲值」，最低 USD 5（500 點），點數不會過期。
+登入[主控台](https://atptoken.ai/zh-tw/console/)，用 Google 或 GitHub 登入時若還沒有帳號，同意條款後會替你建立；新帳號第一次登入會要求先設定兩步驟驗證。帳號建立時就附有個人組織。接著到「帳單」按「儲值」，最低 USD 5（500 點），點數不會過期。
 如果你用的是團隊組織，儲值會先進入你的個人錢包，請再到「資源」把點數撥給要使用的工作區。詳見 [儲值與錢包](https://atptoken.ai/zh-tw/docs/topup/)。
 
 ## 2. 建立 API 金鑰

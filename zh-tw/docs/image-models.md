@@ -78,6 +78,27 @@ curl https://api.atptoken.ai/omni/media/v1/images/generations/tasks \
 
 `qwen-image-edit-spicy`、`wan-2-7-image`、`wan-2-7-pro-image`、`z-image-spicy` 沒有可查的參數表。做法是：先送 `model` + `prompt`（加上你的輸入圖），再讀回應。模型認得但不接受的欄位會回 4xx 並指名欄位與合法值；請求成功不代表欄位生效，要比對輸出。
 
+### Qwen-Image 2.x、Wan 2.7 Image、Z-Image：payload 一組
+
+下列 id 的欄位放在 `input.payload`。把 `prompt` 放頂層建立時會收，但輪詢時任務會失敗並回 `input.payload must be an object`。
+
+- `qwen-image-2.0`、`qwen-image-2.0-pro`
+- `qwen-image-2.1-pro`、`qwen-image-2.1-turbo`
+- `wan2.7-image`、`wan2.7-image-pro`
+- `zimage_vivid`、`z_image_vivid_pro`
+
+```
+curl https://api.atptoken.ai/omni/media/v1/images/generations/tasks \
+  -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
+  -d '{
+    "model": "zimage_vivid",
+    "input": { "payload": { "prompt": "a small paper boat on a pond, watercolor" } }
+  }'
+# → 202 { "id": "img_..." }
+```
+
+文生圖只需要 `prompt`；`input.payload` 裡的其他欄位原樣轉給模型。這組 id 每張同一價、不分輸出尺寸，所以 `meters` 會回一個尺寸檔位，但檔位不影響扣款。`qwen_image_edit_vivid`、`qwen_image2.1_edit_vivid` 是這組的改圖 id（1–3 張參考圖，同樣放 `input.payload`）。
+
 ## 改圖：輸入圖放哪裡
 
 同一個端點、同一個流程，但**不同模型放輸入圖的位置完全不同**：

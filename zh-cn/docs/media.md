@@ -29,7 +29,7 @@
 
 ## 影片
 
-影片模型包含 Seedance（`seedance-2-0`、`-fast`、`-mini`、`seedance-2-5`）、Kling、Wan、HappyHorse 与 MiniMax 系列。不同系列的请求格式不一样，完整清单与写法见[影片生成](https://atptoken.ai/zh-cn/docs/media-video/)。各模型费率见[价格页](https://atptoken.ai/zh-cn/pricing/)。
+影片模型包含 Seedance（`seedance-2-0`、`-fast`、`-mini`、`seedance-2-5`）、Kling、Wan、HappyHorse、HappyWan 与 MiniMax 系列。不同系列的请求格式不一样，完整清单与写法见[影片生成](https://atptoken.ai/zh-cn/docs/media-video/)。各模型费率见[价格页](https://atptoken.ai/zh-cn/pricing/)。
 
 影片生成按 **video tokens** 计费，任务结束后依实际用量结算：
 
@@ -62,7 +62,7 @@ Seedance 的参数与范例见 [Seedance](https://atptoken.ai/zh-cn/docs/seedanc
 
 ## 图像
 
-文生图也是非同步任务：建立任务后轮询，结果在 `data[].url`。按**张数**计费，依尺寸档位（1K、2K、4K）而定；部分模型改按 token 计费。价格见[价格页](https://atptoken.ai/zh-cn/pricing/)，也可以用[计费试算](https://atptoken.ai/zh-cn/docs/pricing-model/)估算一次请求。
+文生图也是非同步任务：建立任务后轮询，结果在 `data[].url`。按**张数**计费，依尺寸阶层（1K、2K、4K）而定；部分模型改按 token 计费。价格见[价格页](https://atptoken.ai/zh-cn/pricing/)，也可以用[计费试算](https://atptoken.ai/zh-cn/docs/pricing-model/)估算一次请求。
 
 ## 语音（text-to-speech）
 
@@ -70,11 +70,11 @@ TTS 是非同步任务，结果在 `audio_url`。按输入文字的**字元数**
 
 ## 决策（TypeSafe）
 
-决策是同步的一步呼叫（`POST /typesafe/v1/systemone`）：针对一段文字提出有型别的问题，回传带概率的答案。只按 **input tokens** 计费——没有 output 计量。请求格式与模型见 [/typesafe/v1/systemone](https://atptoken.ai/zh-cn/docs/decision/)；官方 SDK 见 [TypeSafe SDK](https://atptoken.ai/zh-cn/docs/sdk-typesafe/)。
+决策是同步的一步呼叫（`POST /typesafe/v1/systemone`）：针对一段文字提出有型别的问题，回传带机率的答案。只按 **input tokens** 计费——没有 output 计量。请求格式与模型见 [/typesafe/v1/systemone](https://atptoken.ai/zh-cn/docs/decision/)；官方 SDK 见 [TypeSafe SDK](https://atptoken.ai/zh-cn/docs/sdk-typesafe/)。
 
 ## 提示词生成
 
-提示词生成把一段简短的场景描述转成可以喂给图像或影片模型的 prompt。它和上面的媒体接口一样是非同步任务：在 `/omni/media/v1/prompts/generations/tasks` 建立（任务 id `prm_…`）、轮询，结果在 `generated_prompt`。**每个成功交付的任务计一次调用**；失败的任务不计费。范例模型：`zimage-1.0-pro-prompt`、`berry-0.2-pro-prompt`。见[提示词生成](https://atptoken.ai/zh-cn/docs/prompt/)。
+提示词生成把一段简短的场景描述转成可以喂给图像或影片模型的 prompt。它和上面的媒体介面一样是非同步任务：在 `/omni/media/v1/prompts/generations/tasks` 建立（任务 id `prm_…`）、轮询，结果在 `generated_prompt`。**每个成功交付的任务计一次呼叫**；失败的任务不计费。范例模型：`zimage-1.0-pro-prompt`、`berry-0.2-pro-prompt`。见[提示词生成](https://atptoken.ai/zh-cn/docs/prompt/)。
 
 ## Embeddings
 
@@ -86,5 +86,5 @@ Embedding 是同步的一步呼叫（`POST /v1/embeddings`），只按 **input t
 - [影片生成](https://atptoken.ai/zh-cn/docs/media-video/) — 建立影片任务并轮询结果。
 - [图像生成](https://atptoken.ai/zh-cn/docs/media-image/) — 用 prompt 生成图片。
 - [语音生成 (TTS)](https://atptoken.ai/zh-cn/docs/media-audio/) — 把文字转成语音。
-- [/typesafe/v1/systemone](https://atptoken.ai/zh-cn/docs/decision/) — 有型别的问题与概率答案。
+- [/typesafe/v1/systemone](https://atptoken.ai/zh-cn/docs/decision/) — 有型别的问题与机率答案。
 - [提示词生成](https://atptoken.ai/zh-cn/docs/prompt/) — 把场景描述转成生成用的 prompt。

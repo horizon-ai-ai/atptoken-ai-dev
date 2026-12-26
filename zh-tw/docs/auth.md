@@ -31,7 +31,11 @@ Gateway 可從下列位置讀取專案（project）API 金鑰。`Authorization: 
 
 用 Google（含 Google Workspace 帳號）或 GitHub 登入。
 
-新帳號在[註冊頁](https://atptoken.ai/zh-tw/signup/)以工作信箱建立。第一次登入時，主控台會請你連結 Google 或 GitHub；之後就用其中一種登入。
+不用先有帳號。如果這個 Google 或 GitHub 帳號還沒有綁定任何帳號，登入頁會請你同意服務條款與隱私權政策（有推薦碼也可以填），然後替你建立帳號並完成綁定。Google 或 GitHub 帳號需要有已確認的信箱。
+
+如果這個信箱已經有 ATP Token 帳號，不會建立新帳號，也不會自動合併：請用原本的方式登入，再到帳號頁連結 Google 或 GitHub。你仍然可以在[註冊頁](https://atptoken.ai/zh-tw/signup/)用工作信箱建立帳號。
+
+新帳號第一次登入時，會要求先設定兩步驟驗證（驗證器 App），完成後才能使用主控台。
 
 ### 建立帳號要過人機驗證
 

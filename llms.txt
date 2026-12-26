@@ -31,7 +31,7 @@ ATP Token centralizes AI usage governance and billing: organizations, workspaces
 - Sign-in: create the account with a work email, then sign in with Google (including Google Workspace accounts) or GitHub.
 
 ## Models
-Browse the catalog (104 public models; text: 54, image: 10, video: 30, audio: 1, embedding: 6, prompt: 2, decision: 1):
+Browse the catalog (141 public models; text: 56, image: 20, video: 55, audio: 1, embedding: 6, prompt: 2, decision: 1):
 - [Model catalog](https://atptoken.ai/models/)
 - [Model price table](https://atptoken.ai/models/?view=table): every model's price, filterable by type, vendor and positioning
 - [Pricing: how credits work](https://atptoken.ai/pricing/)

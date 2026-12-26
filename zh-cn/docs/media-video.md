@@ -31,6 +31,7 @@
 | HappyHorse 影片编辑 | `happyhorse-1.0-video-edit` | 另一个端点，放 `input.media[]` |
 | MiniMax | `minimax-h3` | `content[]` |
 | Wan 3.0、spicy | `wan-3-0-video`、`wan-3-0-video-pro`、`wan-3-0-video-prime`、`wan-2-2-i2v-spicy`、`wan-2-7-i2v-spicy` | **扁平**：`prompt` 与素材放顶层 |
+| Wan 3.0 Standard／Prime、HappyWan 1.0、Wan 2.x Vivid | `wan3.0-stand*`、`wan3.0-prime*`、`happywan1.0*`、`hh-1.1-i2v` 与 Wan 2.x 的 payload id | `input.payload`，见 [Wan 与 HappyHorse](https://atptoken.ai/zh-cn/docs/wan/) |
 
 > **先确认这把密钥能用哪些模型**
 >
@@ -185,7 +186,7 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks/cgt_... \
 
 ## 各模型的请求格式
 
-Seedance 有[自己的页面](https://atptoken.ai/zh-cn/docs/seedance-2-0/)。其他家族已搬到各自的页面：[Kling](https://atptoken.ai/zh-cn/docs/kling/)、[Wan 与 HappyHorse](https://atptoken.ai/zh-cn/docs/wan/)（含 Wan 3.0 与 spicy）、[MiniMax H3](https://atptoken.ai/zh-cn/docs/minimax-h3/)。
+Seedance 有[自己的页面](https://atptoken.ai/zh-cn/docs/seedance-2-0/)。其他家族已搬到各自的页面：[Kling](https://atptoken.ai/zh-cn/docs/kling/)、[Wan 与 HappyHorse](https://atptoken.ai/zh-cn/docs/wan/)（含 Wan 3.0、spicy 与 `input.payload` 一组）、[MiniMax H3](https://atptoken.ai/zh-cn/docs/minimax-h3/)。
 
 ## 计费
 

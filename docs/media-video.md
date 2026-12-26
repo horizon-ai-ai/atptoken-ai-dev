@@ -31,6 +31,7 @@ If unsure, use `seedance-2-0`. First find the model's family: **the family decid
 | HappyHorse video edit | `happyhorse-1.0-video-edit` | a separate endpoint, `input.media[]` |
 | MiniMax | `minimax-h3` | `content[]` |
 | Wan 3.0, spicy | `wan-3-0-video`, `wan-3-0-video-pro`, `wan-3-0-video-prime`, `wan-2-2-i2v-spicy`, `wan-2-7-i2v-spicy` | **flat**: `prompt` and media at the top level |
+| Wan 3.0 Standard / Prime, HappyWan 1.0, Wan 2.x Vivid | `wan3.0-stand*`, `wan3.0-prime*`, `happywan1.0*`, `hh-1.1-i2v` and the Wan 2.x payload ids | `input.payload`; see [Wan and HappyHorse](https://atptoken.ai/docs/wan/) |
 
 > **Check which models this key can use**
 >
@@ -185,7 +186,7 @@ For the last frame, send `return_last_frame: true` at create; the result carries
 
 ## Model-specific requests
 
-Seedance has [its own page](https://atptoken.ai/docs/seedance-2-0/). The other families moved to their own pages: [Kling](https://atptoken.ai/docs/kling/), [Wan and HappyHorse](https://atptoken.ai/docs/wan/) (including Wan 3.0 and spicy), and [MiniMax H3](https://atptoken.ai/docs/minimax-h3/).
+Seedance has [its own page](https://atptoken.ai/docs/seedance-2-0/). The other families moved to their own pages: [Kling](https://atptoken.ai/docs/kling/), [Wan and HappyHorse](https://atptoken.ai/docs/wan/) (including Wan 3.0, spicy and the `input.payload` ids), and [MiniMax H3](https://atptoken.ai/docs/minimax-h3/).
 
 ## Billing
 

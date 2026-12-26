@@ -31,7 +31,11 @@ Issuing a key, topping up and reading the Console API all start the same way: a 
 
 Sign in with Google (including Google Workspace accounts) or GitHub.
 
-A new account is created with a work email on the [sign-up page](https://atptoken.ai/signup/). The first time you sign in, the console asks you to connect Google or GitHub; from then on, you sign in with one of them.
+You do not need an account first. If nothing is linked to that Google or GitHub account yet, the sign-in page asks you to agree to the Terms of Service and Privacy Policy (and lets you enter a referral code if you have one), then creates the account for you and links it. Your Google or GitHub account needs a confirmed email address.
+
+If that email already has an ATP Token account, no new account is created and the accounts are not merged automatically: sign in the way you did before, then connect Google or GitHub from the account page. You can still create an account with a work email on the [sign-up page](https://atptoken.ai/signup/).
+
+Your first sign-in on a new account asks you to set up two-factor authentication (an authenticator app) before you can use the console.
 
 ### Creating an account asks you to prove you are human
 

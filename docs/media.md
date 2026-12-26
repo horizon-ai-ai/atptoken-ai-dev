@@ -29,7 +29,7 @@ None of the three media surfaces has a synchronous variant. The flow is the same
 
 ## Video
 
-Video models include the Seedance family (`seedance-2-0`, `-fast`, `-mini`, `seedance-2-5`) plus the Kling, Wan, HappyHorse and MiniMax families. Request shapes differ by family; see [Video generation](https://atptoken.ai/docs/media-video/) for the full list and how to call each. Per-model rates are on the [pricing page](https://atptoken.ai/pricing/).
+Video models include the Seedance family (`seedance-2-0`, `-fast`, `-mini`, `seedance-2-5`) plus the Kling, Wan, HappyHorse, HappyWan and MiniMax families. Request shapes differ by family; see [Video generation](https://atptoken.ai/docs/media-video/) for the full list and how to call each. Per-model rates are on the [pricing page](https://atptoken.ai/pricing/).
 
 Video generation bills on **video tokens**, settled on actual usage once the task finishes:
 
