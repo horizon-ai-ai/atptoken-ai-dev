@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
-3:I[51713,["/_next/static/chunks/202wiri26ie6y.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/43apxzu9figkw.js","/_next/static/chunks/3tq9kpmr874c-.js","/_next/static/chunks/23yr8t3uh89f6.js"],"default"]
-9:I[97367,["/_next/static/chunks/202wiri26ie6y.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/43apxzu9figkw.js"],"OutletBoundary"]
+3:I[51713,["/_next/static/chunks/28evjad7k9get.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/00c9bnoozti87.js","/_next/static/chunks/11lni27c9qj3q.js","/_next/static/chunks/43v4ze75u68pw.js"],"default"]
+9:I[97367,["/_next/static/chunks/28evjad7k9get.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/00c9bnoozti87.js"],"OutletBoundary"]
 a:"$Sreact.suspense"
 :HL["/_next/static/chunks/1jwevguitou0r.css","style"]
-2:T4f5,{"@context":"https://schema.org","@type":"BlogPosting","headline":"LLM 成本优化：企业 AI 成本管理指南与 10 个降本杠杆（2026）","description":"LLM 成本优化怎么做：企业 AI 成本管理的四层做法、10 个有出处或实算效果的杠杆、按任务选择模型，以及 30 天落地计划。","datePublished":"2026-08-05","dateModified":"2026-12-19","inLanguage":"zh-Hans-CN","keywords":"LLM 成本优化, AI 成本管理, ATP","url":"https://atptoken.ai/zh-cn/blog/enterprise-ai-cost-management-guide/","mainEntityOfPage":"https://atptoken.ai/zh-cn/blog/enterprise-ai-cost-management-guide/","image":"https://atptoken.ai/og/zh-cn/blog/enterprise-ai-cost-management-guide.jpg","author":{"@type":"Person","name":"hung-chien","jobTitle":"技术商务经理","worksFor":{"@id":"https://www.horizon-ai.ai/#organization"}},"publisher":{"@id":"https://www.horizon-ai.ai/#organization"},"isPartOf":{"@type":"Blog","@id":"https://atptoken.ai/#blog","name":"ATP Token 观点","url":"https://atptoken.ai/blog/","description":"ATP Token 团队的实务笔记：企业 AI 治理、AI Token 用量账务，以及用一把密钥管理多个模型的日常。","inLanguage":"zh-Hans-CN","publisher":{"@id":"https://www.horizon-ai.ai/#organization"}}}4:T2de4,<p>LLM 成本管理，是对公司在语言模型上的花费做计价、归属与设上限；LLM 成本优化，则是在质量不降的前提下，压低每个有用输出的花费。本文梳理四层做法并各给一个具体动作，附上 10 个成本优化杠杆表、按任务选模型的建议，以及 30 天落地计划。</p>
+2:T53c,{"@context":"https://schema.org","@type":"BlogPosting","headline":"大模型成本怎么降：企业可以做的 10 件事","description":"要降大模型成本，影响最大的是选哪个模型、输出多长：同一条客服回复换成较小的模型，成本降到三分之一，前提是质量过关。10 个做法都写明效果，附 30 天落地计划。","datePublished":"2026-08-05","dateModified":"2026-12-19","inLanguage":"zh-Hans-CN","keywords":"大模型成本优化, AI 成本管理, ATP","url":"https://atptoken.ai/zh-cn/blog/enterprise-ai-cost-management-guide/","mainEntityOfPage":"https://atptoken.ai/zh-cn/blog/enterprise-ai-cost-management-guide/","image":"https://atptoken.ai/og/zh-cn/blog/enterprise-ai-cost-management-guide.jpg","author":{"@type":"Person","name":"Hung Chien","jobTitle":"技术商务经理","worksFor":{"@id":"https://www.horizon-ai.ai/#organization"}},"publisher":{"@id":"https://www.horizon-ai.ai/#organization"},"isPartOf":{"@type":"Blog","@id":"https://atptoken.ai/#blog","name":"ATP Token 观点","url":"https://atptoken.ai/blog/","description":"AI 预算怎么编、账单怎么看、权限怎么分、智能体的花费怎么控制。ATP Token 团队写给 IT、工程和财务负责人的文章。","inLanguage":"zh-Hans-CN","publisher":{"@id":"https://www.horizon-ai.ai/#organization"}}}4:T2fb5,<p>大模型成本管理，是弄清楚公司在大模型上花了多少钱、由谁负责、上限设在哪里；成本优化，是在质量不降的前提下少花钱。先知道钱花在哪个<a class="doc-term" href="/zh-cn/docs/resources/" data-def="权限与账务的最小单位；密钥、可用模型和点数预算都设在项目上。">项目</a>，才知道从哪里省，所以下面先分四层把账理清楚，再谈 10 个降低成本的做法。</p>
 <p>文中模型单价均为模型页上的 ATP 价格，截至 2026 年 10 月。</p>
 <table>
 <thead>
@@ -14,46 +14,46 @@ a:"$Sreact.suspense"
 </tr>
 </thead>
 <tbody><tr>
-<td>1. Token 经济</td>
-<td>为前三大请求形态算出每 1,000 次的成本</td>
-<td><a href="/zh-cn/docs/pricing-model/">计价模式</a></td>
+<td>1. 单次请求成本</td>
+<td>给流量最大的三类请求算出每 1,000 次的成本</td>
+<td><a href="/zh-cn/docs/pricing-model/">价格与计费方式</a></td>
 </tr>
 <tr>
 <td>2. 点数</td>
-<td>用点数编制单月预算，再分到各<a class="doc-term" href="/zh-cn/docs/resources/" data-def="组织 底下的一层分组，用来把不同团队或环境的 项目 分开。">工作区</a></td>
-<td><a href="/zh-cn/docs/credits/" class="doc-term-def" data-def="计费单位。1 点＝USD 0.01；用量按各模型价格换算成点数扣抵。">点数如何运作</a></td>
+<td>用点数编每月预算，再分到各工作区</td>
+<td><a href="/zh-cn/docs/credits/" class="doc-term-def" data-def="计费单位。1 点 = 0.01 美元；用量按各模型价格换算成点数抵扣。">点数如何运作</a></td>
 </tr>
 <tr>
 <td>3. 归属</td>
 <td>每个服务、每个环境各一个项目与密钥</td>
-<td><a href="/zh-cn/docs/console-keys/" class="doc-term-def" data-def="以 atp- 开头的密钥，继承所属 项目 的允许模型清单与点数余额。">管理 API 密钥</a></td>
+<td><a href="/zh-cn/docs/console-keys/" class="doc-term-def" data-def="以 atp- 开头的密钥，可用模型和点数都跟随所属项目。">管理 API 密钥</a></td>
 </tr>
 <tr>
 <td>4. 上限与复盘</td>
 <td>每个项目分配固定预算，每周看用量</td>
-<td><a href="/zh-cn/docs/cb-budget-caps/">预算上限设置</a></td>
+<td><a href="/zh-cn/docs/cb-budget-caps/">创建带预算上限的团队</a></td>
 </tr>
 </tbody></table>
-<h2 id="第一层-token-经济">第一层：token 经济</h2>
-<p>做法：在讨论月度总额之前，先把占大部分流量的三种请求形态，算出每 1,000 次的成本。</p>
-<p>一条客服回复在 claude-sonnet-4-6（每 100 万 token $3 / $15）上使用 1,284 个输入与 412 个输出 token，成本是 1,284 × 3 ÷ 1,000,000 + 412 × 15 ÷ 1,000,000 = $0.010032，每 1,000 次 $10.03。每月 30 万条就是 $3,009.60。每种形态都有这个数字后，下面每个杠杆都能换算成金额。完整算法与五个模型并排对比，见 <a href="/zh-cn/blog/how-to-read-your-ai-bill/">LLM token 成本怎么算</a>。</p>
-<h2 id="第二层-以点数作为结算单位">第二层：以点数作为结算单位</h2>
-<p>做法：用点数编制单月预算，沿层级向下分配，让财务用同一种单位对账，工程仍保留模型级别的细节。</p>
-<p>在 ATP Token 上，1 点 = 0.01 美元。一个月 $3,000 就是 30 万点，也就是三次 1,000 美元的 Scale <a class="doc-term" href="/zh-cn/docs/topup/" data-def="为钱包加值点数，USD 5 起充值，用多少付多少。">充值</a>。点数沿<a class="doc-term" href="/zh-cn/docs/console-setup/" data-def="账号的最上层，底下再分 工作区 与 项目。">组织</a> → 工作区 → 项目流动，每一层都显示 Available、Received、Allocated、Consumed。按量付费的点数不会过期，充值不可退款，所以按当月需要充值，不必一次备足一年。</p>
+<h2 id="第一层-单次请求成本">第一层：单次请求成本</h2>
+<p>做法：讨论月度总额之前，先找出占大部分流量的三类请求，分别算出每 1,000 次的成本。</p>
+<p>一条客服回复在 claude-sonnet-4-6（每 100 万 token $3 / $15）上使用 1,284 个输入与 412 个输出 token，成本是 1,284 × 3 ÷ 1,000,000 + 412 × 15 ÷ 1,000,000 = $0.010032，每 1,000 次 $10.03。每月 30 万条就是 $3,009.60。每类请求都算出这个数字后，下面每个做法能省多少，就能换算成金额。完整算法和五个模型的对比，见<a href="/zh-cn/blog/how-to-read-your-ai-bill/">大模型 token 费用怎么算</a>。</p>
+<h2 id="第二层-用点数统一结算">第二层：用点数统一结算</h2>
+<p>做法：用点数编每月预算，再逐层往下分配。财务用同一种单位对账，工程团队仍看得到每个模型的明细。</p>
+<p>在 ATP Token 上，1 点 = 0.01 美元。一个月 $3,000 就是 30 万点，也就是三次 $1,000 的 Scale <a class="doc-term" href="/zh-cn/docs/topup/" data-def="给钱包充值点数，5 美元起。">充值</a>。点数按<a class="doc-term" href="/zh-cn/docs/console-setup/" data-def="账号的最上层，下面再分工作区与项目。">组织</a> → 工作区 → 项目逐级分配，每一层都显示可用、已收到、已分配和已用的点数。按量付费的点数不会过期，充值不支持退款，所以按当月需要充值，不必一次备足一年。</p>
 <h2 id="第三层-用项目与密钥明确归属">第三层：用项目与密钥明确归属</h2>
 <p>做法：每个服务、每个环境各一个项目，各自一把密钥。</p>
-<p>六个服务、分测试与生产环境，就是 12 个项目、12 把密钥。一把密钥只属于一个项目，并继承该项目的可用模型与点数余额，所以用量页「按密钥」的拆分，直接就是「按负责人」的花费。外包人员离职时，吊销他所在项目的密钥会立即生效，其他 11 个服务照常运行。做法说明见<a href="/zh-cn/blog/one-project-one-key/">一个项目一把密钥</a>。</p>
+<p>六个服务、分测试与生产环境，就是 12 个项目、12 把密钥。一把密钥只属于一个项目，并继承该项目的可用模型与点数余额，所以在用量页按密钥看，就等于按负责人看花费。外包人员离职时，撤销他所在项目的密钥会立即生效，其他 11 个项目照常运行。做法说明见<a href="/zh-cn/blog/one-project-one-key/">一个项目一把密钥</a>。</p>
 <h2 id="第四层-上限与每周复盘">第四层：上限与每周复盘</h2>
-<p>做法：每个项目都给固定分配额，每周看一次用量。</p>
-<p>项目从它被分配到的点数扣点。分配 5,000 点的测试项目，花到约 $50 就会停：余额用完时调用返回 <code>402</code>。扣款在请求完成后才结算，最后几笔请求可能让它超出分配额，这时项目会被标记 In debt 并拒绝请求，直到再拨点数。整个周末跑个不停的测试任务，损失大约就是 $50。</p>
-<p>复盘方面，ATP 的<a href="/zh-cn/docs/monitoring/">请求日志</a>保留 7 天的逐笔数据（模型、状态、输入与输出 token、请求 ID），每周看一次，就能在细节还在时发现异常。月底对账用<a href="/zh-cn/docs/console-api-billing/">账务事件</a>，这份 90 天账本才是计费依据。</p>
-<h2 id="10-个-llm-成本优化杠杆">10 个 LLM 成本优化杠杆</h2>
-<p>实算效果使用上面的客服回复例子（claude-sonnet-4-6 上输入 1,284 / 输出 412，$0.010032）。</p>
+<p>做法：每个项目都给固定额度，每周看一次用量。</p>
+<p>项目从分配给它的点数里扣费。分到 5,000 点的测试项目，花到约 $50 就会停：余额用完后，调用会返回 <code>402</code>。扣款在请求完成后才结算，最后几次请求可能让它超出额度，这时项目会标记为“已超支”（In debt）并拒绝请求，直到再分配点数。就算测试任务整个周末跑个不停，损失也就 $50 左右。</p>
+<p>复盘方面，ATP 的请求记录（见<a href="/zh-cn/docs/monitoring/">用量与记录</a>）保留 7 天的逐条数据（模型、状态、输入与输出 token、请求 ID），每周看一次，就能在细节还在时发现异常。月底对账用账务事件（见<a href="/zh-cn/docs/console-api-billing/">账务与充值</a>），计费以这份 90 天的账本为准。</p>
+<h2 id="降低大模型成本的-10-个做法">降低大模型成本的 10 个做法</h2>
+<p>下表的效果按上面那条客服回复计算（claude-sonnet-4-6 上输入 1,284 / 输出 412，$0.010032）。</p>
 <table>
 <thead>
 <tr>
 <th>#</th>
-<th>杠杆</th>
+<th>做法</th>
 <th>典型效果</th>
 <th>在哪里设置</th>
 </tr>
@@ -68,7 +68,7 @@ a:"$Sreact.suspense"
 <td>2</td>
 <td>限制输出长度</td>
 <td>输出从 412 降到 250 token，每次省 $0.00243（24%）</td>
-<td><code>max_tokens</code>、回复格式、提示指令</td>
+<td><code>max_tokens</code>、回复格式、提示词要求</td>
 </tr>
 <tr>
 <td>3</td>
@@ -84,25 +84,25 @@ a:"$Sreact.suspense"
 </tr>
 <tr>
 <td>5</td>
-<td>使用厂商提示缓存</td>
-<td>降低重复提示前缀的输入成本；费率与规则因厂商和模型而异</td>
-<td>厂商缓存设置，直接调用厂商时</td>
+<td>使用厂商提示词缓存</td>
+<td>降低重复提示词前缀的输入成本；费率与规则因厂商和模型而异</td>
+<td>按各厂商的缓存设置；缓存输入的价格见各<a href="/zh-cn/models/">模型页</a></td>
 </tr>
 <tr>
 <td>6</td>
 <td>异步任务改用批处理</td>
 <td>以异步方式运行，批处理条件由各厂商自定</td>
-<td>厂商 Batch API，用于评测、回填、夜间任务</td>
+<td>厂商 Batch API，用于评测、数据回填、夜间任务</td>
 </tr>
 <tr>
 <td>7</td>
-<td>项目只开放需要的模型</td>
+<td>项目只启用需要的模型</td>
 <td>为 gpt-5.6-luna（输出 $1.20）建的项目，调用不到 gpt-5.5（输出 $30），输出单价差 25 倍</td>
 <td>ATP 项目可用模型；其他模型返回 <code>403</code></td>
 </tr>
 <tr>
 <td>8</td>
-<td>每个项目固定分配额</td>
+<td>每个项目固定额度</td>
 <td>分配 5,000 点的测试项目约在 $50 停下</td>
 <td>ATP 资源页的分配树</td>
 </tr>
@@ -119,20 +119,20 @@ a:"$Sreact.suspense"
 <td>用量页按密钥查看；API 密钥页</td>
 </tr>
 </tbody></table>
-<p>杠杆 1 到 4 与 9 适用于任何供应商。杠杆 5 与 6 是厂商各自规则的计价方案，要逐家估算。杠杆 7、8、10 是在 ATP 控制台配置的控制项。</p>
+<p>第 1 到 4 项和第 9 项适用于任何供应商。第 5、6 项是厂商各自的计价方案，规则不同，要逐家估算。第 7、8、10 项在 ATP 控制台设置。</p>
 <h2 id="按任务选择模型">按任务选择模型</h2>
-<p>杠杆 1 通常省得最多，但要先做评测。把每个工作负载的 50 到 100 条真实提示，交给两到三个候选模型，比完质量再迁移流量。</p>
+<p>第 1 项通常省得最多，但要先做评测。从每个工作负载取 50 到 100 条真实的提示词，交给两到三个候选模型，比较过质量再迁移流量。</p>
 <table>
 <thead>
 <tr>
 <th>工作负载</th>
 <th>候选模型（ATP 价格，每 100 万 token 输入 / 输出）</th>
-<th>并排对比页</th>
+<th>对比页</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>大批量分类、路由、打标签</td>
-<td>qwen-3-7-flash $0.03 / $0.13（提示 32K token 以内）；<a href="/zh-cn/models/deepseek-v4-flash/">deepseek-v4-flash</a> $0.20 / $0.40</td>
+<td>qwen-3-7-flash $0.03 / $0.13（提示词 32K token 以内）；<a href="/zh-cn/models/deepseek-v4-flash/">deepseek-v4-flash</a> $0.20 / $0.40</td>
 <td><a href="/zh-cn/compare/qwen-vs-deepseek/">Qwen vs DeepSeek</a></td>
 </tr>
 <tr>
@@ -143,19 +143,19 @@ a:"$Sreact.suspense"
 <tr>
 <td>编程与长推理</td>
 <td><a href="/zh-cn/models/claude-opus-4-8/">claude-opus-4-8</a> $5 / $25；gpt-5.5 $5 / $30；deepseek-v4-pro $2.40 / $4.80</td>
-<td><a href="/zh-cn/compare/deepseek-vs-claude/">DeepSeek vs Claude</a>、<a href="/zh-cn/guides/best-llm-for-coding/">最适合编程的 LLM</a></td>
+<td><a href="/zh-cn/compare/deepseek-vs-claude/">DeepSeek vs Claude</a>、<a href="/zh-cn/guides/best-llm-for-coding/">写代码用哪个大模型好</a></td>
 </tr>
 </tbody></table>
-<p>不同模型的 token 数也不同。Anthropic 指出 Claude 4.7 及以后的 tokenizer，同样文本大约多产生 30% 的 token，所以要用自己的提示比较成本，只看价目表并不准确。</p>
-<h2 id="智能体-衡量每次完成任务的成本">智能体：衡量每次完成任务的成本</h2>
-<p>编程或研究类智能体，一项任务会发出很多次请求，每一步都可能重发完整上下文。Anthropic 表示 Claude Code 平均每位开发者每个活跃日约 $13，每月约 $150 到 $250；在 plan mode 下，agent teams 的 token 用量约为普通会话的 7 倍（<a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">Claude Code 成本</a>）。</p>
-<p>每次请求成本持平，每项任务成本却可能一路上涨，所以两者都要跟踪。智能体放在独立项目、使用独立分配额，循环失控时先触到自己的上限，生产环境不受影响。编程智能体的做法见 <a href="/zh-cn/blog/coding-agents-cost-control-checklist/">编程智能体成本控制清单</a>。</p>
+<p>同一段文本，不同模型算出来的 token 数也不同。Anthropic 指出，Claude 4.7 及以后的 tokenizer 处理同样的文本，会多产生大约 30% 的 token，所以要用自己的提示词比较成本，只看价目表不准。</p>
+<h2 id="智能体-按完成的任务算成本">智能体：按完成的任务算成本</h2>
+<p>编程或研究类智能体，一项任务会发出很多次请求，每一步都可能重发完整上下文。Anthropic 表示 Claude Code 平均每位开发者每个使用日约 $13，每月约 $150 到 $250。在 plan 模式下，agent teams 的 token 用量约为普通会话的 7 倍（<a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">Claude Code 成本</a>）。</p>
+<p>就算单次请求的成本没变，一项任务的总成本也可能一路上涨，所以两个都要看。智能体放在单独的项目里，单独给额度，循环失控时会先碰到自己的上限，生产环境不受影响。编程智能体的做法见 <a href="/zh-cn/blog/coding-agents-cost-control-checklist/">Claude Code 团队费用</a>。</p>
 <h2 id="30-天落地计划">30 天落地计划</h2>
 <ul>
-<li>第 1 周：列出所有在用的密钥与厂商账号，以及背后的服务。为前三大请求形态算出每 1,000 次成本。</li>
-<li>第 2 周：创建组织、工作区，每个服务、每个环境各一个项目。把花费最高的三个服务切换到项目密钥；OpenAI、Anthropic、Gemini SDK 只需更换 base URL 与密钥。</li>
-<li>第 3 周：为每个项目分配每月点数、设置可用模型，并把智能体迁到独立项目。对最贵的工作负载应用杠杆 1 到 4。</li>
-<li>第 4 周：用账务事件结算当月，逐项目对比 Consumed 与 Allocated，据此设定下个月的分配额。</li>
+<li>第 1 周：列出所有在用的密钥与厂商账号，以及背后的服务。为流量最大的三类请求算出每 1,000 次的成本。</li>
+<li>第 2 周：创建组织、工作区，每个服务、每个环境各一个项目。把花费最高的三个服务换成项目密钥：OpenAI、Anthropic、Google GenAI SDK 只需改 base URL、密钥和模型 ID。</li>
+<li>第 3 周：为每个项目分配每月点数、设置可用模型，并把智能体迁到独立项目。对最贵的工作负载应用第 1 到 4 项。</li>
+<li>第 4 周：用账务事件结算当月，逐个项目对比已用和已分配的点数，据此定下个月的额度。</li>
 </ul>
 <h2 id="指标看板">指标看板</h2>
 <table>
@@ -167,17 +167,17 @@ a:"$Sreact.suspense"
 </tr>
 </thead>
 <tbody><tr>
-<td>各项目已消耗 vs 已分配点数</td>
+<td>各项目已用 vs 已分配点数</td>
 <td>平台与财务</td>
 <td>每周</td>
 </tr>
 <tr>
-<td>各请求形态每 1,000 次成本</td>
+<td>各类请求每 1,000 次的成本</td>
 <td>工程</td>
 <td>每周</td>
 </tr>
 <tr>
-<td>每次完成智能体任务成本</td>
+<td>智能体完成一项任务的成本</td>
 <td>智能体负责人</td>
 <td>每周</td>
 </tr>
@@ -187,27 +187,23 @@ a:"$Sreact.suspense"
 <td>每日</td>
 </tr>
 <tr>
-<td>已吊销或 30 天未使用的密钥</td>
+<td>已撤销或 30 天未使用的密钥</td>
 <td>安全</td>
 <td>每月</td>
 </tr>
 </tbody></table>
-<h2 id="在-atp-token-上怎么设置">在 ATP Token 上怎么设置</h2>
-<ol>
-<li>创建 Team 组织，再到资源页创建工作区与项目。</li>
-<li>为每个项目选择可用模型并分配点数。Team 组织里的密钥消耗的是组织分配的点数，不动用个人钱包。</li>
-<li>每个项目创建一把 <code>atp-</code> 密钥。密钥只显示一次；API 密钥页列出所有工作区的密钥，任何一把都能随时吊销。</li>
-<li>每周按模型与密钥查看用量页，有异常时在 7 天内用请求日志追查。</li>
-</ol>
-<p><a href="/zh-cn/docs/quickstart/">从快速开始接入</a></p>
+<h2 id="第-7-8-10-项在控制台怎么设">第 7、8、10 项在控制台怎么设</h2>
+<p>第 7、8 项都设在项目上。先创建团队组织，到资源页创建工作区与项目，再给每个项目选择可用模型、分配点数。团队组织里的密钥消耗的是组织分配的点数，不会动用个人点数。</p>
+<p>第 10 项按密钥来看，所以每个项目都要有自己的 <code>atp-</code> 密钥。密钥只显示一次；API 密钥页列出所有工作区的密钥，任何一把都能随时撤销，闲置的就在这里清理。每周按模型与密钥查看用量页，有异常时在 7 天内用请求记录追查。</p>
+<p>项目还没建好，也可以先算账：找出流量最大的三类请求，用<a href="/zh-cn/blog/how-to-read-your-ai-bill/">大模型 token 费用怎么算</a>里的计算器算出每 1,000 次要多少钱，就知道该先改哪一类。</p>
 <h2 id="延伸阅读">延伸阅读</h2>
 <ul>
-<li><a href="/zh-cn/blog/how-to-read-your-ai-bill/">LLM token 成本怎么算？公式与 AI 账单读法</a></li>
-<li><a href="/zh-cn/blog/why-ai-bills-explode-after-go-live/">上线后 AI 账单为什么会暴增</a></li>
-<li><a href="/zh-cn/blog/from-seats-to-tokens-ai-budgeting/">Token 计价 vs 按席位计价：AI 预算怎么编</a></li>
-</ul>0:{"rsc":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://atptoken.ai/zh-cn/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"观点\",\"item\":\"https://atptoken.ai/zh-cn/blog/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"LLM 成本优化：企业 AI 成本管理指南与 10 个降本杠杆（2026）\",\"item\":\"https://atptoken.ai/zh-cn/blog/enterprise-ai-cost-management-guide/\"}]}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"什么是 LLM 成本优化？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"LLM 成本优化是在不牺牲质量的前提下，降低每个有用输出的花费：按任务选对模型、限制输入与输出 token、在适用场景使用厂商的批处理与缓存计价，并给每个项目设上限，让出错时损失可控。\"}},{\"@type\":\"Question\",\"name\":\"降低 LLM 成本最快的方法是什么？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"先从模型选择与输出长度入手。claude-sonnet-4-6 的输出是输入的 5 倍、gpt-5.5 是 6 倍，同系列较小的模型每 token 成本可能只有三分之一。换模型前，先用 50 到 100 条真实提示测试质量。\"}},{\"@type\":\"Question\",\"name\":\"怎么把 AI 成本归到各团队？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"每个服务、每个环境各给一个项目和一把密钥，再按密钥看用量。在 ATP Token 上，一把密钥只属于一个项目，所以按密钥的用量就是按负责人的用量。\"}},{\"@type\":\"Question\",\"name\":\"AI 智能体怎么改变成本管理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"智能体完成一项任务会发出很多次请求，每一步都可能重新发送完整上下文。除了每次请求成本，还要跟踪每次完成任务的成本，并在智能体配置里限制步数与重试。\"}},{\"@type\":\"Question\",\"name\":\"批处理能降低 LLM 成本吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"厂商的 Batch API 以异步方式运行，批处理条件由各厂商自定，规划前请先看厂商自己的说明。适合评测、数据回填与夜间批量任务。\"}}]}"}}]],["$","$L3",null,{"data":{"lang":"zh-CN","post":{"slug":"enterprise-ai-cost-management-guide","title":"LLM 成本优化：企业 AI 成本管理指南与 10 个降本杠杆（2026）","metaTitle":"LLM 成本优化：企业 AI 成本管理指南（2026）","description":"LLM 成本优化怎么做：企业 AI 成本管理的四层做法、10 个有出处或实算效果的杠杆、按任务选择模型，以及 30 天落地计划。","date":"2026-08-05","updated":"2026-12-19","tags":["LLM 成本优化","AI 成本管理","ATP"],"author":"hung-chien","authorTitle":"技术商务经理","tldr":["LLM 成本管理分四层：每次请求的价格、统一的结算单位、每把密钥都有负责人、每个项目都有上限。每一层都有一个本月就能落地的做法。","影响最大的杠杆是模型选择与输出长度。按 ATP 价格，一条客服回复从 claude-sonnet-4-6 换到 claude-haiku-4-5，成本从 $0.010032 降到 $0.003344，前提是质量能守住。","项目管控能限制失误的成本：只开放 gpt-5.6-luna（输出 $1.20）的项目调用不到 gpt-5.5（输出 $30），分配 5,000 点数的 staging 项目会在约 $50 时停下。"],"faq":[{"q":"什么是 LLM 成本优化？","a":"LLM 成本优化是在不牺牲质量的前提下，降低每个有用输出的花费：按任务选对模型、限制输入与输出 token、在适用场景使用厂商的批处理与缓存计价，并给每个项目设上限，让出错时损失可控。"},{"q":"降低 LLM 成本最快的方法是什么？","a":"先从模型选择与输出长度入手。claude-sonnet-4-6 的输出是输入的 5 倍、gpt-5.5 是 6 倍，同系列较小的模型每 token 成本可能只有三分之一。换模型前，先用 50 到 100 条真实提示测试质量。"},{"q":"怎么把 AI 成本归到各团队？","a":"每个服务、每个环境各给一个项目和一把密钥，再按密钥看用量。在 ATP Token 上，一把密钥只属于一个项目，所以按密钥的用量就是按负责人的用量。"},{"q":"AI 智能体怎么改变成本管理？","a":"智能体完成一项任务会发出很多次请求，每一步都可能重新发送完整上下文。除了每次请求成本，还要跟踪每次完成任务的成本，并在智能体配置里限制步数与重试。"},{"q":"批处理能降低 LLM 成本吗？","a":"厂商的 Batch API 以异步方式运行，批处理条件由各厂商自定，规划前请先看厂商自己的说明。适合评测、数据回填与夜间批量任务。"}],"readingMinutes":6,"cover":"enterprise-ai-cost-management-guide","html":"$4"},"newer":{"slug":"one-project-one-key","title":"LLM API 密钥管理：一项目一密钥，附 30 天迁移流程（2026）","date":"2026-08-07","cover":"one-project-one-key"},"older":{"slug":"what-is-the-agent-tax","title":"什么是智能体税？一步步算出 AI 智能体的成本（2026）","date":"2026-07-31","cover":"what-is-the-agent-tax"}}}]],["$L5","$L6","$L7"],"$L8"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"m6bRiV_T5W7QdbuPRthUp"}
+<li><a href="/zh-cn/blog/ai-spending-caps-that-work/">大模型 API 消费上限对比</a></li>
+<li><a href="/zh-cn/blog/why-ai-bills-explode-after-go-live/">大模型上线后账单为什么暴涨</a></li>
+<li><a href="/zh-cn/blog/from-seats-to-tokens-ai-budgeting/">按 token 计费和按席位订阅哪个划算</a></li>
+</ul>0:{"rsc":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"首页\",\"item\":\"https://atptoken.ai/zh-cn/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"观点\",\"item\":\"https://atptoken.ai/zh-cn/blog/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"大模型成本怎么降：企业可以做的 10 件事\",\"item\":\"https://atptoken.ai/zh-cn/blog/enterprise-ai-cost-management-guide/\"}]}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"什么是大模型成本优化？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"大模型成本优化，是在质量不降的前提下少花钱：按任务选模型，限制输入和输出 token，能用厂商批处理和缓存计价的地方就用，再给每个项目设上限，出错时损失也有限。\"}},{\"@type\":\"Question\",\"name\":\"大模型成本怎么降最快？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"先从模型选择与输出长度入手。claude-sonnet-4-6 的输出单价是输入的 5 倍，gpt-5.5 是 6 倍，同系列较小的模型每 token 成本可能只有三分之一。换模型前，先用 50 到 100 条真实的提示词测试质量。\"}},{\"@type\":\"Question\",\"name\":\"怎么把 AI 成本归到各团队？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"每个服务、每个环境各给一个项目和一把密钥，再按密钥看用量。在 ATP Token 上，一把密钥只属于一个项目，所以按密钥的用量就是按负责人的用量。\"}},{\"@type\":\"Question\",\"name\":\"AI 智能体的成本怎么管？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"智能体完成一项任务会发出很多次请求，每一步都可能重新发送完整上下文。除了单次请求的成本，还要跟踪完成一项任务总共花多少，并在智能体配置里限制步数和重试次数。\"}},{\"@type\":\"Question\",\"name\":\"批处理能降低大模型成本吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以，但要看厂商的条件。Batch API 异步运行，批处理条件由各家自己定，用之前先看厂商的说明。它适合评测、数据回填和夜间批量任务。\"}}]}"}}]],["$","$L3",null,{"data":{"lang":"zh-CN","post":{"slug":"enterprise-ai-cost-management-guide","title":"大模型成本怎么降：企业可以做的 10 件事","metaTitle":"大模型成本怎么降：企业可以做的 10 件事","description":"要降大模型成本，影响最大的是选哪个模型、输出多长：同一条客服回复换成较小的模型，成本降到三分之一，前提是质量过关。10 个做法都写明效果，附 30 天落地计划。","date":"2026-08-05","updated":"2026-12-19","tags":["大模型成本优化","AI 成本管理","ATP"],"author":"Hung Chien","authorTitle":"技术商务经理","tldr":["大模型成本管理分四层：每次请求的价格、统一的结算单位、每把密钥都有负责人、每个项目都有上限。每一层都有一个本月就能落地的做法。","影响最大的是模型选择与输出长度。按 ATP 价格，一条客服回复从 claude-sonnet-4-6 换到 claude-haiku-4-5，成本从 $0.010032 降到 $0.003344，前提是质量过关。","项目管控能限制出错的代价：只启用 gpt-5.6-luna（输出 $1.20）的项目，调用不到 gpt-5.5（输出 $30）。分到 5,000 点的 staging 项目，花到约 $50 就会停。"],"faq":[{"q":"什么是大模型成本优化？","a":"大模型成本优化，是在质量不降的前提下少花钱：按任务选模型，限制输入和输出 token，能用厂商批处理和缓存计价的地方就用，再给每个项目设上限，出错时损失也有限。"},{"q":"大模型成本怎么降最快？","a":"先从模型选择与输出长度入手。claude-sonnet-4-6 的输出单价是输入的 5 倍，gpt-5.5 是 6 倍，同系列较小的模型每 token 成本可能只有三分之一。换模型前，先用 50 到 100 条真实的提示词测试质量。"},{"q":"怎么把 AI 成本归到各团队？","a":"每个服务、每个环境各给一个项目和一把密钥，再按密钥看用量。在 ATP Token 上，一把密钥只属于一个项目，所以按密钥的用量就是按负责人的用量。"},{"q":"AI 智能体的成本怎么管？","a":"智能体完成一项任务会发出很多次请求，每一步都可能重新发送完整上下文。除了单次请求的成本，还要跟踪完成一项任务总共花多少，并在智能体配置里限制步数和重试次数。"},{"q":"批处理能降低大模型成本吗？","a":"可以，但要看厂商的条件。Batch API 异步运行，批处理条件由各家自己定，用之前先看厂商的说明。它适合评测、数据回填和夜间批量任务。"}],"readingMinutes":7,"cover":"enterprise-ai-cost-management-guide","html":"$4"},"newer":{"slug":"one-project-one-key","title":"大模型 API 密钥怎么管：一个项目一把密钥","date":"2026-08-07","cover":"one-project-one-key"},"older":{"slug":"what-is-the-agent-tax","title":"什么是智能体税：AI 智能体每走一步都要重新为上下文付费","date":"2026-07-31","cover":"what-is-the-agent-tax"}}}]],["$L5","$L6","$L7"],"$L8"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"bInKhrVMZ8xaj3zyKZHii"}
 5:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1jwevguitou0r.css","precedence":"next"}]
-6:["$","script","script-0",{"src":"/_next/static/chunks/3tq9kpmr874c-.js","async":true}]
-7:["$","script","script-1",{"src":"/_next/static/chunks/23yr8t3uh89f6.js","async":true}]
+6:["$","script","script-0",{"src":"/_next/static/chunks/11lni27c9qj3q.js","async":true}]
+7:["$","script","script-1",{"src":"/_next/static/chunks/43v4ze75u68pw.js","async":true}]
 8:["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]
 b:null

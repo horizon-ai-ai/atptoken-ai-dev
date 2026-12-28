@@ -1,8 +1,8 @@
-# Platforms and workflow tools
+# Connect Dify and n8n to ATP
 
 > Source: https://atptoken.ai/docs/platforms/
 
-Tools where you assemble AI through an interface instead of writing code — app builders, workflow automation — talk to the Gateway the same way an SDK does. Point the tool's OpenAI-compatible provider at the Gateway base URL and your project's OpenAI-format chat models become available inside it, on one key and one bill.
+App builders and workflow tools, where you work in a visual interface instead of writing code, talk to the Gateway the same way an SDK does. Point the tool's OpenAI-compatible provider at the Gateway base URL and your project's OpenAI-format chat models become available inside it, on one key and one bill.
 
 > **This page is also plain Markdown**
 >
@@ -10,22 +10,22 @@ Tools where you assemble AI through an interface instead of writing code — app
 
 ## Before you start
 
-Three values, the same everywhere:
+Every tool asks for the same three values:
 
-- **Base URL** — `https://api.atptoken.ai/v1`. Include `/v1`, do not append `/chat/completions`.
-- **API Key** — the `atp-…` project key.
-- **Model** — an id from `GET /v1/models`.
+- **Base URL**: `https://api.atptoken.ai/v1`. Include `/v1`, but do not append `/chat/completions`.
+- **API Key**: the `atp-…` project key.
+- **Model**: an id from `GET /v1/models`.
 
-`GET /v1/models` is OpenAI's list endpoint, so it lists only the chat models served on `/v1/chat/completions` and `/v1/responses` — exactly what an OpenAI-compatible provider can call. Your project may allow more: most `claude-*` models (on `/v1/messages`), Gemini-entrypoint models, and media, embedding, decision and prompt models are not on it. `GET /v1/project/models` is the complete list.
+`GET /v1/models` lists the chat models on the OpenAI-format endpoints, `/v1/chat/completions` and `/v1/responses`. Pick from these for an OpenAI-compatible provider. Your project may allow more: `claude-*` models (on `/v1/messages`), Gemini-format models, and media, embedding, decision, and prompt models aren't on this list. `GET /v1/project/models` is the complete list.
 
-Where the tools differ is whether they can read your model list for you:
+The tools differ in whether they can read your model list for you:
 
 | Tool | Where the settings live | Model list |
 |---|---|---|
 | Dify | Settings → Model Providers | added one at a time, by hand |
 | n8n | the OpenAI credential's Base URL field | read from `GET /v1/models` (OpenAI-format chat models only) |
 
-If you are wiring up a coding agent instead — Claude Code, Codex, Cline — see [Coding agents](https://atptoken.ai/docs/agents/).
+For a coding agent such as Claude Code, Codex or Cline, see [Connect any coding agent](https://atptoken.ai/docs/agents.md).
 
 ## Connect Dify
 
@@ -41,7 +41,7 @@ Install the **OpenAI-API-compatible** model provider from the marketplace, then 
 | Function Call Type | `Tool Call` if you want agents to use tools |
 | Vision Support | `Support` for models that accept images |
 
-Two defaults cause most of the confusion. **Model context size defaults to 4096**, which silently truncates anything longer, so set it per model. And **Function Call Type defaults to `no_call`**, which means Dify never sends a tools array — an agent built on that model will quietly refuse to call tools until you change it.
+Two defaults cause most of the confusion. **Model context size defaults to 4096**, which silently truncates anything longer, so set it per model. And **Function Call Type defaults to `no_call`**, which means Dify never sends a tools array. An agent built on that model will quietly refuse to call tools until you change it.
 
 Dify does not read `GET /v1/models`, so each model is a separate Add Model entry. Call the endpoint first and work from the list it returns.
 
@@ -51,7 +51,7 @@ The setup is identical on Dify Cloud and self-hosted.
 
 n8n uses its built-in **OpenAI** credential. Create one, then under **Add option** set **Base URL** to `https://api.atptoken.ai/v1` and paste the `atp-…` key into **API Key**.
 
-The model dropdown then reads `GET /v1/models` through that base URL, so your project's OpenAI-format chat models appear without any manual list. Models on other entrypoints — most `claude-*`, Gemini-entrypoint, media, embedding, decision and prompt models — will not appear there.
+The model dropdown then reads `GET /v1/models` through that base URL, so your project's OpenAI-format chat models appear automatically. Models served on other endpoints (`claude-*`, Gemini-format, media, embedding, decision, and prompt models) don't show up there.
 
 To use it, add an **OpenAI Chat Model** sub-node to an **AI Agent** or **Basic LLM Chain** node and select the credential.
 
@@ -59,21 +59,22 @@ To use it, add an **OpenAI Chat Model** sub-node to an **AI Agent** or **Basic L
 >
 > The OpenAI node's own `Message a model` action has an open bug with custom base URLs: the credential test passes but the request returns `404` at runtime. `AI Agent` plus an `OpenAI Chat Model` sub-node is the path that works.
 
-Two more notes. The Base URL field lives on the credential, not on the node — it was hidden from the node in a later version, which is why it can look missing. And n8n's own docs do not list the field; it exists in the credential UI under **Add option**.
+The Base URL field lives on the credential, not on the node. It was hidden from the node in a later version, which is why it can look missing. And n8n's own docs do not list the field; it exists in the credential UI under **Add option**.
 
 The credential behaves the same on n8n Cloud and self-hosted.
 
 ## Troubleshooting
 
-- **`401 token_revoked`** — the key is missing, wrong, or revoked. Sending no key at all also returns this, so check the key field first.
-- **`403`** — the model is not enabled for the key's project. Open the project's Resources in the Console and enable it. Rejected requests are not billed.
-- **`422`** — the model is served on a different entrypoint (for example `/v1/messages`), so an OpenAI-compatible provider can't call it; the message names the right entrypoint.
-- **`404`** — `/v1` is in the wrong place, or the tool appended `/chat/completions` to a base URL that already ended in it.
-- **The model picker is empty** — Dify never lists models for you; add each one by hand. In n8n, the dropdown is populated from `GET /v1/models`, so an empty list means either the key or base URL is wrong, or the project has no OpenAI-format chat models enabled — compare with `GET /v1/project/models`.
-- **Tools are never called** — in Dify, `Function Call Type` is still `no_call`.
+- **`401 token_revoked`**: the key is missing, wrong, or revoked. Check the key field first.
+- **`403` with a JSON body**: the model is not enabled for the key's project. Open Resources in the Console and enable it for that project. Rejected requests are not billed.
+- **`403` with an HTML page**: the base URL is missing `/v1`. Set it to `https://api.atptoken.ai/v1`.
+- **`422`**: the model is served on a different endpoint (for example `/v1/messages`), so an OpenAI-compatible provider can't call it. The error message names the right endpoint.
+- **`404`**: `/v1` appears twice, or the tool appended `/chat/completions` to a base URL that already ended in it.
+- **The model picker is empty**: Dify never lists models for you; add each one by hand. In n8n, the dropdown is populated from `GET /v1/models`, so an empty list means either the key or base URL is wrong, or the project has no OpenAI-format chat models enabled. Compare with `GET /v1/project/models` to tell which.
+- **Tools are never called**: in Dify, `Function Call Type` is still `no_call`.
 
 ## Next steps
 
-- [Coding agents](https://atptoken.ai/docs/agents/) — Claude Code, Codex, and other terminal agents
-- [Managing API keys](https://atptoken.ai/docs/console-keys/) — scope a key to one project before wiring it into a shared tool
-- [How credits work](https://atptoken.ai/docs/credits/) — how usage from these tools is metered
+- [Connect any coding agent](https://atptoken.ai/docs/agents.md) — Claude Code, Codex, and other terminal agents
+- [Managing API keys](https://atptoken.ai/docs/console-keys.md) — scope a key to one project before wiring it into a shared tool
+- [How credits work](https://atptoken.ai/docs/credits.md) — how usage from these tools is metered

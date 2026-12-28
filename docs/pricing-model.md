@@ -2,23 +2,24 @@
 
 > Source: https://atptoken.ai/docs/pricing-model/
 
-Billing is usage-based. Text models are measured on **input + output tokens**; the other kinds of model each bill on their own unit (below). Each model has its own rate; the exact per-model economics are resolved by the gateway's pricing tables at request time, not by a static table on this page. Which models a key may call is scoped by its project.
+You pay for what you use. Text models are billed by **input + output tokens**, and every other type of model has its own unit (see the table below). Each model has its own rate, which the Gateway looks up when the request runs. See the [pricing page](https://atptoken.ai/pricing/) for current prices. Which models a key can call is set on its project.
 
-## What each kind of model bills on
+## Billing unit by model type
 
-| Kind of model | Billed on | Details |
+| Model type | Billing unit | Details |
 | --- | --- | --- |
-| Text (chat, messages, Gemini) | Input tokens + output tokens | [Chat](https://atptoken.ai/docs/chat/) |
-| Embedding | Input tokens only; no output meter | [Embeddings](https://atptoken.ai/docs/embeddings/) |
-| Decision (TypeSafe) | Input tokens only; no output meter | [/typesafe/v1/systemone](https://atptoken.ai/docs/decision/) |
-| Image | Per delivered image, priced by size tier (`1K` / `2K` / `4K`) | [Image generation](https://atptoken.ai/docs/media-image/) |
-| Video | Video tokens, settled on actual usage when the task finishes; a source video is billed for its input seconds too | [Video generation](https://atptoken.ai/docs/media-video/) |
-| Audio (text-to-speech) | Per character of input text | [Speech generation (TTS)](https://atptoken.ai/docs/media-audio/) |
-| Prompt | One fixed amount per successful task | [Prompt generation](https://atptoken.ai/docs/prompt/) |
+| Text (chat, messages, Gemini) | Input tokens + output tokens | [Chat](https://atptoken.ai/docs/chat.md) |
+| Embedding | Input tokens only; no output charge | [Embeddings](https://atptoken.ai/docs/embeddings.md) |
+| Decision (TypeSafe) | Input tokens only; no output charge | [/typesafe/v1/systemone](https://atptoken.ai/docs/decision.md) |
+| Image | Per delivered image, priced by size tier (`1K` / `2K` / `4K`); `gpt-image-2` and `gpt-image-2-edit` are billed by token | [Image generation](https://atptoken.ai/docs/media-image.md) |
+| Video | Video tokens on most models, or a fixed price per second on others; charged on actual usage when the task finishes. If you send a source video, its seconds are billed too | [Video generation](https://atptoken.ai/docs/media-video.md) |
+| Audio (text-to-speech) | Per character of input text | [Speech generation (TTS)](https://atptoken.ai/docs/media-audio.md) |
+| Prompt | One fixed amount per successful task | [Prompt generation](https://atptoken.ai/docs/prompt.md) |
 
+- **Cached text input can have its own price.** Some text models list separate prices for cache reads and cache writes. A cache write can cost more than normal input. Open the model from the [model catalog](https://atptoken.ai/models/) to see both.
 - **Failed work is not billed.** A failed image, video or prompt task is not billed; a prompt task that expires or is cancelled is not billed either.
-- **Create only checks the balance.** Image, video, audio and prompt tasks are refused with `402` when the project balance is exhausted; the charge is settled afterwards.
-- **A model your project does not allow returns `403` and is not billed.** Which models a key may call is scoped by its project.
+- **Creating a task only checks the balance.** If the project has no balance left, image, video, audio, and prompt tasks are refused with `402`. The charge is settled after the task finishes.
+- **A model your project does not allow returns `403` and is not billed.** A key's project decides which models it can call.
 
 ## Monthly fee and access tiers
 
@@ -215,6 +216,6 @@ Text: cost = input tokens × input rate + cache-read tokens × cache-read rate +
 
 ## Next steps
 
-- [How credits work](https://atptoken.ai/docs/credits/) — What one credit is worth and how credits flow to a project.
-- [Top up & wallet](https://atptoken.ai/docs/topup/) — Buy credits and see the top-up packages.
-- [Tracking spend](https://atptoken.ai/docs/spend/) — See where credits go by model, key, and level.
+- [How credits work](https://atptoken.ai/docs/credits.md) — What one credit is worth and how credits flow to a project.
+- [Top up & wallet](https://atptoken.ai/docs/topup.md) — Buy credits and see the top-up packages.
+- [Tracking spend](https://atptoken.ai/docs/spend.md) — See where credits go by model, key, and level.

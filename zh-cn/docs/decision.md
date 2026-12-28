@@ -4,11 +4,11 @@
 
 `POST /typesafe/v1/systemone`
 
-对一段文字提出具型别的问题，一次同步呼叫拿回答案与机率。请求内容照你送的原样转给决策模型，回应也原样传回。决策呼叫**只按输入 token** 计费。
+对一段文本提出限定答案类型的问题，一次同步调用就返回答案和概率。请求内容原样转发给决策模型，响应也原样返回。决策调用**只按输入 token** 计费。
 
-## Request
+## 请求
 
-`state` 是要判断的内容。`questions` 每一项是一个你想知道的事，key 由你自己命名。
+`state` 是要判断的内容。`questions` 的每一项是一个问题，key 由你自己命名。
 
 ```curl
 curl https://api.atptoken.ai/typesafe/v1/systemone \
@@ -54,7 +54,7 @@ console.log((await r.json()).answers);
 
 ## TypeSafe SDK
 
-官方的 TypeSafe SDK 只要换掉 base URL 和密钥就能用。base URL 填网域加上 `/typesafe`：SDK 会自己接上 `/v1/systemone`，也就是上面这个端点。压缩过的请求内容可以直接送。
+官方的 TypeSafe SDK 只要换掉 base URL 和密钥就能用。base URL 填域名加上 `/typesafe`：SDK 会自动补上 `/v1/systemone`，也就是上面这个端点。也可以直接发送压缩过的请求体。
 
 ```Python
 # pip install typesafe-sdk   (Python 3.10+)
@@ -89,21 +89,31 @@ const r = await client.systemOne({
 console.log(r.answers.is_urgent.noul);
 ```
 
-`client.models.list()` 也能用：回传你的项目可呼叫的决策模型，名称就是你要填在 `model` 的值。`description` 与 `release_date` 是空字串。
+`client.models.list()` 也能用：返回你的项目可调用的决策模型，名称就是 `model` 里要填的值。`description` 与 `release_date` 是空字符串。
 
-## Parameters
+## 参数
 
-以下栏位依上游模型自己的格式。
+字段名称沿用 TypeSafe API 的格式。
 
-| 栏位 | 型别 | 说明 |
+| 字段 | 类型 | 说明 |
 |---|---|---|
-| model | string · required | 项目允许清单内的决策模型 id。 |
-| state | string 或 object · required | 要判断的内容。 |
-| questions | object · required | 你的问题 id，各自带 `type`、`instructions`，以及该型别需要时的 `criteria`。 |
+| model | string · 必填 | 项目可用的决策模型 id。 |
+| state | string 或 object · 必填 | 要判断的内容。 |
+| questions | object · 必填 | 你的问题 id，每个都带 `type`、`instructions`，部分类型还需要 `criteria`。 |
 
-## Response
+### 问题类型
 
-```
+每个问题都要填 `type`，同一个请求可以混用不同类型。
+
+| `type` | 回答什么 | `criteria` | 响应字段 |
+|---|---|---|---|
+| `noul` | 一句陈述有多大可能成立 | 可以不填 | `noul`，0 到 1 |
+| `choice` | 哪个选项最符合 | 对象：key 是选项名称，值是这个选项的说明；名称够清楚就填 `null` | `choice`、`probabilities`、`confidence` |
+| `score` | 内容落在量表的哪个位置 | 数组：从低到高写每一级的说明，第一项是第 0 级 | `score`、`probabilities`、`confidence` |
+
+## 响应
+
+```json
 {
   "model": "jev-1.14.0",
   "answers": { "is_urgent": { "type": "noul", "noul": 0.99 } },
@@ -112,16 +122,17 @@ console.log(r.answers.is_urgent.noul);
 ```
 
 - `answers` 使用与 `questions` 相同的 id。
-- `usage.input_tokens` 是计费量。
+- `usage.input_tokens` 是计费用量。
 
-## Errors
+## 错误
 
 - 400 — 缺少 `model`。
-- 401 — API 密钥缺少或无效。
+- 401 — 没带 API 密钥，或密钥无效。
 - 402 — 项目没有余额。
-- 422 — 该模型不是项目可呼叫的决策模型。模型本身回的错误会原样传回。
+- 403 — `permission_error`：项目没有启用这个模型，不收费。`GET /typesafe/v1/models` 会列出你能调用的决策模型；列表为空，说明一个都没启用。
+- 422 — 该模型不是项目可调用的决策模型。模型自己返回的错误会原样透传。
 
 ## 下一步
 
-- [模型探索](https://atptoken.ai/zh-cn/docs/models/) — 查你的密钥能呼叫哪些模型 id。
-- [错误码](https://atptoken.ai/zh-cn/docs/errors/) — 各状态码怎么处理。
+- [模型查询](https://atptoken.ai/zh-cn/docs/models.md) — 查询你的密钥能调用哪些模型 id。
+- [错误码](https://atptoken.ai/zh-cn/docs/errors.md) — 各状态码怎么处理。

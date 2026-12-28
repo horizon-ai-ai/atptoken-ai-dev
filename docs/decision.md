@@ -4,7 +4,7 @@
 
 `POST /typesafe/v1/systemone`
 
-Ask typed questions about a piece of text and get answers with probabilities, in one synchronous call. The body is forwarded to the decision model as you send it, and its response comes back unchanged. Decision calls bill on **input tokens only**.
+Ask typed questions about a piece of text and get answers with probabilities, in one synchronous call. The body is forwarded to the decision model as you send it, and its response comes back unchanged. Decision calls are billed on **input tokens only**.
 
 ## Request
 
@@ -93,7 +93,7 @@ console.log(r.answers.is_urgent.noul);
 
 ## Parameters
 
-The fields below follow the upstream model's own format.
+The field names are the TypeSafe API's own.
 
 | Field | Type | Description |
 |---|---|---|
@@ -101,9 +101,19 @@ The fields below follow the upstream model's own format.
 | state | string or object · required | The content to judge. |
 | questions | object · required | Your question ids, each with a `type`, `instructions` and, where the type needs it, `criteria`. |
 
+### Question types
+
+Set `type` on each question. One request can mix types.
+
+| `type` | What it answers | `criteria` | Answer fields |
+|---|---|---|---|
+| `noul` | How likely a statement is to be true | Optional | `noul`, from 0 to 1 |
+| `choice` | Which option fits best | An object: each key is an option name, each value describes it, or is `null` when the name is clear enough | `choice`, `probabilities`, `confidence` |
+| `score` | Where the content sits on a scale | An array of level descriptions, lowest first. The first is level 0 | `score`, `probabilities`, `confidence` |
+
 ## Response
 
-```
+```json
 {
   "model": "jev-1.14.0",
   "answers": { "is_urgent": { "type": "noul", "noul": 0.99 } },
@@ -119,9 +129,10 @@ The fields below follow the upstream model's own format.
 - 400 — `model` is missing.
 - 401 — the API key is missing or invalid.
 - 402 — the project has no balance left.
+- 403 — `permission_error`: the project hasn't enabled this model. Not billed. `GET /typesafe/v1/models` lists the decision models you can call; an empty list means none are enabled.
 - 422 — the model is not a decision model your project can call. Errors from the model itself are returned as it sends them.
 
 ## Next steps
 
-- [Model discovery](https://atptoken.ai/docs/models/) — Find the model ids your key can call.
-- [Error codes](https://atptoken.ai/docs/errors/) — What to do for each status.
+- [Model discovery](https://atptoken.ai/docs/models.md) — Find the model ids your key can call.
+- [Error codes](https://atptoken.ai/docs/errors.md) — What to do for each status.

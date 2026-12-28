@@ -4,7 +4,7 @@
 
 `GET /api/video/models`
 
-Seven modality-scoped catalog endpoints, each returning the deduplicated, alphabetically sorted list of active `unifiedModelName` values on the platform.
+List every active model on the platform with seven endpoints, one per modality. Each returns unique `unifiedModelName` values in alphabetical order.
 
 ## Endpoints by modality
 
@@ -20,10 +20,10 @@ Seven modality-scoped catalog endpoints, each returning the deduplicated, alphab
 
 ## Platform catalog vs. your project's models
 
-These endpoints list what exists **on the platform**. What *your key* can call is the project's allowed-model list — query that on the data plane with `GET https://api.atptoken.ai/v1/models` using your `atp-` key (chat models only). Media models enabled for your project are shown in the console's key wizard.
+These endpoints list what exists **on the platform**. What *your key* can call is the project's allowed-model list. Query that on the data plane with [`GET https://api.atptoken.ai/v1/project/models`](https://atptoken.ai/docs/models.md) using your `atp-` key. It returns every model the project may call, media models included.
 
 ## Next steps
 
-- [List available models](https://atptoken.ai/docs/models/) — Query model IDs on the data plane with an `atp-` key.
-- [Resources & members](https://atptoken.ai/docs/console-api-resources/) — A project's detail view includes its allowed-model list.
-- [Media models](https://atptoken.ai/docs/media/) — How image, video, audio and embedding models are billed.
+- [List the models your key can use](https://atptoken.ai/docs/models.md) — Query model IDs on the data plane with an `atp-` key.
+- [Resources & members](https://atptoken.ai/docs/console-api-resources.md) — A project's detail view includes its allowed-model list.
+- [Media models](https://atptoken.ai/docs/media.md) — How image, video, audio and embedding models are billed.

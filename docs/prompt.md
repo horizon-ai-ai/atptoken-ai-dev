@@ -16,7 +16,7 @@ Prompt generation turns a short description of a scene or an action into a promp
 
 ## Create a task
 
-```
+```bash
 curl https://api.atptoken.ai/omni/media/v1/prompts/generations/tasks \
   -H "Authorization: Bearer $ATP_API_KEY" \
   -H "Content-Type: application/json" \
@@ -46,7 +46,7 @@ Some prompt models read only `text`; others also require `image`. A field the mo
 
 Use the model name as it appears in your project list. Example for a model that also needs an image:
 
-```
+```bash
 curl https://api.atptoken.ai/omni/media/v1/prompts/generations/tasks \
   -H "Authorization: Bearer $ATP_API_KEY" \
   -H "Content-Type: application/json" \
@@ -59,13 +59,13 @@ curl https://api.atptoken.ai/omni/media/v1/prompts/generations/tasks \
   }'
 ```
 
-**Idempotency:** reuse the same `Idempotency-Key` when you retry a create after a network failure, and use a fresh key for a genuinely different task. Image, video, audio and prompt tasks each need their own keys.
+**Idempotency:** reuse the same `Idempotency-Key` when you retry a create after a network failure, and use a new key for a different task. Image, video, audio and prompt tasks each need their own keys.
 
 ## Poll until terminal
 
 Poll every 2–5 seconds. A task is visible as soon as it is created:
 
-```
+```bash
 curl https://api.atptoken.ai/omni/media/v1/prompts/generations/tasks/prm_... \
   -H "Authorization: Bearer $ATP_API_KEY"
 # → { "id": "prm_...", "status": "succeeded",
@@ -125,16 +125,16 @@ do {
 console.log(r.generated_prompt ?? r.error);
 ```
 
-There are six statuses; four are terminal:
+Four of the six statuses are terminal:
 
 | Status | Terminal | Meaning |
 | --- | --- | --- |
-| `queued` | no | queued — keep polling |
-| `running` | no | generating — keep polling |
+| `queued` | no | queued; keep polling |
+| `running` | no | generating; keep polling |
 | `succeeded` | yes | the text is in `generated_prompt` |
-| `failed` | yes | failed — reason in `error` |
+| `failed` | yes | failed; reason in `error` |
 | `expired` | yes | the task ran out of time before it finished |
-| `cancelled` | yes | cancelled |
+| `cancelled` | yes | canceled |
 
 - **Exit the loop on all four terminal statuses.** A loop that waits only for `succeeded` never ends on `failed`.
 - A `failed` task carries an `error` object with `code` and `message`.
@@ -145,11 +145,11 @@ There are six statuses; four are terminal:
 | POST | /omni/media/v1/prompts/generations/tasks | create |
 | GET | /omni/media/v1/prompts/generations/tasks/{id} | poll; `404` if not found or not your project's |
 | GET | /omni/media/v1/prompts/generations/tasks | list this project's tasks |
-| DELETE | /omni/media/v1/prompts/generations/tasks/{id} | `queued` is cancelled; `running` returns `409` and cannot be cancelled |
+| DELETE | /omni/media/v1/prompts/generations/tasks/{id} | `queued` is canceled; `running` returns `409` and cannot be canceled |
 
 ## Billing
 
-A prompt task is billed once, as a fixed amount per call, and only when it succeeds. A failed, expired or cancelled task is not billed. Polling is free. For prices, see [pricing](https://atptoken.ai/docs/pricing-model/).
+A prompt task is billed once, as a fixed amount per call, and only when it succeeds. A failed, expired or canceled task is not billed. Polling is free. For prices, see [pricing](https://atptoken.ai/docs/pricing-model.md).
 
 ## Errors
 
@@ -160,12 +160,12 @@ Read the 4xx message, not just the status code. The model's own 4xx is passed th
 - 402 — `insufficient_quota`: the project balance is exhausted. Top up first; do not retry.
 - 403 — the model is not on your project's allowed list. Not billed.
 - 404 — on poll: the task does not exist or is not your project's.
-- 409 — on create: this `Idempotency-Key` already belongs to a task on another media surface. On cancel: the task is `running`.
+- 409 — on create: this `Idempotency-Key` already belongs to a task on another media endpoint. On cancel: the task is `running`, or its charge is still being settled, so retry later.
 - 422 — the model is not served as a prompt model for your project. Check the model name and the project's access.
-- 503 — the task could not be queued. Retryable.
+- 503 — on create: the task could not be queued. Retryable. On cancel: the cancellation did not go through and the task is still billed. Cancel again.
 
 ## Next steps
 
-- [Image generation](https://atptoken.ai/docs/media-image/) — Image models use the same task flow.
-- [Video generation](https://atptoken.ai/docs/media-video/) — Feed a generated prompt to a video model.
-- [Error codes](https://atptoken.ai/docs/errors/) — What each status code means and what to check first.
+- [Image generation](https://atptoken.ai/docs/media-image.md) — Image models use the same task flow.
+- [Video generation](https://atptoken.ai/docs/media-video.md) — Feed a generated prompt to a video model.
+- [Error codes](https://atptoken.ai/docs/errors.md) — What each status code means and what to check first.

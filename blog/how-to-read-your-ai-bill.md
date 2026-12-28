@@ -1,9 +1,9 @@
-# LLM token cost: how to calculate it and read your AI bill, with 5-model examples (2026)
+# How to calculate LLM token cost, with one request priced on five models
 
 > Source: https://atptoken.ai/blog/how-to-read-your-ai-bill/
-> Published: 2026-07-21 · By: hung-chien (Technical Partnerships Manager)
+> Published: 2026-07-21 · By: Hung Chien (Technical Partnerships Manager)
 
-LLM token cost explained: the per-request formula, one request priced on 5 models, input vs output ratios, cached and reasoning tokens, and how to read a bill.
+Input tokens times the input rate, plus output tokens times the output rate. The same support reply costs $0.01878 on gpt-5.5 and under $0.0001 on qwen-3-7-flash, a 204x spread.
 
 ## TL;DR
 
@@ -11,7 +11,7 @@ LLM token cost explained: the per-request formula, one request priced on 5 model
 - The same request costs $0.01878 on gpt-5.5 and $0.00009208 on qwen-3-7-flash, a 204× spread. Model choice moves the bill more than any other single setting.
 - Output tokens are priced 2× to 6× input on common models, and reasoning tokens bill as output. Read the bill by project and model first, then drill into single requests while the 7-day request logs still hold them.
 
-LLM token cost is what you pay a model for the tokens it reads (input) and writes (output), each charged at its own rate per million tokens. This guide gives you the formula, prices one real-sized request on five models, explains why output, cached and reasoning tokens change the math, and shows which fields to read when the monthly AI bill does not add up.
+LLM token cost is the tokens a model reads (input) times the input rate, plus the tokens it writes (output) times the output rate, with both rates quoted per million tokens. Output is often the larger part of the bill: its rate is 2× to 6× the input rate on common models, and reasoning tokens you never see are billed as output too.
 
 All rates below are ATP prices from each model page, as of October 2026.
 
@@ -23,7 +23,7 @@ Every per-request cost on a token-priced API comes from the same three steps:
 2. Output cost = output tokens × output rate ÷ 1,000,000
 3. Request cost = input cost + output cost
 
-On ATP Token, the request is then charged in credits against the project's balance, at [1 credit = USD 0.01](https://atptoken.ai/docs/credits). Credits = USD cost × 100.
+On ATP Token, the request is then charged in credits against the project's balance, at [1 credit = $0.01](https://atptoken.ai/docs/credits). Credits = USD cost × 100.
 
 ### Worked example: one support-bot reply
 
@@ -80,15 +80,13 @@ The ratio between output and input rates decides where your money goes.
 | claude-sonnet-4-6 | 5× | 61.6% |
 | deepseek-v4-flash | 2× | 39.1% |
 
-Two practical consequences. On a 5× or 6× model, trimming the answer is worth more per token than trimming the prompt: cutting 200 output tokens on claude-sonnet-4-6 saves $0.003, the same as cutting 1,000 input tokens. And workloads that generate long text (drafting, code generation, report writing) should be priced mainly from their expected output length.
+On a 5× or 6× model, trimming the answer is worth more per token than trimming the prompt: cutting 200 output tokens on claude-sonnet-4-6 saves $0.003, the same as cutting 1,000 input tokens. Workloads that generate long text (drafting, code generation, report writing) should be priced mainly from their expected output length.
 
 ## Cached input and reasoning tokens
 
-Two token types appear on vendor price sheets and confuse first-time readers.
+### Cached input can cost less
 
-### Cached input is a vendor pricing feature
-
-Some vendors price repeated prompt prefixes lower when they are served from cache, and the rates and rules differ by vendor and by model. ATP Token bills on input and output tokens per its [pricing model](https://atptoken.ai/docs/pricing-model), so plan ATP budgets on the input and output prices.
+Some vendors price repeated prompt prefixes lower when they are served from cache, and the rates and rules differ by vendor and by model. On ATP Token, some text models have a lower price for input served from the prompt cache. Plan your budget on the full input and output prices ([how API pricing and billing work](https://atptoken.ai/docs/pricing-model)) and treat any cache saving as extra.
 
 ### Reasoning tokens bill as output
 
@@ -98,7 +96,7 @@ Reasoning budgets also explain a puzzling log line: a `200` with empty content. 
 
 ## What a per-request record tells you
 
-A monthly total says how much. A per-request record says which project, which model and how many tokens. The record below is illustrative; it shows the fields you need to price one call, not ATP's literal log format.
+A monthly total only tells you what you spent. A per-request record shows the project, the model, and the token counts behind it. The record below is illustrative; it shows the fields you need to price one call, not ATP's literal log format.
 
 ```json
 {
@@ -114,8 +112,8 @@ A monthly total says how much. A per-request record says which project, which mo
 
 In ATP Token the same information lives in three places:
 
-- Request logs, one row per call: time, scope (workspace and project), model, endpoint, HTTP status, provider result, input and output tokens, billing status and request ID. Filter by time range, scope, model, status or request ID ([Usage & logs](https://atptoken.ai/docs/monitoring)). Retention is 7 days, so investigate a spike within the week.
-- Billing events, the line-item ledger shown in the console as a 90-day view, filterable by model, key, billing status or request ID ([billing API](https://atptoken.ai/docs/console-api-billing)). Use this ledger as the billing source of truth.
+- Request logs: time, scope (workspace and project), model, endpoint, HTTP status, provider result, input and output tokens, billing status and request ID. One request can show up as several rows, so don't add them up. Filter by time range, scope, model, status or request ID ([Usage & logs](https://atptoken.ai/docs/monitoring)). Retention is 7 days, so investigate a spike within the week.
+- Billing events, the line-item ledger shown in the console as a 90-day view, filterable by model, key, billing status or request ID ([billing and top-ups API](https://atptoken.ai/docs/console-api-billing)). Use this ledger as the billing source of truth.
 - The Usage page, which totals credits and tokens by model and by API key for a period.
 
 Every response also carries an `x-request-id` header, so an engineer can match one call in application logs to its row in the console.
@@ -126,7 +124,7 @@ Every response also carries an `x-request-id` header, so an engineer can match o
 
 Sort Usage by API key. If keys map one-to-one to projects, the jump lands on one owner immediately. Then filter request logs on that project and compare tokens per request before and after the jump. A rise from about 1,300 to 13,000 input tokens per call usually means someone started sending a whole document on every turn.
 
-### The rate looks right but the total does not
+### The rate looks right but the total doesn't
 
 Check the model mix. Moving 20% of the 100,000 support replies from claude-sonnet-4-6 to gpt-5.5 raises that month from $1,003.20 to $1,178.16, with no change in traffic.
 
@@ -134,19 +132,17 @@ Check the model mix. Moving 20% of the 100,000 support replies from claude-sonne
 
 Look for `200` rows with zero output tokens on a reasoning model. Raise `max_tokens` to cover thinking plus the answer.
 
-## Setting this up in ATP Token
+## Make next month's bill easier to read
 
-1. Create one project per service and environment, each with its own `atp-` key, so Usage by key reads as usage by owner.
-2. Allocate credits to each project. The allocation is the project's ceiling; when its balance runs out, calls return `402` ([budget caps recipe](https://atptoken.ai/docs/cb-budget-caps)). Projects can also turn on auto top-up with a trigger threshold and a monthly cap.
+1. Create one project per service and environment, each with its own `atp-` key ([managing API keys](https://atptoken.ai/docs/console-keys)), so Usage by key reads as usage by owner.
+2. Allocate credits to each project. The project spends from those credits; when they run out, calls return `402` ([set up a team with budget caps](https://atptoken.ai/docs/cb-budget-caps)). Projects can also turn on auto top-up with a trigger threshold and a monthly cap.
 3. Log `usage` from every response with the model id, and run the calculator above per project each week.
-4. Reconcile month-end against billing events, and use request logs for drill-downs inside the 7-day window.
-
-[Start with the quickstart](https://atptoken.ai/docs/quickstart)
+4. Reconcile each month against billing events, and use request logs for drill-downs inside the 7-day window.
 
 ## Related reading
 
-- [Enterprise AI cost management and LLM cost optimization guide](https://atptoken.ai/blog/enterprise-ai-cost-management-guide)
-- [Why AI bills explode after go-live](https://atptoken.ai/blog/why-ai-bills-explode-after-go-live)
+- [LLM cost optimization: 10 ways to lower enterprise AI spend](https://atptoken.ai/blog/enterprise-ai-cost-management-guide)
+- [Why LLM costs jump after launch](https://atptoken.ai/blog/why-ai-bills-explode-after-go-live)
 - [What is the agent tax?](https://atptoken.ai/blog/what-is-the-agent-tax)
 
 ## FAQ
@@ -161,15 +157,15 @@ Vendors price generation higher than reading. On ATP prices, output costs 6× in
 
 ### Are reasoning tokens billed?
 
-Yes. OpenAI and Anthropic both bill reasoning (thinking) tokens as output tokens even though you do not see them in the answer. A request with 1,500 thinking tokens on claude-sonnet-4-6 adds $0.0225 to its cost.
+Yes. OpenAI and Anthropic both bill reasoning (thinking) tokens as output tokens even though you don't see them in the answer. A request with 1,500 thinking tokens on claude-sonnet-4-6 adds $0.0225 to its cost.
 
 ### How many credits does a request use on ATP Token?
 
-1 credit = USD 0.01, so credits = USD cost × 100. A $0.010032 request uses 1.0032 credits. Balances are shown to four decimal places.
+Multiply the request's cost in dollars by 100, because 1 credit = $0.01. A $0.010032 request uses 1.0032 credits. Balances are shown to four decimal places.
 
 ### How long are ATP request logs kept?
 
-Request logs are kept for 7 days and are a debugging view. Billing events are the billing source of truth and appear in the console as a 90-day ledger.
+Request logs are kept for 7 days, for debugging. Billing events are the billing source of truth and appear in the console as a 90-day ledger.
 
 ---
 

@@ -1,17 +1,17 @@
-# API key management for LLM APIs: one project, one key, and a 30-day migration runbook (2026)
+# API key management for LLM APIs: one project, one key
 
 > Source: https://atptoken.ai/blog/one-project-one-key/
-> Published: 2026-08-07 · By: hung-chien (Technical Partnerships Manager)
+> Published: 2026-08-07 · By: Hung Chien (Technical Partnerships Manager)
 
-API key management for LLM APIs: what breaks with a shared key, how to issue one key per project, where each key lives, and a 30-day migration runbook.
+Give each project its own API key, so rotating or revoking it affects one service and you can see what that service spent. Includes a 30-day migration plan.
 
 ## TL;DR
 
-- Give every workload its own project and its own key, so revoking, rotating and attributing spend touch one service at a time.
-- OpenAI recommends a unique API key per team member and never shipping keys in client code; production services need a workload key so an employee leaving does not break them.
+- Give every workload its own project and its own key, so you can revoke a key, rotate it, or trace its spend without touching other services.
+- OpenAI recommends a unique API key per team member and never shipping keys in client code; production services need their own key, so nothing breaks when an employee leaves.
 - Moving off a shared key takes about 30 days: inventory callers, create projects, cut over non-production, cut over production one service at a time, then revoke.
 
-API key management for LLM APIs is the set of rules for who gets a key, what each key can reach, where it is stored, and how it is rotated and revoked. The pattern that holds up in production is one project, one key: each workload gets its own project, and that project's key carries its own model list and budget. Below are three ways a shared key fails, an issuance pattern, a table of where the key lives in each environment, and a 30-day migration runbook.
+API key management for LLM APIs covers who gets a key, what each key can reach, where it is stored, and how it is rotated and revoked. The pattern that holds up in production is one project, one key: each workload gets its own project, and that project's key carries its own model list and budget.
 
 ## Three ways a shared key goes wrong
 
@@ -23,7 +23,7 @@ With one key per project, the contractor only ever had the key for their sandbox
 
 ### The key in a public repo
 
-Someone commits a config file with the key to a public repository. Whoever finds it can send traffic that lands on your bill, and because every service sends the same credential, their requests look exactly like yours in the usage data. The fix is the same as the contractor case, with the same outage attached.
+Someone commits a config file with the key to a public repository. Whoever finds it can send traffic that lands on your bill, and because every service sends the same credential, their requests look exactly like yours in the usage data. The fix is the same as in the contractor case, and so is the outage.
 
 ### The spike nobody can attribute
 
@@ -31,11 +31,11 @@ The monthly bill doubles. The provider dashboard shows which model grew, but eve
 
 ## What the vendors recommend
 
-OpenAI's [best practices for API key safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) ask for a unique API key per team member, rotation and expiry, and never putting keys in client-side code. OpenAI also recommends separate projects for staging and production, each with its own limits ([production best practices](https://developers.openai.com/api/docs/guides/production-best-practices)). Anthropic lets you scope an API key to a single Console [workspace](https://platform.claude.com/docs/en/manage-claude/workspaces). Vercel AI Gateway keys can carry a budget and an expiry, which suits a contractor key with a fixed end date ([Vercel budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets)).
+OpenAI's [best practices for API key safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) ask for a unique API key per team member, rotation and expiry, and never putting keys in client-side code. OpenAI also recommends separate projects for staging and production, each with its own limits ([production best practices](https://developers.openai.com/api/docs/guides/production-best-practices)). Anthropic lets you scope an API key to a single Console [workspace](https://platform.claude.com/docs/en/manage-claude/workspaces). Vercel AI Gateway keys can carry a budget and an expiry, which works well for a contractor key with a fixed end date ([Vercel budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets)).
 
-Per-person keys solve offboarding for humans. A production service should not run on a person's key, because removing that person then stops the service. The working split is personal keys for personal sandboxes and a project key for each deployed workload.
+Per-person keys make offboarding easy. A production service shouldn't run on a person's key, though, because removing that person stops the service. Use personal keys for personal sandboxes and a project key for each deployed workload.
 
-## The issuance pattern
+## How to issue keys
 
 1. **One project per workload and environment.** `support-bot-prod` and `support-bot-staging` are separate projects with separate keys.
 2. One key per project for services. People who experiment get their own sandbox project.
@@ -58,7 +58,7 @@ Per-person keys solve offboarding for humans. A production service should not ru
 
 ATP Token has a four-level tree: organization, workspace, project and key ([set up your organization](https://atptoken.ai/docs/console-setup)). A key belongs to exactly one project and inherits that project's allowed models and credit balance. Model access is set per project, never per key, so two keys in the same project can always call the same models.
 
-The Create key wizard asks for a name, the workspace and project, and optionally some starting credits. Keys start with `atp-`, are 92 characters long, and the full secret is displayed once; afterwards only the prefix is visible ([managing API keys](https://atptoken.ai/docs/console-keys)). The API keys page lists every key in the organization across all workspaces and projects, searchable by name or prefix. A revoked key stops working immediately and stays in the roster for audit.
+The Create key wizard asks for a name, the workspace and project, and optionally some starting credits. Keys start with `atp-`, are 92 characters long, and the full secret is displayed once; after that, only the prefix is visible ([managing API keys](https://atptoken.ai/docs/console-keys)). The API keys page lists every key in the organization across all workspaces and projects, searchable by name or prefix. A revoked key stops working immediately and stays in the roster for audit.
 
 For attribution, the Usage page shows credits and tokens by model and by key, and request logs record each call with its model, status, token counts and request ID ([usage and logs](https://atptoken.ai/docs/monitoring)). Request logs are kept for 7 days, so review a suspect key soon after an incident. The gateway strips your `atp-` key before forwarding a request, so upstream providers never see it ([how it works](https://atptoken.ai/docs/how-it-works)).
 
@@ -76,15 +76,15 @@ Who can do what is set by role: an Admin manages members, resources, keys and cr
 | Day 28 | Revoke the shared key. | Revoked, with a note on why and when |
 | Day 30 | Write the leak procedure: revoke, issue a new key in the same project, redeploy, review that key's usage. | The procedure is in the on-call runbook |
 
-The runbook pairs well with a budget per project, so a leaked or looping key also hits a cap. See [AI API spending limits compared](https://atptoken.ai/blog/ai-spending-caps-that-work).
+Give each project a budget as well, so a leaked or looping key also hits a cap. See [AI API spending limits compared](https://atptoken.ai/blog/ai-spending-caps-that-work).
 
-[Quickstart: create a project key](https://atptoken.ai/docs/quickstart)
+The [quickstart](https://atptoken.ai/docs/quickstart) shows how to create a project key and send a first request with it.
 
 ## Related reading
 
-- [Model catalog vs access control](https://atptoken.ai/blog/model-catalog-vs-access-control)
+- [Why a model in the catalog can still return 403](https://atptoken.ai/blog/model-catalog-vs-access-control)
 - [AI API spending limits compared](https://atptoken.ai/blog/ai-spending-caps-that-work)
-- [Enterprise AI governance checklist](https://atptoken.ai/blog/ai-governance-checklist)
+- [AI governance checklist](https://atptoken.ai/blog/ai-governance-checklist)
 
 ## FAQ
 
@@ -94,11 +94,11 @@ It is the set of rules for who gets an API key, what each key can reach, where i
 
 ### Should every developer have their own OpenAI API key?
 
-OpenAI's Help Center recommends a unique API key for each team member. Use personal keys for personal sandboxes, and give production services their own project key so a developer leaving does not take a live service down.
+Yes. OpenAI's Help Center recommends a unique API key for each team member. Use personal keys for personal sandboxes, and give production services their own project key so a live service doesn't go down when a developer leaves.
 
 ### What should I do if an LLM API key leaks?
 
-Revoke it first, then issue a new key in the same project, redeploy the service that used it, and review that key's usage for traffic you did not send. With one key per project, only that one service is affected.
+Revoke it first, then issue a new key in the same project, redeploy the service that used it, and review that key's usage for traffic you didn't send. With one key per project, only that one service is affected.
 
 ### Can one ATP Token key access more than one project?
 

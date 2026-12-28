@@ -1,17 +1,17 @@
-# Claude Code cost for teams: what a developer costs per day and 10 controls (2026)
+# Claude Code cost for teams: about $13 per developer per active day, and how to cap it
 
 > Source: https://atptoken.ai/blog/coding-agents-cost-control-checklist/
-> Published: 2026-08-14 · By: hung-chien (Technical Partnerships Manager)
+> Published: 2026-08-14 · By: Hung Chien (Technical Partnerships Manager)
 
-Claude Code cost averages about $13 per developer per active day. A 25-developer budget worked out, plus 10 controls that keep agent spend inside a ceiling.
+Anthropic puts the average at about $13 per developer per active day, so a team of 25 spends roughly $6,500 a month, and $7,800 if five of them use twice as much. Ten controls to cap it.
 
 ## TL;DR
 
 - Anthropic puts average Claude Code cost at about $13 per developer per active day and $150–250 per month, with 90% of users under $30 per active day.
 - A 25-developer team at 20 active days is a $6,500 monthly baseline; five heavy users at 2× push it to $7,800.
-- Ten controls keep it there: a separate project, per-developer keys, an allocation ceiling, a Sonnet-only allowlist, a pinned model, session habits, headless budgets, opt-in agent teams, weekly log review, and revocation on offboarding.
+- Ten controls keep spend within budget: a separate project, per-developer keys, a spending cap, a Sonnet-only allowlist, a pinned model, session habits, headless budgets, opt-in agent teams, weekly log review, and revocation on offboarding.
 
-Claude Code cost for a team is the per-token bill for every request the CLI sends while developers work, and Anthropic's published average is about $13 per developer per active day. This guide turns that number into a monthly budget for a 25-person team, shows what a heavy-user tail adds, and lists ten controls with the exact settings behind each one.
+Claude Code costs about $13 per developer per active day on average, according to Anthropic. For a team of 25 billed by token, that is about $6,500 a month, and a few heavy users push it higher.
 
 | Question | Short answer |
 |---|---|
@@ -19,7 +19,7 @@ Claude Code cost for a team is the per-token bill for every request the CLI send
 | Typical upper bound | Below $30 per active day for 90% of users |
 | 25 developers, 20 active days | $6,500 per month baseline |
 | Same team with five heavy users at 2× | $7,800 per month |
-| Biggest avoidable drivers | Uncleared long sessions, Opus as default, agent teams |
+| Biggest avoidable costs | Uncleared long sessions, Opus as default, agent teams |
 
 ## How Claude Code is billed
 
@@ -27,17 +27,17 @@ As of October 2026, Anthropic's [Claude Code costs page](https://code.claude.com
 
 How that cost reaches you depends on how developers sign in. Pro, Max and Ultra subscribers have usage included in the subscription. On Team plans, each member draws from a per-seat allowance that resets on a rolling five-hour window and a weekly window, shared with Claude chat; members can continue past it only if an admin turns on usage credits. Claude Enterprise lists a seat price plus usage at API rates. Through the Claude Console, a cloud provider, or a gateway such as ATP Token, Claude Code is billed per token to the organization.
 
-This article is about the per-token case, where nothing stops a session except a ceiling you set yourself.
+The figures below assume per-token billing, where nothing stops a session except a limit you set yourself.
 
-## Claude Code cost for a 25-developer team, worked out
+## Claude Code cost for a 25-developer team: a worked example
 
-Take 25 developers who each use Claude Code on 20 working days a month, at Anthropic's $13 average:
+Take 25 developers who each use Claude Code on 20 workdays a month, at Anthropic's $13 average:
 
 25 developers × 20 active days × $13 = **$6,500 per month**
 
-That is $260 per developer, slightly above Anthropic's $150–250 monthly band, because 20 active days assumes everyone uses it every working day.
+That is $260 per developer, slightly above Anthropic's $150–250 monthly range, because 20 active days assumes everyone uses it every workday.
 
-Averages hide the tail. Suppose five developers run long sessions or parallel instances and land at 2× the average ($26 per active day):
+An average hides the heavy users. Suppose five developers run long sessions or parallel instances and land at 2× the average ($26 per active day):
 
 | Scenario | Arithmetic | Monthly cost | ATP credits |
 |---|---|---|---|
@@ -45,25 +45,25 @@ Averages hide the tail. Suppose five developers run long sessions or parallel in
 | Five heavy users at 2× | (20 × 20 × $13) + (5 × 20 × $26) = $5,200 + $2,600 | $7,800 | 780,000 |
 | Plus one agent-team week | $7,800 + 5 days × ($91 − $13) | $8,190 | 819,000 |
 
-The last row assumes one average developer runs an agent team for five days. Anthropic says agent teams use "approximately 7x more tokens than standard sessions" when teammates run in plan mode, so 7 × $13 = $91 a day instead of $13. ATP Token bills in credits, where 1 credit = USD 0.01.
+The last row assumes one average developer runs an agent team for five days. Anthropic says agent teams use "approximately 7x more tokens than standard sessions" when teammates run in plan mode, so 7 × $13 = $91 a day instead of $13. ATP Token bills in credits, where 1 credit = $0.01.
 
 ## 10 controls for Claude Code spend
 
 ### 1. Give coding agents their own project
 
-Create a project only for Claude Code (and other coding agents), separate from the project your production services use. Every key in a project spends from that project's balance, so an agent that loops all night cannot drain the budget a customer-facing service depends on. The pattern is described in [one project, one key](https://atptoken.ai/blog/one-project-one-key).
+Create a project only for Claude Code (and other coding agents), separate from the project your production services use. Every key in a project spends from that project's balance, so an agent that loops all night can't drain the budget a customer-facing service depends on. The pattern is described in [one project, one key](https://atptoken.ai/blog/one-project-one-key).
 
 ### 2. Issue one key per developer inside it
 
 Keys belong to exactly one project and inherit its allowed models and balance. With one key per person, the Usage page shows credits and tokens by key, which is per-developer spend without extra tooling. Keys start with `atp-` and the secret is shown once ([managing API keys](https://atptoken.ai/docs/console-keys)).
 
-### 3. Treat the allocation as the monthly ceiling
+### 3. Treat the allocation as the monthly cap
 
-Allocate the heavy-tail figure from the table, 780,000 credits, to the project. A project can only spend what it was allocated; once the balance is gone, requests return `402` until an admin allocates more. If you turn on project auto top-up, set its monthly cap too, or the ceiling stops being one. Setup steps are in [team with budget caps](https://atptoken.ai/docs/cb-budget-caps).
+Allocate the figure that includes heavy users, 780,000 credits, to the project. The project spends from that allocation; once the balance is gone, requests return `402` until an admin allocates more. If you turn on project auto top-up, set its monthly cap too, or it will keep adding credits past that amount. Setup steps are in [team with budget caps](https://atptoken.ai/docs/cb-budget-caps).
 
 ### 4. Allowlist claude-sonnet-4-6; put Opus in a separate project
 
-Enable only [claude-sonnet-4-6](https://atptoken.ai/models/claude-sonnet-4-6/) on the main coding project. On ATP it is priced at $3 input and $15 output per million tokens; [claude-opus-4-8](https://atptoken.ai/models/claude-opus-4-8/) is $5 and $25, so every token costs about 1.67× more. If someone switches to a model the project does not allow, the gateway rejects the call with `403` before it reaches any provider. Developers who need Opus for architecture work get a second project with a small allocation, such as 50,000 credits.
+Enable only [claude-sonnet-4-6](https://atptoken.ai/models/claude-sonnet-4-6/) on the main coding project. On ATP it is priced at $3 input and $15 output per million tokens; [claude-opus-4-8](https://atptoken.ai/models/claude-opus-4-8/) is $5 and $25, so every token costs about 1.67× as much. If someone switches to a model the project doesn't allow, the gateway rejects the call with `403` before it reaches any provider. Developers who need Opus for architecture work get a second project with a small allocation, such as 50,000 credits.
 
 ### 5. Pin ANTHROPIC_MODEL
 
@@ -75,7 +75,7 @@ The Session block of `/usage` shows token usage and a dollar estimate that Claud
 
 - Run `/clear` when switching to unrelated work. Stale context is re-sent with every message, and `/clear` costs nothing.
 - Lower the effort level with `/effort` for simple tasks. Thinking tokens are billed as output tokens.
-- Keep `CLAUDE.md` short and move specialised instructions into skills that load on demand.
+- Keep `CLAUDE.md` short and move specialized instructions into skills that load on demand.
 
 ### 7. Cap headless runs with --max-budget-usd and --max-turns
 
@@ -85,15 +85,15 @@ For CI jobs and scripts, Claude Code's [CLI reference](https://code.claude.com/d
 claude -p --max-budget-usd 5.00 --max-turns 30 "fix the failing tests in src/auth"
 ```
 
-This is a per-run stop on the client side. The project allocation remains the server-side ceiling for the job that retried a flaky test all night.
+This is a per-run stop on the client side. The project allocation still limits spend on the server side, for example when a job retries a flaky test all night.
 
 ### 8. Keep agent teams opt-in
 
-Agent teams are disabled by default and switched on with `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. At roughly 7× the tokens of a standard session in plan mode, one developer running an agent team spends about what seven developers spend in standard sessions. Allow it in a separate project with its own allocation, and ask teams to use Sonnet for teammates and shut them down when the task is done.
+Agent teams are disabled by default and switched on with `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. At roughly 7× the tokens of a standard session in plan mode, one developer running an agent team spends about what seven developers spend in standard sessions. Allow it in a separate project with its own allocation, and ask developers to use Sonnet for the teammates and shut them down when the task is done.
 
 ### 9. Review spend weekly from request logs
 
-Every Monday, open the Usage page sorted by key and by model, then check Request logs for the same week. Each row shows time, scope, model, status, request ID, and input/output tokens. Request-log retention is 7 days, so a weekly review is the longest gap that still sees every request; to keep history, pull the rows with the [request logs endpoint](https://atptoken.ai/docs/console-api-logs). Look for keys above 2× the team median, models outside the plan, and runs of `4xx` or `5xx` statuses.
+Every Monday, open the Usage page sorted by key and by model, then check Request logs for the same week. Each row shows time, scope, model, status, request ID, and input/output tokens. Request-log retention is 7 days, so a week is the longest you can wait and still see every request; to keep history, pull the rows with the [request logs endpoint](https://atptoken.ai/docs/console-api-logs). Look for keys above 2× the team median, models nobody planned to use, and runs of `4xx` or `5xx` statuses.
 
 ### 10. Revoke keys on offboarding
 
@@ -113,7 +113,7 @@ Create one key per person from the project and send each secret through your pas
 
 ### Step 3: Point Claude Code at the gateway
 
-The base URL has no `/v1`, because Claude Code appends `/v1/messages` itself. Clear `ANTHROPIC_API_KEY` so it does not take precedence.
+The base URL has no `/v1`, because Claude Code appends `/v1/messages` itself. Clear `ANTHROPIC_API_KEY` so it doesn't take precedence.
 
 ```
 export ANTHROPIC_BASE_URL="https://api.atptoken.ai"
@@ -131,8 +131,8 @@ Run one prompt, then open the console. The call appears under Request logs and t
 
 ## Related reading
 
-- [What is the agent tax? AI agent cost, worked out step by step](https://atptoken.ai/blog/what-is-the-agent-tax)
-- [AI spending caps that work](https://atptoken.ai/blog/ai-spending-caps-that-work)
+- [What is the agent tax?](https://atptoken.ai/blog/what-is-the-agent-tax)
+- [AI API spending limits compared](https://atptoken.ai/blog/ai-spending-caps-that-work)
 - [One project, one key](https://atptoken.ai/blog/one-project-one-key)
 
 ## FAQ
@@ -143,7 +143,7 @@ Anthropic reports an average of around $13 per developer per active day and $150
 
 ### Is Claude Code billed by subscription or by API usage?
 
-Both exist. Pro, Max and Ultra subscribers have usage included, and Team members draw from a per-seat allowance that resets on a rolling five-hour window and a weekly window; Claude Enterprise lists a seat price plus usage at API rates. Through the Claude Console, a cloud provider, or a gateway, Claude Code is billed per token.
+Either, depending on how you sign in. Pro, Max and Ultra subscribers have usage included, and Team members draw from a per-seat allowance that resets on a rolling five-hour window and a weekly window; Claude Enterprise lists a seat price plus usage at API rates. Through the Claude Console, a cloud provider, or a gateway, Claude Code is billed per token.
 
 ### How do I set a spending limit for Claude Code?
 
@@ -151,7 +151,7 @@ Put Claude Code traffic in its own project and allocate a fixed number of credit
 
 ### Can I use an API key with Claude Code instead of a subscription?
 
-Yes. Set ANTHROPIC_BASE_URL to the gateway, put the project key in ANTHROPIC_AUTH_TOKEN, set ANTHROPIC_API_KEY to an empty string so it does not take precedence, and pin ANTHROPIC_MODEL to a model the project allows.
+Yes. Set ANTHROPIC_BASE_URL to the gateway, put the project key in ANTHROPIC_AUTH_TOKEN, set ANTHROPIC_API_KEY to an empty string so it doesn't take precedence, and pin ANTHROPIC_MODEL to a model the project allows.
 
 ### Why is my Claude Code bill higher than expected?
 

@@ -6,7 +6,7 @@
 
 ## Request
 
-Set `stream: true` on [/v1/messages](https://atptoken.ai/docs/messages/). It is already the default on this endpoint (unlike Anthropic's own API), but send it explicitly so the behaviour never depends on a default.
+Set `stream: true` on [/v1/messages](https://atptoken.ai/docs/messages.md). If you leave it out, you get one JSON object.
 
 ```curl
 curl -N https://api.atptoken.ai/v1/messages \
@@ -54,7 +54,7 @@ console.log("\n", final.usage);
 
 ## Event sequence
 
-```
+```text
 event: message_start
 data: {"type":"message_start","message":{...}}
 
@@ -75,14 +75,14 @@ event: message_stop
 data: {"type":"message_stop"}
 ```
 
-`ping` events can arrive anywhere in the stream (usually right after `message_start` and after `content_block_start`). They carry no data — skip them.
+`ping` events can arrive anywhere in the stream (usually right after `message_start` and after `content_block_start`). They carry no data, so skip them.
 
 ### Events
 
 | Event | When | What to read |
 | --- | --- | --- |
 | `message_start` | once, first | `message.id`, `message.model`. Usage here is **not final**. |
-| `ping` | any time | nothing — ignore it |
+| `ping` | any time | nothing; ignore it |
 | `content_block_start` | once per content block | `index`, `content_block.type` (`text` or `tool_use`); for tools also the tool id and name |
 | `content_block_delta` | many per block | `delta.text` (`text_delta`) or `delta.partial_json` (`input_json_delta`) |
 | `content_block_stop` | once per block | the block at `index` is complete |
@@ -93,7 +93,7 @@ data: {"type":"message_stop"}
 
 A complete response from `claude-haiku-4-5`:
 
-```
+```text
 event: message_start
 data: {"message":{"id":"01M3F85T5YV4BEGMA014TVTC9E","type":"message","usage":{"input_tokens":32,"cache_read_input_tokens":0,"cache_creation_input_tokens":0,"cache_creation":{"ephemeral_1h_input_tokens":0,"ephemeral_5m_input_tokens":0},"output_tokens":1},"role":"assistant","content":[],"model":"claude-haiku-4-5-20251001","stop_sequence":null,"stop_reason":null},"type":"message_start"}
 
@@ -124,13 +124,13 @@ data: {"type":"message_stop"}
 
 ## Read usage from message_delta
 
-Always take token counts from `message_delta`, not `message_start`. The usage in `message_start` is not final; `message_delta` carries the final `input_tokens` and `output_tokens`.
+Always take token counts from `message_delta`, not `message_start`. The usage in `message_start` is not final; `message_delta` carries the final `input_tokens` and `output_tokens`. Cached input is counted separately; see [Prompt caching](https://atptoken.ai/docs/messages.md#prompt-caching).
 
 ## Tool use
 
 When the model calls a tool, the block starts as `tool_use` with an empty `input`, and the arguments arrive as JSON fragments in `input_json_delta` events. Concatenate every `partial_json` for that `index` and parse the result once at `content_block_stop`. The first fragment can be an empty string.
 
-```
+```text
 event: ping
 data: {"type":"ping"}
 
@@ -159,7 +159,7 @@ event: message_delta
 data: {"type":"message_delta","usage":{"input_tokens":672,"cache_read_input_tokens":0,"cache_creation_input_tokens":0,"output_tokens":39},"delta":{"stop_sequence":null,"stop_reason":"tool_use"}}
 ```
 
-Treat the tool call `id` (for example `toolu_…`) as opaque. Send it back unchanged as `tool_use_id` in your `tool_result`.
+Treat the tool call `id` (for example `toolu_…`) as opaque. Send it back unchanged as `tool_use_id` in your `tool_result`. For the full two-request loop, see [Tool calls](https://atptoken.ai/docs/messages.md#tool-calls).
 
 ## Stop reasons
 
@@ -181,11 +181,11 @@ Errors found before streaming starts come back as a normal JSON response with an
 - 422 — the model is not served on /v1/messages. The message names the endpoint that serves it.
 - 429 — rate limited, or no capacity for this model right now. Follow `Retry-After`.
 
-If the connection closes before `message_stop`, treat the response as incomplete. See [Error codes](https://atptoken.ai/docs/errors/) for retry guidance.
+If the connection closes before `message_stop`, treat the response as incomplete. See [Error codes](https://atptoken.ai/docs/errors.md) for retry guidance.
 
 ## Next steps
 
-- [/v1/messages](https://atptoken.ai/docs/messages/) — request fields for the endpoint that produces this stream
-- [OpenAI SSE](https://atptoken.ai/docs/sse-openai/) — the chunk format on /v1/chat/completions
-- [Gemini SSE](https://atptoken.ai/docs/sse-gemini/) — the chunk format on :streamGenerateContent
-- [Error codes](https://atptoken.ai/docs/errors/) — what to check first for each status code
+- [/v1/messages](https://atptoken.ai/docs/messages.md) — request fields for the endpoint that produces this stream
+- [OpenAI SSE](https://atptoken.ai/docs/sse-openai.md) — the chunk format on /v1/chat/completions
+- [Gemini SSE](https://atptoken.ai/docs/sse-gemini.md) — the chunk format on :streamGenerateContent
+- [Error codes](https://atptoken.ai/docs/errors.md) — what to check first for each status code

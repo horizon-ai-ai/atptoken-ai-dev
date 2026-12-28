@@ -1,48 +1,82 @@
-# 在 ATP 上跑 Claude Code
+# 在 ATP 上运行 Claude Code
 
 > Source: https://atptoken.ai/zh-cn/docs/cb-claude-code/
 
-把 Claude Code 指向 Gateway，用一把项目（project）密钥驱动任一允许的模型——不用改 code，只设环境变数。
+只要设置几个环境变量，Claude Code 就会改走 Gateway，用一把项目（project）密钥调用项目已启用的模型，不用改代码。
 
-## 1. 建立项目 API 密钥
+## 1. 创建项目 API 密钥
 
-登录 atptoken.ai，依序建立（或选择）组织、工作区、项目——三层都要先有，才看得到建立密钥的地方——再从该项目建立 API 密钥。一把密钥只绑一个项目：它继承那个项目的允许模型与点数余额。完整密钥只显示一次，记得复制。见 [管理 API 密钥](https://atptoken.ai/zh-cn/docs/console-keys/)。
+登录 atptoken.ai，依次创建（或选择）组织、工作区和项目。三层都有了，才能在项目里创建 API 密钥。一把密钥只属于一个项目，沿用该项目的可用模型和点数余额。完整密钥只显示一次，请及时复制。见[管理 API 密钥](https://atptoken.ai/zh-cn/docs/console-keys.md)。
 
-## 2. 把 Claude Code 指向 Gateway
+## 2. 把 Claude Code 接入 Gateway
 
-设定 base URL（不用加 `/v1`——Claude Code 会自己补上 `/v1/messages`）、把密钥当 auth token 送出，并清掉 `ANTHROPIC_API_KEY` 以免它盖过去。
+设置 base URL（不用加 `/v1`，Claude Code 会自己补上 `/v1/messages`），把密钥作为 auth token 发送，并清空 `ANTHROPIC_API_KEY`，避免它覆盖这个设置。
 
-```
+macOS 和 Linux 用第一个标签页，Windows 用第二个。这样设置，关掉终端就会失效。
+
+```bash
 export ANTHROPIC_BASE_URL="https://api.atptoken.ai"
 export ANTHROPIC_AUTH_TOKEN="atp-..."
 export ANTHROPIC_API_KEY=""
-export ANTHROPIC_MODEL="claude-sonnet-4-6"   # a model from GET /v1/project/models
+export ANTHROPIC_MODEL="claude-sonnet-4-6"
 claude
 ```
 
-偏好设定档？把相同的值写进 `~/.claude/settings.json` 的 `env` 区块。
-
-## 3. 挑一个允许的模型
-
-`ANTHROPIC_MODEL` 必须是该密钥所属项目已启用、且在 `/v1/messages` 服务的模型。不要去 `GET /v1/models` 找：那是 OpenAI 的清单，多数 `claude-*` 不在上面。用同一把密钥打 `GET /v1/project/models`，拿项目的完整清单。
-
+```PowerShell
+$env:ANTHROPIC_BASE_URL = "https://api.atptoken.ai"
+$env:ANTHROPIC_AUTH_TOKEN = "atp-..."
+$env:ANTHROPIC_API_KEY = ""
+$env:ANTHROPIC_MODEL = "claude-sonnet-4-6"
+claude
 ```
+
+想长期保留，就写进 `~/.claude/settings.json`（Windows 是 `%USERPROFILE%\.claude\settings.json`）：
+
+```json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.atptoken.ai",
+    "ANTHROPIC_AUTH_TOKEN": "atp-...",
+    "ANTHROPIC_API_KEY": ""
+  },
+  "model": "claude-sonnet-4-6"
+}
+```
+
+要写在用户目录的这个文件里，不要写进项目里的 `.claude/settings.json`：那个文件通常会提交到 git，密钥也会一起泄露。
+
+## 3. 选一个已启用的模型
+
+`ANTHROPIC_MODEL` 必须是密钥所属项目已启用、且支持 `/v1/messages` 的模型。不要从 `GET /v1/models` 里找：那是 OpenAI 格式的清单，里面没有 `claude-*`。用同一把密钥请求 `GET /v1/project/models`，获取项目的完整清单。
+
+```bash
 curl https://api.atptoken.ai/v1/project/models \
   -H "Authorization: Bearer $ANTHROPIC_AUTH_TOKEN"
 ```
 
-项目没开权限的模型会回 `403`（不收费）；在别的入口服务的模型会回 `422`，消息会指名那个入口。见 [模型查询](https://atptoken.ai/zh-cn/docs/models/)。
+项目没有启用的模型返回 `403`（不收费）；要用别的端点的模型返回 `422`，报错信息会给出正确的端点。见[查询 API 密钥能用哪些模型](https://atptoken.ai/zh-cn/docs/models.md)。
 
 ## 4. 验证
 
-在 Claude Code 跑一段 prompt，再打开控制台：该次呼叫会出现在请求记录，花掉的点数会显示在用量页。见 [用量与记录](https://atptoken.ai/zh-cn/docs/monitoring/)。
+1. 在 Claude Code 里输入 `/status`。base URL 应该是 `https://api.atptoken.ai`，auth token 应该来自 `ANTHROPIC_AUTH_TOKEN`。
+2. 发送一条简短的提示词。
+3. 打开控制台。这次调用会出现在请求记录里，消耗的点数显示在用量页。见[用量与记录](https://atptoken.ai/zh-cn/docs/monitoring.md)。
+
+## 故障排查
+
+- **`/status` 里没有 base URL**：Claude Code 没有读到设置。先退出，再从设好环境变量的那个终端重新启动，或检查 `settings.json`。这个文件 `env` 里的值，会覆盖终端里设置的值。
+- **`401`**：密钥没带、写错或已撤销。检查 `ANTHROPIC_AUTH_TOKEN`，并确认 `ANTHROPIC_API_KEY` 为空。
+- **`403`，内容是 JSON**：项目没有启用这个模型。从第 3 步的清单里选一个，或到控制台的“资源”启用。
+- **`403`，内容是 HTML 页面**：base URL 写错了，或公司网络拦截了请求。base URL 要完整写成 `https://api.atptoken.ai`。
+- **`404`**：base URL 结尾多了 `/v1`，请求发到了 `/v1/v1/messages`。去掉 `/v1`。
+- **`422`**：这个模型要用别的端点。改选 `claude-*` 模型。
 
 > **Codex 也一样**
 >
-> 同样的做法适用于 Codex 与其他会说 OpenAI 或 Anthropic wire format 的智能体——Codex 设定见 [编程智能体](https://atptoken.ai/zh-cn/docs/agents/)。
+> 同样的做法也适用于 Codex，以及其他支持 OpenAI 或 Anthropic API 格式的智能体。Codex 的设置见[把编程智能体接入 ATP](https://atptoken.ai/zh-cn/docs/agents.md)。
 
 ## 下一步
 
-- [编程智能体](https://atptoken.ai/zh-cn/docs/agents/) — 在同一个 Gateway 上接 Codex、Cline 与其他智能体。
-- [模型查询](https://atptoken.ai/zh-cn/docs/models/) — 列出可以设成 `ANTHROPIC_MODEL` 的模型 ID。
-- [用量与记录](https://atptoken.ai/zh-cn/docs/monitoring/) — 找到每一次 Claude Code 呼叫与它花掉的点数。
+- [把编程智能体接入 ATP](https://atptoken.ai/zh-cn/docs/agents.md) — 把 Codex、Cline 和其他智能体接入同一个 Gateway。
+- [查询 API 密钥能用哪些模型](https://atptoken.ai/zh-cn/docs/models.md) — 列出可以设成 `ANTHROPIC_MODEL` 的模型 ID。
+- [用量与记录](https://atptoken.ai/zh-cn/docs/monitoring.md) — 查看每次 Claude Code 调用及其消耗的点数。

@@ -1,23 +1,23 @@
-# What is the agent tax? AI agent cost, worked out step by step (2026)
+# What is the agent tax? Why AI agents pay for their context at every step
 
 > Source: https://atptoken.ai/blog/what-is-the-agent-tax/
-> Published: 2026-07-31 · By: hung-chien (Technical Partnerships Manager)
+> Published: 2026-07-31 · By: Hung Chien (Technical Partnerships Manager)
 
-AI agent cost grows with every step because the whole context is resent. A 20-step agent priced line by line, and five levers that cut the agent tax.
+An AI agent resends its whole context on every step. A 20-step task costs about $1.77 on claude-sonnet-4-6 against $0.03 for one chat turn. Summarizing tool output roughly halves it.
 
 ## TL;DR
 
 - The agent tax is the extra token cost of finishing one job in many model calls, because each call resends the growing context.
 - A 20-step agent with an 8,000-token base and 2,000 tokens of growth per step reads 540,000 input tokens: about $1.77 per task on claude-sonnet-4-6 versus $0.03 for a single chat turn.
-- Summarising tool output cuts that cost roughly in half, and per-project allocations cap it. Measure cost per completed task by joining your own task IDs to request IDs.
+- Summarizing tool output cuts that cost roughly in half, and per-project allocations cap it. Measure cost per completed task by joining your own task IDs to request IDs.
 
-The agent tax is the extra token cost an AI agent pays because it resends its whole, growing context on every step it takes to finish one job. A single chat turn pays for the context once; a 20-step agent pays for it 20 times, each time a little larger. Below, one agent task is priced line by line at ATP prices, followed by the five levers that change the result most.
+The agent tax is the extra token cost an AI agent pays because it resends its whole, growing context on every step it takes to finish one job. A single chat turn pays for the context once; a 20-step agent pays for it 20 times, each time a little larger. On claude-sonnet-4-6 at ATP prices, that adds up like this:
 
 | Run shape | Input tokens | Output tokens | Cost on claude-sonnet-4-6 |
 |---|---|---|---|
 | Single chat turn | 8,000 | 500 | $0.03 |
 | 20-step agent | 540,000 | 10,000 | $1.77 |
-| 20-step agent, tool output summarised | 255,000 | 10,000 | $0.92 |
+| 20-step agent, tool output summarized | 255,000 | 10,000 | $0.92 |
 
 ## How AI agent cost adds up: a 20-step example
 
@@ -39,17 +39,17 @@ Priced at ATP prices per million tokens, as of October 2026:
 | [gemini-3-5-flash](https://atptoken.ai/models/gemini-3-5-flash/) ($1.5 / $9) | 0.54 × $1.5 = $0.81 | 0.01 × $9 = $0.09 | $0.90 | $9,000 |
 | [deepseek-v4-flash](https://atptoken.ai/models/deepseek-v4-flash/) ($0.2 / $0.4) | 0.54 × $0.2 = $0.108 | 0.01 × $0.4 = $0.004 | $0.112 | $1,120 |
 
-The same base context answered in one turn costs 8,000 × $3/M + 500 × $15/M = $0.024 + $0.0075 = $0.0315 on claude-sonnet-4-6. The agent task costs about 56 times as much. That multiple is the agent tax: the rate card did not change, the number of tokens did.
+The same base context answered in one turn costs 8,000 × $3/M + 500 × $15/M = $0.024 + $0.0075 = $0.0315 on claude-sonnet-4-6. The agent task costs about 56 times as much. That multiple is the agent tax: the price per token didn't change, but the number of tokens did.
 
 Anthropic publishes one real-world data point: in Claude Code, agent teams use "approximately 7x more tokens than standard sessions" when teammates run in plan mode, because each teammate keeps its own context window ([Claude Code costs](https://code.claude.com/docs/en/costs)).
 
-## Five levers that cut the agent tax
+## Five ways to cut the agent tax
 
 ### 1. Cap steps
 
 Input grows roughly with the square of the step count, so the late steps are the expensive ones. Set a hard maximum and return a clear failure when it is reached. If the same task fits in 12 steps, input drops to 12 × 8,000 + 2,000 × 66 = 228,000 tokens and the task costs $0.77 instead of $1.77.
 
-### 2. Summarise tool output before it enters the context
+### 2. Summarize tool output before it enters the context
 
 Replace raw file contents and full API responses with a short summary or the lines that matter. If growth per step falls from 2,000 to 500 tokens, input becomes 160,000 + 500 × 190 = 255,000 tokens: $0.765 + $0.15 = $0.92 per task, 48% less.
 
@@ -65,11 +65,11 @@ Test quality on your own tasks before switching; the [DeepSeek vs Claude compari
 
 ### 4. Use prompt caching where your provider supports it
 
-Most of an agent's input is a prefix it already sent one step earlier. In the 20-step example, 494,000 of the 540,000 input tokens are repeats, so where cache reads are billed below the base input rate, most of the input cost is in scope. The cache expires after its lifetime, so a step that waits on a slow tool can miss it. Check how your provider meters cached tokens before counting on this lever.
+Most of an agent's input is a prefix it already sent one step earlier. In the 20-step example, 494,000 of the 540,000 input tokens are repeats, so where cache reads are billed below the base input rate, most of the input cost can come down. Caches expire, so a step that waits on a slow tool can miss the cache. Check how your provider meters cached tokens before you count on the saving.
 
 ### 5. Give each agent its own budget
 
-Put each agent in its own project and allocate credits to it. A project can only spend what it was allocated, and requests return `402` once the balance is used up, so a stuck loop stops at the ceiling instead of at month-end. At 10,000 Sonnet tasks a month, the allocation is 1,770,000 credits (1 credit = USD 0.01). Setup: [team with budget caps](https://atptoken.ai/docs/cb-budget-caps).
+Put each agent in its own project and allocate credits to it. The project spends from those credits, and requests return `402` once they are used up, so a stuck loop stops there instead of running until the bill arrives. At 10,000 Sonnet tasks a month, the allocation is 1,770,000 credits (1 credit = $0.01). Setup: [team with budget caps](https://atptoken.ai/docs/cb-budget-caps).
 
 ## How to measure cost per completed task
 
@@ -85,19 +85,19 @@ Failed tasks belong in the numerator. An agent that succeeds 80% of the time at 
 
 Watch for one pattern in the logs: a `200` with empty content. On reasoning models this usually means `max_tokens` was too low for the thinking budget. ATP typically reports zero usage and deducts no credits for it, but an agent that retries without raising `max_tokens` will repeat the empty call ([errors](https://atptoken.ai/docs/errors)).
 
-[See how pricing works](https://atptoken.ai/pricing)
+To run the 20-step math for your own agent, use your real step count and your model's rates from the [model price list](https://atptoken.ai/models/?view=table).
 
 ## Related reading
 
-- [Claude Code cost for teams: what a developer costs per day and 10 controls](https://atptoken.ai/blog/coding-agents-cost-control-checklist)
-- [Why LLM costs explode after launch](https://atptoken.ai/blog/why-ai-bills-explode-after-go-live)
-- [How to read your AI bill](https://atptoken.ai/blog/how-to-read-your-ai-bill)
+- [Claude Code cost for teams](https://atptoken.ai/blog/coding-agents-cost-control-checklist)
+- [Why LLM costs jump after launch](https://atptoken.ai/blog/why-ai-bills-explode-after-go-live)
+- [How to calculate LLM token cost](https://atptoken.ai/blog/how-to-read-your-ai-bill)
 
 ## FAQ
 
 ### How much does an AI agent cost to run?
 
-It depends on steps and context growth more than on the per-token rate. A 20-step agent that starts at 8,000 tokens and adds 2,000 per step reads 540,000 input tokens and writes 10,000 output tokens, which is about $1.77 per task at $3/$15 per million tokens.
+About $1.77 per task for a 20-step agent at $3/$15 per million tokens. That agent starts at 8,000 tokens and adds 2,000 per step, so it reads 540,000 input tokens and writes 10,000 output tokens. The number of steps and the context growth matter more than the per-token rate.
 
 ### Why do AI agents cost more than chat completions?
 
@@ -109,7 +109,7 @@ Sum input tokens across steps as base × steps + growth × (0 + 1 + … + steps 
 
 ### How can I reduce AI agent token costs?
 
-Cap the number of steps, summarise tool output before it enters the context, run sub-steps on a lower-priced model, use prompt caching where your provider bills cache reads at a lower rate, and give each agent project its own credit allocation.
+Cap the number of steps, summarize tool output before it enters the context, run sub-steps on a lower-priced model, use prompt caching where your provider bills cache reads at a lower rate, and give each agent project its own credit allocation.
 
 ---
 

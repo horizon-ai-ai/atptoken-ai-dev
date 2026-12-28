@@ -2,9 +2,9 @@
 
 > Source: https://atptoken.ai/docs/sdk-google/
 
-Use the Google GenAI SDK (`google-genai`: `from google import genai` in Python, `@google/genai` in Node) unchanged. The older `google-generativeai` package is deprecated.
+The Google GenAI SDK works as is: `google-genai` in Python (`from google import genai`), `@google/genai` in Node. The older `google-generativeai` package is deprecated.
 
-Set the base URL to the Gateway with `apiVersion` `v1beta`, authenticate with `x-goog-api-key` (the SDK default), and call a model served on this entrypoint.
+Set the base URL to the Gateway with `apiVersion` `v1beta`, authenticate with `x-goog-api-key` (the SDK default), and call a model served in the Gemini format.
 
 ## Configure the client
 
@@ -15,9 +15,9 @@ Set the base URL to the Gateway with `apiVersion` `v1beta`, authenticate with `x
 | Auth | `x-goog-api-key: atp-…` (SDK default) |
 | Model | any id from GET /v1beta/models |
 
-`GET /v1beta/models` is Gemini's own list endpoint and shows only the models callable on `:generateContent` / `:streamGenerateContent`. `GET /v1/models` is OpenAI's list, not this one. For every model your project allows, on any entrypoint, call `GET /v1/project/models`. A model that isn't served here returns `422` naming the right entrypoint.
+`GET /v1beta/models` is Gemini's own list endpoint and shows only the models callable on `:generateContent` / `:streamGenerateContent`. `GET /v1/models` is OpenAI's list, not this one. For every model your project allows, in any format, call `GET /v1/project/models`. If you call a text model that isn't served here, you get a `422` that names the right endpoint.
 
-```
+```Python
 from google import genai
 
 client = genai.Client(
@@ -31,15 +31,40 @@ r = client.models.generate_content(
 print(r.text)
 ```
 
+```Node.js
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({
+  apiKey: "atp-...",
+  httpOptions: { baseUrl: "https://api.atptoken.ai", apiVersion: "v1beta" },
+});
+const r = await ai.models.generateContent({
+  model: "<model from GET /v1beta/models>",
+  contents: "hi",
+});
+console.log(r.text);
+```
+
 ## Supported routes
 
-The `generateContent` and `streamGenerateContent` routes work under both `/v1` and `/v1beta`. The model goes in the URL, not the body. There is no `stream` field: to stream, call `:streamGenerateContent`. Full endpoint reference: [/v1/models/{model}:generateContent](https://atptoken.ai/docs/gemini/).
+The `generateContent` and `streamGenerateContent` routes work under both `/v1` and `/v1beta`. The model goes in the URL, not the body. There is no `stream` field: to stream, call `:streamGenerateContent`. Full endpoint reference: [/v1/models/{model}:generateContent](https://atptoken.ai/docs/gemini.md).
 
-Files uploaded through the Gemini upload protocol (`/upload/v1beta/files`) can't be used by models on this entrypoint — referencing one returns an error. Send images and audio inline (`inlineData`) instead.
+Files uploaded through the Gemini upload protocol (`/upload/v1beta/files`) don't work with models in the Gemini format, and referencing one returns `404`. Send images, audio and documents inline (`inlineData`) instead.
+
+If you upload with this SDK for use on another endpoint, give the file a name. Without one, the upload returns `503`. See [Files](https://atptoken.ai/docs/files.md).
+
+```Python
+client.files.upload(
+    file="input.pdf",
+    config={"display_name": "input.pdf"},
+)
+```
+
+For tools, copy the complete two-request example in [Tool calls](https://atptoken.ai/docs/gemini.md#tool-calls).
 
 ## Next steps
 
-- [/v1/models/{model}:generateContent](https://atptoken.ai/docs/gemini/) — Parameters and response shape for this endpoint.
-- [List available models](https://atptoken.ai/docs/models/) — Get the model IDs to pass as `model`.
-- [Gemini SSE](https://atptoken.ai/docs/sse-gemini/) — What `:streamGenerateContent` sends back, chunk by chunk.
-- [Authentication](https://atptoken.ai/docs/auth/) — Where your key can go, including `x-goog-api-key`.
+- [/v1/models/{model}:generateContent](https://atptoken.ai/docs/gemini.md) — Parameters and response shape for this endpoint.
+- [Model discovery](https://atptoken.ai/docs/models.md) — Get the model IDs to pass as `model`.
+- [Gemini SSE](https://atptoken.ai/docs/sse-gemini.md) — What `:streamGenerateContent` sends back, chunk by chunk.
+- [Authentication](https://atptoken.ai/docs/auth.md) — Where your key can go, including `x-goog-api-key`.

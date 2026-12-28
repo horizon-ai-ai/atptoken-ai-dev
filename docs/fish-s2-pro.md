@@ -18,17 +18,18 @@
 
 ## Request
 
-```
+```bash
+KEY=$(uuidgen)  # one key per task; reuse it only to resend this request
 curl https://api.atptoken.ai/omni/media/v1/audio/generations/tasks \
   -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: tts-job-001" \
+  -H "Idempotency-Key: $KEY" \
   -d '{ "model": "fish-s2-pro", "text": "Hello from ATP Token.", "format": "mp3" }'
 # → 202 { "id": "aud_..." }
 ```
 
-Polling, the signed URL, errors and every other parameter are on [Speech generation (TTS)](https://atptoken.ai/docs/media-audio/).
+[Speech generation (TTS)](https://atptoken.ai/docs/media-audio.md) covers polling, the signed URL, errors, and every other parameter.
 
 ## Next steps
 
-- [Speech generation (TTS)](https://atptoken.ai/docs/media-audio/) — Create, poll, download and errors.
-- [Media models](https://atptoken.ai/docs/media/) — How all media surfaces compare.
+- [Speech generation (TTS)](https://atptoken.ai/docs/media-audio.md) — Create, poll, download, and errors.
+- [Media models](https://atptoken.ai/docs/media.md) — How image, video, and audio models compare.

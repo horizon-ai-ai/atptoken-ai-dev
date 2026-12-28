@@ -55,12 +55,13 @@ tell the entrypoint from the model name.
 use `google-genai` (`from google import genai`, `@google/genai`), not the
 deprecated `google-generativeai`.
 
-Always send `stream` explicitly: it defaults to `true` on `/v1/chat/completions`
-and `/v1/messages` (the opposite of the vendors' own APIs) and `false` on
-`/v1/responses`. Gemini has no `stream` field — use `:streamGenerateContent`.
+Leave `stream` out or send `false` for one JSON reply; send `true` for SSE. Gemini
+has no `stream` field — use `:streamGenerateContent`.
 
 The Anthropic row is the one people get wrong: that SDK appends `/v1/messages`
 itself, so including `/v1` in the base URL produces `/v1/v1/messages` and a 404.
+The opposite mistake, an OpenAI base URL without `/v1`, returns a `403` HTML page
+instead of JSON.
 
 ## Verify before you build
 
@@ -68,7 +69,7 @@ Run this first. It costs nothing and proves key, network, and auth in one shot:
 
 ```bash
 curl -s https://api.atptoken.ai/v1/project/models \
-  -H "Authorization: Bearer $ATP_KEY" | head -40
+  -H "Authorization: Bearer $ATP_API_KEY" | head -40
 ```
 
 You get the project's complete model list — chat, image, video, audio and
@@ -78,23 +79,24 @@ Each entry carries only its `id`: the list says *what* you may call, not *where*
 
 Do not use `GET /v1/models` as the model list. It is OpenAI's list endpoint and
 shows only the chat models served on `/v1/chat/completions` and `/v1/responses`:
-most `claude-*` models are not on it (they use `/v1/messages`, and Anthropic has
+`claude-*` models are not on it (they use `/v1/messages`, and Anthropic has
 no list endpoint), Gemini models are on `/v1beta/models`, and media and
-embedding models appear on neither. Not being on a list does not mean a model is
-unusable.
+embedding models are on neither. A model missing from those two lists may still be
+available. If it is not on `GET /v1/project/models` either, the project has not
+enabled it.
 
 If this returns `401 token_revoked` ("API key has been revoked or does not
 exist"), first check that the header was actually sent — sending no key at all
 returns the same error — then suspect the key. If a later create call returns
-`403`, the key is valid but that model is not on the project's allowlist (the
-request is not billed) — tell the human which model you need and let them enable
-it at `https://atptoken.ai/console/models`. If it returns `422`, you used the
+`403` with a JSON body, the key is valid but that model is not on the project's
+allowlist (the request is not billed) — tell the human which model you need and let them enable
+it under Resources at `https://atptoken.ai/console/workspaces`. If it returns `422`, you used the
 wrong entrypoint; the message names the right one.
 
 ## Then load the skill you actually need
 
 Read only what the task requires. Each of these is a complete, self-contained
-skill file:
+file:
 
 | Task | Load |
 |---|---|
@@ -105,6 +107,9 @@ skill file:
 | Image generation and editing | `https://atptoken.ai/skills/atptoken-image/SKILL.md` |
 | Video generation (async: create task, then poll; includes a Wan 3.0 prompt-writing guide) | `https://atptoken.ai/skills/atptoken-video/SKILL.md` |
 | Text to speech | `https://atptoken.ai/skills/atptoken-audio/SKILL.md` |
+| Embeddings | `https://atptoken.ai/docs/embeddings.md` |
+| Typed yes/no, choice or score decisions about a text | `https://atptoken.ai/docs/decision.md` |
+| Writing a detailed image or video prompt from an idea | `https://atptoken.ai/docs/prompt.md` |
 
 A machine-readable index of all of them, with their reference files, is at
 `https://atptoken.ai/skills/manifest.json`.
@@ -151,13 +156,14 @@ special handling), the maintained page is `https://atptoken.ai/docs/agents`.
   as a failure. The endpoints are
   `POST /omni/media/v1/images/generations/tasks` and
   `POST /omni/media/v1/contents/generations/tasks` — the bare
-  `/images/generations` path returns `404` (verified 2026-08-04).
+  `/images/generations` path returns `404`.
 - **Media endpoints cannot use `POST /v1/files` uploads.** The upload returns its
   id in **`id`** (not `gw_file_id`), but that id is not a media reference, and
   `GET /v1/files/{id}` returns the file's bytes, not a URL. Pass a public `https://`
   URL the provider can fetch without auth. Some video models also take an
   `asset://` URI from the asset API (not `seedance-2-0-fast`), and the image
-  endpoint also takes base64 data URIs.
+  endpoint also takes base64 data URIs. Video models that take `content[]` accept image
+  data URIs too; if one answers `invalid_parameters`, use a public URL.
 - **Image editing puts the input image in a different place per model family.**
   The `nano-banana-*-edit` models need a top-level `reference_assets` array of
   objects — `reference_assets: [{ "asset_type": "image", "url": "…" }]`;
@@ -174,8 +180,9 @@ special handling), the maintained page is `https://atptoken.ai/docs/agents`.
   several rows in the records — don't add them up.
 - **Every response carries `x-request-id`.** Quote it when reporting a problem;
   one you send yourself is not used.
-- **The domain serves only `/v1*` and `/omni/*`.** Anything else, such as `/api`,
-  returns `404`.
+- **An HTML page instead of JSON means a wrong URL.** Valid paths start with `/v1`,
+  `/v1beta`, `/omni`, `/typesafe` or `/upload`; anything else returns a `403` HTML
+  page.
 - **There is also an MCP server** — `atptoken-api-docs` at
   `https://mcp.atptoken.ai/mcp` — with the API guide, a live model check (needs
   the key) and a video-request checker.

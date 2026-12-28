@@ -13,11 +13,11 @@
 | Model id | `jev` |
 | Endpoint | `POST /typesafe/v1/systemone` |
 | Input | `state` (what to judge) and `questions` (keyed by your own ids) |
-| Billing | **input tokens only**; there is no output meter |
+| Billing | **input tokens only**; output isn't billed |
 
 ## Request
 
-```
+```bash
 curl https://api.atptoken.ai/typesafe/v1/systemone \
   -H "Authorization: Bearer $ATP_API_KEY" \
   -H "Content-Type: application/json" \
@@ -30,9 +30,9 @@ curl https://api.atptoken.ai/typesafe/v1/systemone \
   }'
 ```
 
-Question types, response fields and errors are on [/typesafe/v1/systemone](https://atptoken.ai/docs/decision/). The official client is the [TypeSafe SDK](https://atptoken.ai/docs/sdk-typesafe/).
+[/typesafe/v1/systemone](https://atptoken.ai/docs/decision.md) covers question types, response fields, and errors. The official client is the [TypeSafe SDK](https://atptoken.ai/docs/sdk-typesafe.md).
 
 ## Next steps
 
-- [/typesafe/v1/systemone](https://atptoken.ai/docs/decision/) — Request, response and errors.
-- [TypeSafe SDK](https://atptoken.ai/docs/sdk-typesafe/) — The official client.
+- [/typesafe/v1/systemone](https://atptoken.ai/docs/decision.md) — Request, response, and errors.
+- [TypeSafe SDK](https://atptoken.ai/docs/sdk-typesafe.md) — The official client.

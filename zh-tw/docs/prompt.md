@@ -4,11 +4,11 @@
 
 `POST /omni/media/v1/prompts/generations/tasks`
 
-提示詞生成把一小段場景或動作的描述，變成可以交給圖像或影片模型的提示詞。它是**非同步**的：先建立任務（回 `202` 與 `prm_…` 任務 ID），輪詢到狀態進入終態，再讀取 `generated_prompt`。結果只有文字，不會產生檔案。
+提示詞生成把一小段場景或動作的描述，變成可以交給圖像或影片模型的提示詞。它是**非同步**的：先建立任務（回 `202` 與 `prm_…` 任務 ID），輪詢到任務結束（進入終態），再讀取 `generated_prompt`。結果只有文字，不會產生檔案。
 
 - 專案餘額 ≤ 0 時，請求會被拒絕並回 `402 insufficient_quota`。
-- 文字就留在任務上，沒有簽章網址，也沒有下載期限。
-- 請求內容會照你送的樣子轉發給模型，只替換 `model`。
+- 產生的文字直接存在任務裡，沒有簽章 URL，也沒有下載期限。
+- 請求內容會原樣轉給模型，只替換 `model`。
 
 > **先確認這把金鑰能用哪些模型**
 >
@@ -16,7 +16,7 @@
 
 ## 建立任務
 
-```
+```bash
 curl https://api.atptoken.ai/omni/media/v1/prompts/generations/tasks \
   -H "Authorization: Bearer $ATP_API_KEY" \
   -H "Content-Type: application/json" \
@@ -35,7 +35,7 @@ curl https://api.atptoken.ai/omni/media/v1/prompts/generations/tasks \
 | input.payload.text | string · 必填 | 要描述的場景或動作。 |
 | input.payload.image | string | 首幀圖片網址，只有需要它的模型才填。必須是公開的 HTTPS 連結，本機檔案與需要登入的連結無法讀取。 |
 
-有些提示詞模型只讀 `text`，有些還要求 `image`。模型要求而你沒送的欄位，會以失敗任務回來，`error` 會指出欄位名稱。
+有些提示詞模型只讀 `text`，有些還要求 `image`。少送了模型要求的欄位，任務就會失敗，`error` 會指出是哪個欄位。
 
 ### 模型
 
@@ -46,7 +46,7 @@ curl https://api.atptoken.ai/omni/media/v1/prompts/generations/tasks \
 
 模型名稱以專案清單上顯示的為準。需要圖片的模型範例：
 
-```
+```bash
 curl https://api.atptoken.ai/omni/media/v1/prompts/generations/tasks \
   -H "Authorization: Bearer $ATP_API_KEY" \
   -H "Content-Type: application/json" \
@@ -59,13 +59,13 @@ curl https://api.atptoken.ai/omni/media/v1/prompts/generations/tasks \
   }'
 ```
 
-**冪等鍵：** 網路失敗後重試建立任務時，沿用同一個 `Idempotency-Key`；真正不同的任務用新的鍵。圖像、影片、語音與提示詞任務各用各的鍵。
+**冪等：** 網路失敗後重試建立任務時，沿用同一把 `Idempotency-Key`；真正不同的任務用新的 key。圖像、影片、語音與提示詞任務各用各的 key。
 
 ## 輪詢到終態
 
 每 2–5 秒輪詢一次。任務一建立就看得到：
 
-```
+```bash
 curl https://api.atptoken.ai/omni/media/v1/prompts/generations/tasks/prm_... \
   -H "Authorization: Bearer $ATP_API_KEY"
 # → { "id": "prm_...", "status": "succeeded",
@@ -149,23 +149,23 @@ console.log(r.generated_prompt ?? r.error);
 
 ## 計費
 
-提示詞任務每次呼叫收一筆固定金額，而且只在成功時收。失敗、逾時或取消的任務不收費，輪詢也不收費。價格見[定價](https://atptoken.ai/zh-tw/docs/pricing-model/)。
+提示詞任務每次呼叫收一筆固定金額，而且只在成功時收。失敗、逾時或取消的任務不收費，輪詢也不收費。費率請看[價格與計費方式](https://atptoken.ai/zh-tw/docs/pricing-model.md)。
 
 ## 錯誤
 
 請讀 4xx 的訊息，不要只看狀態碼。模型自己的 4xx 會原樣轉出，訊息通常會指出欄位與合法值。
 
-- 400 — 缺少 `model`，或 `input.payload.text` 缺少或是空的。
-- 401 — API 金鑰缺少或無效。
+- 400 — 缺少 `model`，或 `input.payload.text` 沒帶或留空。
+- 401 — 沒帶 API 金鑰，或金鑰無效。
 - 402 — `insufficient_quota`：專案餘額已用完。請先儲值，不要重試。
 - 403 — 模型不在你專案的允許清單上。不收費。
 - 404 — 輪詢時：任務不存在，或不屬於你的專案。
-- 409 — 建立時：這個 `Idempotency-Key` 已屬於另一個媒體介面上的任務。取消時：任務正在 `running`。
-- 422 — 這個模型對你的專案不是提示詞模型。請檢查模型名稱與專案的存取權限。
-- 503 — 任務無法排入佇列。可以重試。
+- 409 — 建立時：這個 `Idempotency-Key` 已經用在另一個媒體端點的任務上。取消時：任務正在 `running`，或費用還在結算，稍後再試。
+- 422 — 在你的專案裡，這個模型不能當提示詞模型用。請檢查模型名稱與專案的存取權限。
+- 503 — 建立時：任務無法排入佇列，可以重試。取消時：沒有取消成功，任務照常計費，請再取消一次。
 
 ## 下一步
 
-- [圖像生成](https://atptoken.ai/zh-tw/docs/media-image/) — 圖像模型使用相同的任務流程。
-- [影片生成](https://atptoken.ai/zh-tw/docs/media-video/) — 把產生的提示詞交給影片模型。
-- [錯誤碼](https://atptoken.ai/zh-tw/docs/errors/) — 每個狀態碼的意義與先檢查什麼。
+- [圖像生成](https://atptoken.ai/zh-tw/docs/media-image.md) — 圖像模型使用相同的任務流程。
+- [影片生成](https://atptoken.ai/zh-tw/docs/media-video.md) — 把產生的提示詞交給影片模型。
+- [錯誤碼](https://atptoken.ai/zh-tw/docs/errors.md) — 每個狀態碼的意義與先檢查什麼。

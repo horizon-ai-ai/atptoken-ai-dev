@@ -61,7 +61,8 @@ step 3d to run themselves with their key in it, ask them to open a new
 terminal and start you again, and continue once `ATP_API_KEY` is set.
 
 Treat the key like a password. Do not repeat it back, write it into project
-files, or commit it. It belongs only in the user-level config named below.
+files, or commit it. It belongs only in the user-level config named below. If the key leaks, tell
+the person to follow https://atptoken.ai/docs/console-keys.md.
 
 ## 2. List the model ids
 
@@ -72,12 +73,12 @@ curl -s https://api.atptoken.ai/v1/project/models -H "Authorization: Bearer $ATP
 This lists everything the key's project allows: chat, image, video and speech
 models. Use ids from this reply exactly; never guess a model id. A `200` proves
 the key works; a `401` means it is wrong or revoked: go back to step 1. A
-request to a model the project does not allow returns `403` (**Person:** they
+request to a model the project has not enabled returns `403` (**Person:** they
 enable it at https://atptoken.ai/console/workspaces).
 
 `GET /v1/models` is a narrower list: only the OpenAI-format chat models
 (`/v1/chat/completions`, `/v1/responses`). Codex and the tools in 3c can call
-only those, so pick their model from it. Most `claude-*` models are not on it,
+only those, so pick their model from it. `claude-*` models are not on it,
 because Claude Code calls them on `/v1/messages`; for Claude Code, pick from
 `GET /v1/project/models`.
 
@@ -137,8 +138,8 @@ wire_api = "responses"
 
 Codex reads the key from `ATP_API_KEY`. If it is not already set, do 3d.
 
-Current Codex accepts only `wire_api = "responses"`. Older ATP pages showed
-`wire_api = "chat"`; Codex now refuses it, so do not use it.
+Codex accepts only `wire_api = "responses"`. If the file has `wire_api = "chat"`,
+replace it.
 
 **Person:** ask them to open a new terminal, start `codex` again and send any
 short message. If Codex reports `404` or an error about the Responses API,
@@ -192,8 +193,9 @@ the project's credits.
 
 If a request fails, read the status: `401` wrong key, `402` the project is out
 of credits (**Person:** top up at https://atptoken.ai/console/billing), `403`
-the model is not enabled for this project. More in
-https://atptoken.ai/docs/errors.md.
+the model is not enabled for this project. A `403` with an HTML page instead of
+JSON means the base URL is wrong: check it against the table of three values
+above. More in https://atptoken.ai/docs/errors.md.
 
 ## 5. Optional: install the ATP skills
 

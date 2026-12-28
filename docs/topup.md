@@ -2,7 +2,7 @@
 
 > Source: https://atptoken.ai/docs/topup/
 
-Your pay-as-you-go (PAYG) wallet is funded through Stripe from the Billing page.
+Top up your pay-as-you-go (PAYG) wallet through Stripe on the Billing page.
 
 ## Top-up packages
 
@@ -21,10 +21,10 @@ Every top-up is recorded in the Billing history (date, amount, credits added, ba
 
 > **Personal vs team organizations**
 >
-> Top-ups credit your **personal account**. In a **personal organization** that balance is what your keys spend directly. For a **team organization**, allocate credits to it (Console → Resources) — keys in a team org spend from the org's allocated credits, not from an individual's wallet.
+> Top-ups credit your **personal account**. In a **personal organization** that balance is what your keys spend directly. For a **team organization**, allocate credits to it (Console → Resources). Keys in a team org spend from the org's allocated credits, not from an individual's wallet.
 
 ## Next steps
 
-- [How credits work](https://atptoken.ai/docs/credits/) — What a credit is worth and how it flows down the hierarchy.
-- [Workspaces & projects](https://atptoken.ai/docs/resources/) — Allocate credits in Resources.
-- [Tracking spend](https://atptoken.ai/docs/spend/) — See where credits go before the balance runs low.
+- [How credits work](https://atptoken.ai/docs/credits.md) — What a credit is worth and how it flows down the hierarchy.
+- [Workspaces & projects](https://atptoken.ai/docs/resources.md) — Allocate credits in Resources.
+- [Tracking spend](https://atptoken.ai/docs/spend.md) — See where credits go before the balance runs low.

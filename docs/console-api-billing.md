@@ -33,7 +33,7 @@ Poll the status of one checkout session (`session_id`) until the payment lands.
 
 ### GET /api/billing/checkout-url
 
-Returns a payment link URL for a given `sku` — the API equivalent of the console's top-up button.
+Returns a payment link URL for a given `sku`. It is the API equivalent of the console's top-up button.
 
 ## Manual credit adjustments
 
@@ -43,6 +43,6 @@ Manual credit adjustments applied to your account (grants, corrections), with `a
 
 ## Next steps
 
-- [Usage & balance](https://atptoken.ai/docs/console-api-usage/) — Real-time balance and monthly usage.
-- [Top up & wallet](https://atptoken.ai/docs/topup/) — Fund the pay-as-you-go wallet from the Billing page.
-- [How credits work](https://atptoken.ai/docs/credits/) — What a credit is worth and how credits flow down to projects.
+- [Usage & balance](https://atptoken.ai/docs/console-api-usage.md) — Real-time balance and monthly usage.
+- [Top up & wallet](https://atptoken.ai/docs/topup.md) — Fund the pay-as-you-go wallet from the Billing page.
+- [How credits work](https://atptoken.ai/docs/credits.md) — What a credit is worth and how credits flow down to projects.

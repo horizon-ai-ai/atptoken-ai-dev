@@ -6,56 +6,56 @@
       "type": "skill-md",
       "description": "Get an agent from zero to a working ATP Token integration — one API key, then OpenAI-, Anthropic-, or Gemini-compatible calls to text, image, video, audio, and embedding models. Read this first; it tells you which of the detailed skills to load next.",
       "url": "/.well-known/agent-skills/atptoken-onboarding/SKILL.md",
-      "digest": "sha256:85536486db1a8ce2c9f91f8c291d6f8e0f51835670706ee51a449f2cca6a099e"
+      "digest": "sha256:96a3dda9cc02b4d8caa24fca7ee980c3f3cffbdbf391b5222f93f9d55159fae4"
     },
     {
       "name": "atptoken-gateway",
       "type": "skill-md",
       "description": "Call the Atptoken LLM Gateway — an OpenAI/Anthropic/Gemini-compatible API fronting many model providers behind one endpoint and key. Use when integrating with Atptoken, calling api.atptoken.ai, listing available models, or handling gateway auth, errors, and rate limits. Start here, then load atptoken-openai / atptoken-anthropic / atptoken-gemini for the specific SDK.",
       "url": "/.well-known/agent-skills/atptoken-gateway/SKILL.md",
-      "digest": "sha256:d1daee9c4cebb12a031687af91597c4e6c27ea0bb2d25b9b91fb07e119c18c86"
+      "digest": "sha256:3cb30b7b92e9c98b5be6f79f4813fa3d25f8d2f351da45db91138ae8f24428e8"
     },
     {
       "name": "atptoken-openai",
       "type": "skill-md",
-      "description": "Call the Atptoken LLM Gateway using the OpenAI SDK or OpenAI-compatible HTTP API — chat completions, the Responses API, and streaming. Use when the user has OpenAI-format code/tools and wants them to run against Atptoken (api.atptoken.ai) with an atp- API key. See atptoken-gateway for base URL, auth, models, and errors.",
+      "description": "Call the Atptoken LLM Gateway using the OpenAI SDK or OpenAI-compatible HTTP API — chat completions, the Responses API, streaming, tool calls, image and PDF input, JSON schema output, and embeddings. Use when the user has OpenAI-format code/tools and wants them to run against Atptoken (api.atptoken.ai) with an atp- API key. See atptoken-gateway for base URL, auth, models, and errors.",
       "url": "/.well-known/agent-skills/atptoken-openai/SKILL.md",
-      "digest": "sha256:77e97793045b51488fe4a98fc07ebe4091a5b1d8cc632d4ed04e29594341ada1"
+      "digest": "sha256:9bef42e9dd0beed3fe7181c91da94283b0d7b61d45e253995a14facb61b3b725"
     },
     {
       "name": "atptoken-anthropic",
       "type": "skill-md",
       "description": "Call the Atptoken LLM Gateway using the Anthropic SDK or Anthropic-compatible HTTP API — the Messages API, streaming, and count_tokens. Use when the user has Anthropic/Claude-format code and wants it to run against Atptoken (api.atptoken.ai) with an atp- API key. See atptoken-gateway for base URL, auth, models, and errors.",
       "url": "/.well-known/agent-skills/atptoken-anthropic/SKILL.md",
-      "digest": "sha256:72c755937c98660616c453f127096cf9c4a56e1814bd030ce381141558375def"
+      "digest": "sha256:7209363d768278ac74f18c86b1c67289591e5d0848c491579c350f601f43f24e"
     },
     {
       "name": "atptoken-gemini",
       "type": "skill-md",
       "description": "Call the Atptoken LLM Gateway using the Google Gemini SDK or Gemini-compatible HTTP API — generateContent and streamGenerateContent. Use when the user has Google GenAI / Gemini-format code and wants it to run against Atptoken (api.atptoken.ai) with an atp- API key. See atptoken-gateway for base URL, auth, models, and errors.",
       "url": "/.well-known/agent-skills/atptoken-gemini/SKILL.md",
-      "digest": "sha256:85df103a1adb8bf14dd1ae5e4834732bfaf9f462fb9acdcc4e9b0da89214ae6f"
+      "digest": "sha256:1fd6db88cc340788a707418ee1b154370fa6d64938a0ef9dab072a1352a6161c"
     },
     {
       "name": "atptoken-image",
       "type": "skill-md",
       "description": "Generate and edit images through the Atptoken LLM Gateway media surface at /omni/media/v1. Asynchronous — POST /omni/media/v1/images/generations/tasks returns 202 + a task id; poll until terminal, then download data[].url within 24 hours. Every field except model is forwarded as-is, so each model family has its own parameter names (nano-banana image_size/num_images, qwen-image nested parameters with 1024*1024 sizes, gpt-image-2 size/quality/n) and its own place for edit input images (nano-banana -edit reference_assets, qwen-image messages). Use for nano-banana / qwen-image / gpt-image-2 and other image models via Atptoken with an atp- key. See atptoken-gateway for auth and errors.",
       "url": "/.well-known/agent-skills/atptoken-image/SKILL.md",
-      "digest": "sha256:a1879d34fa023d521310cd43b29d9a2044d64169b446e6ae799f96045180e22c"
+      "digest": "sha256:8121548849b68cb10a39b86e9bdf081c6e87728a7ef455b6ee5edbd3a29aaa56"
     },
     {
       "name": "atptoken-video",
       "type": "skill-md",
-      "description": "Generate video (text-to-video / image-to-video / video edit) through the Atptoken LLM Gateway media surface at /omni/media/v1. Video is asynchronous — create a task, poll until it is terminal, then download a signed URL within 24 hours. The model decides the body shape. Two client dialects (ModelArk-compatible and DashScope-native). Use for Seedance / Kling / Wan / HappyHorse / MiniMax video models via Atptoken with an atp- key. See atptoken-gateway for auth and errors. Includes a Wan 3.0 prompt-writing guide.",
+      "description": "Generate video (text-to-video / image-to-video / video edit) through the Atptoken LLM Gateway media surface at /omni/media/v1. Video is asynchronous — create a task, poll until it is terminal, then download a signed URL within 24 hours. The model decides the body shape. Most models use the contents/generations/tasks endpoint (content[] format); happyhorse-1.0-video-edit uses the video-synthesis endpoint (input.media[] format). Use for Seedance / Kling / Wan / HappyHorse / MiniMax video models via Atptoken with an atp- key. See atptoken-gateway for auth and errors. Includes a Wan 3.0 prompt-writing guide.",
       "url": "/.well-known/agent-skills/atptoken-video/SKILL.md",
-      "digest": "sha256:5034ace72bdb4379202a26d653b96386618c2e4a4a141c3e33a112729e65ff33"
+      "digest": "sha256:022127de19e1f3fa469dece1d6f1c6e3ca3f099b80e36fa58a3b19427a4b8759"
     },
     {
       "name": "atptoken-audio",
       "type": "skill-md",
-      "description": "Generate speech (text-to-speech / TTS) through the Atptoken LLM Gateway media surface at /omni/media/v1/audio/generations/tasks. Asynchronous — POST returns 202 + an aud_ task id; poll until terminal, then download the top-level audio_url (signed, 24 hours). Required fields are model and text. Use for fish-s2-pro / gemini-3-1-flash-tts via Atptoken with an atp- key. See atptoken-gateway for auth and errors.",
+      "description": "Generate speech (text-to-speech / TTS) through the Atptoken LLM Gateway media surface at /omni/media/v1/audio/generations/tasks. Asynchronous — POST returns 202 + an aud_ task id; poll until terminal, then download the top-level audio_url (signed, 24 hours). Required fields are model and text. Use for fish-s2-pro via Atptoken with an atp- key. See atptoken-gateway for auth and errors.",
       "url": "/.well-known/agent-skills/atptoken-audio/SKILL.md",
-      "digest": "sha256:8671d6dcaa0bb97f6b0e5f70b7e6777d9b6f8ee1bdc41fcf420dac4f682a083a"
+      "digest": "sha256:39407efc5f2f660871679c63366fa67d3243a30e92e4f84ebfb6fca244b71170"
     }
   ]
 }

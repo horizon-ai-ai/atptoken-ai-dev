@@ -6,7 +6,7 @@ Add `https://mcp.atptoken.ai/mcp` to Claude, ChatGPT, Cursor, Codex and other AI
 
 ## Before you start
 
-You need the URL, a name for the server, and, only for the live model list, your API key.
+You need the URL, a name for the server, and, if you want the live model list, your API key.
 
 | Item | Value |
 |---|---|
@@ -21,13 +21,21 @@ The server has four tools:
 | `atptoken_docs` | The ATP API guide: endpoints, parameters, media tasks, errors | — |
 | `atptoken_check_media_request` | Checks a video request body before you send it and spend credits | — |
 | `atptoken_install` | Install commands for other AI tools | — |
-| `atptoken_list_models` | The models your key's project can call right now | needed |
+| `atptoken_list_models` | The models your key's project allows | needed |
 
-Adding the server costs nothing. Generating images, video or speech through the API is what uses credits, and that needs an `atp-` key from [the console](https://atptoken.ai/console/keys/).
+What each tool cannot do:
+
+- **`atptoken_docs`** only returns the guide. It does not call a model.
+- **`atptoken_check_media_request`** checks video requests only, not image, speech or prompt requests. `ok` means the fields look right. It does not check whether your project allows the model, whether the model is available, or what is in your media files.
+- **`unknown_model`** means the checker has no rules for that name. The model may still exist, so look it up with `GET /v1/project/models`.
+- **`atptoken_install`** only returns the commands. You run them yourself.
+- **`atptoken_list_models`** lists what the project allows. A model on the list can still be temporarily unavailable.
+
+Adding the server is free. Generating images, video, or speech through the API uses credits and requires an `atp-` key from [the console](https://atptoken.ai/console/keys/).
 
 ## Configure
 
-Find your tool below. Each block can be pasted as it is. After adding the server, start a new session or restart the tool: MCP tools load at start.
+Find your tool below. You can paste each block as is. After adding the server, start a new session or restart the tool, because MCP tools load at startup.
 
 ### Claude Code
 
@@ -65,7 +73,7 @@ codex mcp add atptoken-api-docs --url https://mcp.atptoken.ai/mcp --bearer-token
 4. Under **Authentication**, choose **No sign in**. To use the live model list, add a request header `Authorization` with the value `Bearer atp-…`.
 5. Click **Add**, then turn the connector on in a new chat.
 
-On Team and Enterprise plans, an owner adds it under **Organization settings → Connectors**, and members then click **Connect**. The desktop app's `claude_desktop_config.json` does not accept a URL; use Connectors instead.
+On Team and Enterprise plans, an owner adds it under `Organization settings → Connectors`, and members then click **Connect**. The desktop app's `claude_desktop_config.json` does not accept a URL; use Connectors instead.
 
 ### ChatGPT
 
@@ -118,13 +126,13 @@ gemini mcp add --transport http --scope user atptoken-api-docs https://mcp.atpto
 
 Any tool that supports remote MCP servers takes the URL `https://mcp.atptoken.ai/mcp` with the Streamable HTTP transport. The setting is often called "remote", "HTTP" or "URL" server. For a tool that only runs local (stdio) servers, bridge it with `npx -y mcp-remote https://mcp.atptoken.ai/mcp` as the command.
 
-Once the server is in one tool, you can also ask that tool to call `atptoken_install` and add it to another.
+Once the server is in one tool, you can also ask that tool to call `atptoken_install` and add it to another. That tool does not cover ChatGPT or Gemini CLI, so use the steps on this page for them.
 
 ## Check that it works
 
 In a new session, ask your tool:
 
-```
+```text
 Use the atptoken_docs tool to open the "start" page and summarize how to call ATP.
 ```
 
@@ -143,6 +151,6 @@ A summary of the ATP guide means the connection works. It costs nothing. If you 
 
 ## Next steps
 
-- [Connect coding agents](https://atptoken.ai/docs/agents/) — Run Claude Code, Codex and other agents on ATP models with your project key.
-- [Agent Skills](https://atptoken.ai/docs/agent-skills/) — The same guidance as local files, for tools without MCP.
-- [Quickstart](https://atptoken.ai/docs/quickstart/) — Make your first API call yourself.
+- [Connect any coding agent](https://atptoken.ai/docs/agents.md) — Run Claude Code, Codex and other agents on ATP models with your project key.
+- [Agent Skills](https://atptoken.ai/docs/agent-skills.md) — The same guidance as local files, for tools without MCP.
+- [Quickstart](https://atptoken.ai/docs/quickstart.md) — Make your first API call yourself.

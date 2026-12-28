@@ -2,32 +2,32 @@
 
 > Source: https://atptoken.ai/docs/provider-routing/
 
-Each model on the platform is served by a pool of one or more upstream providers. You call a single model id; the Gateway chooses a provider for the request and can fail over to another one, so the model keeps working even when a provider is degraded.
+Each model on the platform has one or more providers. You call one model id. The Gateway picks a provider for the request and can switch to another when that one has problems, so the model stays available.
 
-## One model id, a pool behind it
+## One model id, several providers behind it
 
-The provider set for each model — and its order — is configured on the platform side, not per request. Your client only ever names the model (from `GET /v1/project/models`, the project's full list — see [Model discovery](https://atptoken.ai/docs/models/)); which provider actually serves it is handled for you and can change between requests without any code change on your side.
+The providers for each model, and their order, are configured on the platform side, not per request. Your client only names the model, using an id from `GET /v1/project/models`, the project's full list (see [List the models your key can use](https://atptoken.ai/docs/models.md)). Which provider serves it is handled for you and can change between requests without any code change on your side.
 
-Being on the list and being servable right now are separate things: a listed model can be temporarily without anywhere to run, and a request for it is then refused with a routing error.
+A listed model can still be temporarily unavailable. If no provider can run it, the request returns an error from the table below.
 
 ## Fallback behavior
 
-When a provider fails or times out, the Gateway moves on to the next available provider in the model's pool. This maps to the status codes you may see:
+When a provider fails or times out, the Gateway moves on to the model's next available provider. You may still see these status codes:
 
 | Code | Meaning |
 |---|---|
 | `502` | A provider connection failed or timed out. Safe to retry. |
-| `503` | Every provider for the model is circuit-open. Honor `Retry-After` (60s). |
-| `429` | Upstream rate limit, quota, or provider cooldown. Honor `Retry-After` if present. |
+| `503` | None of the model's providers can take requests right now. Wait for `Retry-After` (60s), then retry. If the message is `no providers configured for this model`, don't retry: check that you are calling the right endpoint, or use another model. |
+| `429` | A provider's rate limit or quota was reached, or a provider is paused for a short time. Wait for `Retry-After` if it is present. |
 
-See [Error codes](https://atptoken.ai/docs/errors/) for the full list. Every response carries an `x-request-id` header — quote it to support when a route behaves unexpectedly. It is the only handle for a request; one you send yourself is not used.
+See [Error codes](https://atptoken.ai/docs/errors.md) for the full list. Every API response carries an `x-request-id` header. Include it when you contact support about a route that behaves unexpectedly. It's the only ID you can use to trace the request; one you send yourself is ignored.
 
 > **Settings that are not public**
 >
-> Pool selection order, health-check intervals and circuit-open thresholds are not public. You can rely on one pool per model, automatic fallback, and the status codes above.
+> The order in which providers are chosen, how often they are checked, and when one is paused are not public. You can rely on one or more providers per model, automatic fallback, and the status codes above.
 
 ## Next steps
 
-- [Error codes](https://atptoken.ai/docs/errors/) — The full list of status codes, including `502`, `503`, and `429`.
-- [Model discovery](https://atptoken.ai/docs/models/) — List the model ids you can name in a request.
-- [How it works](https://atptoken.ai/docs/how-it-works/) — Follow one request through auth, model access, routing, and metering.
+- [Error codes](https://atptoken.ai/docs/errors.md) — The full list of status codes, including `502`, `503`, and `429`.
+- [List the models your key can use](https://atptoken.ai/docs/models.md) — List the model ids you can name in a request.
+- [How it works](https://atptoken.ai/docs/how-it-works.md) — Follow one request through auth, model access, routing, and metering.

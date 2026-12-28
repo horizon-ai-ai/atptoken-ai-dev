@@ -156,4 +156,4 @@ Before the final render, check: the subject and goal read within three seconds; 
 
 ---
 
-Adapted from [flaqai/awesome_wan-3-0-prompts](https://github.com/flaqai/awesome_wan-3-0-prompts) (prompting guide, troubleshooting and the "voicemail" example), Copyright (c) 2026 Flaq AI, used under the MIT License. Body fields and defaults are ATP Token's, checked against the ATP API guide.
+Adapted from [flaqai/awesome_wan-3-0-prompts](https://github.com/flaqai/awesome_wan-3-0-prompts) (prompting guide, troubleshooting and the "voicemail" example), Copyright (c) 2026 Flaq AI, used under the MIT License. Body fields and defaults are ATP Token's.

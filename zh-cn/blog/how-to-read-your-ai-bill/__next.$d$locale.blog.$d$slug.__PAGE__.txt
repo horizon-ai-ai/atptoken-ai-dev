@@ -1,27 +1,27 @@
 1:"$Sreact.fragment"
-3:I[51713,["/_next/static/chunks/202wiri26ie6y.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/43apxzu9figkw.js","/_next/static/chunks/3tq9kpmr874c-.js","/_next/static/chunks/23yr8t3uh89f6.js"],"default"]
-9:I[97367,["/_next/static/chunks/202wiri26ie6y.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/43apxzu9figkw.js"],"OutletBoundary"]
-a:"$Sreact.suspense"
+4:I[51713,["/_next/static/chunks/28evjad7k9get.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/00c9bnoozti87.js","/_next/static/chunks/11lni27c9qj3q.js","/_next/static/chunks/43v4ze75u68pw.js"],"default"]
+a:I[97367,["/_next/static/chunks/28evjad7k9get.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/00c9bnoozti87.js"],"OutletBoundary"]
+b:"$Sreact.suspense"
 :HL["/_next/static/chunks/1jwevguitou0r.css","style"]
-2:T659,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"LLM token 成本怎么计算？","acceptedAnswer":{"@type":"Answer","text":"把输入 token 乘以模型的输入单价、输出 token 乘以输出单价，由于单价按每 100 万 token 计，各自再除以 1,000,000，最后相加。例如 claude-sonnet-4-6（$3 / $15）处理 1,284 个输入与 412 个输出 token，成本是 $0.003852 + $0.00618 = $0.010032。"}},{"@type":"Question","name":"为什么输出 token 比输入 token 贵？","acceptedAnswer":{"@type":"Answer","text":"厂商对生成的定价高于读取。按 ATP 价格，gpt-5.5 的输出是输入的 6 倍、claude-sonnet-4-6 是 5 倍、deepseek-v4-flash 是 2 倍，所以提示短、回答长的请求，成本大多落在输出上。"}},{"@type":"Question","name":"推理 token 要付费吗？","acceptedAnswer":{"@type":"Answer","text":"要。OpenAI 与 Anthropic 都把推理（thinking）token 按输出 token 计费，即使它不会出现在回答里。在 claude-sonnet-4-6 上多用 1,500 个 thinking token，单次请求就多 $0.0225。"}},{"@type":"Question","name":"在 ATP Token 上一次请求会扣多少点数？","acceptedAnswer":{"@type":"Answer","text":"1 点 = 0.01 美元，所以点数 = 美元成本 × 100。$0.010032 的请求扣 1.0032 点。余额显示到小数点后四位。"}},{"@type":"Question","name":"ATP 的请求日志保留多久？","acceptedAnswer":{"@type":"Answer","text":"请求日志保留 7 天，用于排查问题。计费以账务事件（billing events）为准，控制台以 90 天账本呈现。"}}]}4:T2aba,<p>LLM token 成本，是模型读入（输入）与写出（输出）的 token 产生的费用，两者分别按每 100 万 token 的单价计算。本文给出计算公式，拿一笔真实大小的请求在五个模型上实算，说明输出、缓存与推理 token 如何改变算式，并列出月度账单对不上时该看哪些字段。</p>
+2:T529,{"@context":"https://schema.org","@type":"BlogPosting","headline":"大模型 token 费用怎么算：公式、五个模型实算、账单怎么看","description":"大模型 token 费用这样算：输入 token 乘输入单价，加上输出 token 乘输出单价。同一条客服回复在 gpt-5.5 上是 0.01878 美元，在 qwen-3-7-flash 上不到 0.0001 美元，相差 204 倍。","datePublished":"2026-07-21","dateModified":"2026-12-19","inLanguage":"zh-Hans-CN","keywords":"大模型 token 费用, AI 账务, ATP","url":"https://atptoken.ai/zh-cn/blog/how-to-read-your-ai-bill/","mainEntityOfPage":"https://atptoken.ai/zh-cn/blog/how-to-read-your-ai-bill/","image":"https://atptoken.ai/og/zh-cn/blog/how-to-read-your-ai-bill.jpg","author":{"@type":"Person","name":"Hung Chien","jobTitle":"技术商务经理","worksFor":{"@id":"https://www.horizon-ai.ai/#organization"}},"publisher":{"@id":"https://www.horizon-ai.ai/#organization"},"isPartOf":{"@type":"Blog","@id":"https://atptoken.ai/#blog","name":"ATP Token 观点","url":"https://atptoken.ai/blog/","description":"AI 预算怎么编、账单怎么看、权限怎么分、智能体的花费怎么控制。ATP Token 团队写给 IT、工程和财务负责人的文章。","inLanguage":"zh-Hans-CN","publisher":{"@id":"https://www.horizon-ai.ai/#organization"}}}3:T680,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"大模型 token 费用怎么计算？","acceptedAnswer":{"@type":"Answer","text":"输入 token 乘以模型的输入单价，输出 token 乘以输出单价；单价按每 100 万 token 计，所以两项都要除以 1,000,000，最后相加。例如 claude-sonnet-4-6（$3 / $15）处理 1,284 个输入与 412 个输出 token，成本是 $0.003852 + $0.00618 = $0.010032。"}},{"@type":"Question","name":"为什么输出 token 比输入 token 贵？","acceptedAnswer":{"@type":"Answer","text":"因为厂商对生成内容的定价比读取内容高。按 ATP 价格，gpt-5.5 的输出单价是输入的 6 倍，claude-sonnet-4-6 是 5 倍，deepseek-v4-flash 是 2 倍，所以提示词短、回答长的请求，成本大多在输出上。"}},{"@type":"Question","name":"推理 token 要付费吗？","acceptedAnswer":{"@type":"Answer","text":"要。OpenAI 与 Anthropic 都把推理（thinking）token 按输出 token 计费，即使它不会出现在回答里。在 claude-sonnet-4-6 上多用 1,500 个 thinking token，单次请求就多 $0.0225。"}},{"@type":"Question","name":"在 ATP Token 上一次请求会扣多少点数？","acceptedAnswer":{"@type":"Answer","text":"1 点 = 0.01 美元，所以点数 = 美元成本 × 100。$0.010032 的请求扣 1.0032 点。余额显示到小数点后四位。"}},{"@type":"Question","name":"ATP 的请求记录保留多久？","acceptedAnswer":{"@type":"Answer","text":"请求记录保留 7 天，用于排查问题。计费以账务事件（billing events）为准，在控制台可以查看 90 天的明细。"}}]}5:T2c88,<p>大模型 token 费用，就是把模型读入（输入）和写出（输出）的 token 各自乘以单价，再相加；单价按每 100 万 token 计。公式只有三步，账单上比较难懂的是输出、缓存和推理 token，下面分开说明。</p>
 <p>以下单价均为各模型页上的 ATP 价格，截至 2026 年 10 月。</p>
-<h2 id="token-成本计算公式">token 成本计算公式</h2>
-<p>任何按 token 计价的 API，单次请求的成本都来自同样三步：</p>
+<h2 id="token-费用计算公式">token 费用计算公式</h2>
+<p>只要是按 token 计价的 API，单次请求的成本都按这三步算：</p>
 <ol>
 <li>输入成本 = 输入 token × 输入单价 ÷ 1,000,000</li>
 <li>输出成本 = 输出 token × 输出单价 ÷ 1,000,000</li>
 <li>请求成本 = 输入成本 + 输出成本</li>
 </ol>
-<p>在 ATP Token 上，这笔费用会以点数从<a class="doc-term" href="/zh-cn/docs/resources/" data-def="权限与帐务的最小单位；密钥、允许模型、点数预算都挂在 项目 上。">项目</a>余额中扣除，<a href="/zh-cn/docs/credits/" class="doc-term-def" data-def="计费单位。1 点＝USD 0.01；用量按各模型价格换算成点数扣抵。">1 点 = 0.01 美元</a>。点数 = 美元成本 × 100。</p>
-<h3 id="实算-一条客服机器人回复">实算：一条客服机器人回复</h3>
-<p>客服机器人发送 1,284 token 的提示（系统提示、检索到的帮助中心片段、客户消息）给 claude-sonnet-4-6，单价为每 100 万 token 输入 $3、输出 $15，拿回 412 token 的回答。</p>
+<p>在 ATP Token 上，这笔费用会以点数从<a class="doc-term" href="/zh-cn/docs/resources/" data-def="权限与账务的最小单位；密钥、可用模型和点数预算都设在项目上。">项目</a>余额中扣除，<a href="/zh-cn/docs/credits/" class="doc-term-def" data-def="计费单位。1 点 = 0.01 美元；用量按各模型价格换算成点数抵扣。">1 点 = 0.01 美元</a>。点数 = 美元成本 × 100。</p>
+<h3 id="算一个例子-客服机器人的一条回复">算一个例子：客服机器人的一条回复</h3>
+<p>客服机器人把 1,284 token 的提示词（系统提示词、检索到的帮助中心片段、客户消息）发给 claude-sonnet-4-6，单价为每 100 万 token 输入 $3、输出 $15，收到 412 token 的回答。</p>
 <ul>
 <li>输入：1,284 × $3 ÷ 1,000,000 = $0.003852</li>
 <li>输出：412 × $15 ÷ 1,000,000 = $0.00618</li>
 <li>合计：$0.010032 = 1.0032 点</li>
 </ul>
-<p>每月 10 万条回复就是 $1,003.20。这笔请求里输出只占 token 数的 24%，却占成本的 61.6%。</p>
-<h3 id="可以直接粘贴的-token-成本计算器">可以直接粘贴的 token 成本计算器</h3>
+<p>每月 10 万条回复就是 $1,003.20。在这个请求里，输出只占 token 数的 24%，却占成本的 61.6%。</p>
+<h3 id="可以直接复制的-token-费用计算器">可以直接复制的 token 费用计算器</h3>
 <p>SDK 返回的内容本身就带有 token 数。OpenAI 格式的字段是 <code>usage.prompt_tokens</code> 与 <code>usage.completion_tokens</code>，Anthropic 格式则是 <code>usage.input_tokens</code> 与 <code>usage.output_tokens</code>。</p>
 <pre><code class="language-python">RATES = {  # 每 100 万 token 美元：(输入, 输出)，ATP 价格
     &quot;gpt-5.5&quot;: (5.00, 30.00),
@@ -38,8 +38,8 @@ def token_cost(model, input_tokens, output_tokens):
 
 print(token_cost(&quot;claude-sonnet-4-6&quot;, 1284, 412))  # 约 (0.010032, 1.0032)
 </code></pre>
-<h2 id="同一笔请求放到-5-个模型上">同一笔请求放到 5 个模型上</h2>
-<p>把输入 1,284、输出 412 的请求放到五个模型上计价。qwen-3-7-flash 采用提示在 32K token 以内的档位单价。</p>
+<h2 id="同一个请求-5-个模型各要多少钱">同一个请求，5 个模型各要多少钱</h2>
+<p>还是上面的请求（输入 1,284 token、输出 412 token），换成五个模型分别计算。qwen-3-7-flash 按提示词 32K token 以内那一档的单价计算。</p>
 <table>
 <thead>
 <tr>
@@ -86,9 +86,9 @@ print(token_cost(&quot;claude-sonnet-4-6&quot;, 1284, 412))  # 约 (0.010032, 1.
 <td>$9.21</td>
 </tr>
 </tbody></table>
-<p>这张表把 token 数固定，只比较单价。实际上每家的 tokenizer 切分方式不同，token 数也会不同。Anthropic 指出 Claude 4.7 及以后模型的 tokenizer，同样文本大约会多产生 30% 的 token（<a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic 定价</a>），所以同一段 1,284 token 的提示，在 4.7 及以后的模型上会接近 1,670 token。比较模型前先用自己的提示实测，质量也要并排看，例如 <a href="/zh-cn/compare/deepseek-vs-claude/">DeepSeek vs Claude 对比</a>。</p>
-<h2 id="为什么输出-token-主导账单">为什么输出 token 主导账单</h2>
-<p>输出与输入的单价比，决定钱花在哪里。</p>
+<p>这张表假设各模型的 token 数相同，只比较单价。实际上每家的 tokenizer 切分方式不同，token 数也会不同。Anthropic 的文档写明，同样的文本用 Claude 4.7 及以后模型的 tokenizer 切分，token 数大约会多 30%（<a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic 定价</a>）。所以同一段 1,284 token 的提示词，在 4.7 及以后的模型上会接近 1,670 token。比较模型前，先用自己的提示词测一遍，回答质量也要对照着看，例如 <a href="/zh-cn/compare/deepseek-vs-claude/">DeepSeek vs Claude 对比</a>。</p>
+<h2 id="为什么账单的大头是输出-token">为什么账单的大头是输出 token</h2>
+<p>钱主要花在哪里，要看输出单价是输入单价的几倍。</p>
 <table>
 <thead>
 <tr>
@@ -113,16 +113,16 @@ print(token_cost(&quot;claude-sonnet-4-6&quot;, 1284, 412))  # 约 (0.010032, 1.
 <td>39.1%</td>
 </tr>
 </tbody></table>
-<p>实际影响有两点。在 5 倍或 6 倍的模型上，缩短回答比缩短提示更划算：在 claude-sonnet-4-6 上少 200 个输出 token 省 $0.003，相当于少 1,000 个输入 token。另外，大量生成文本的工作（起草、生成代码、写报告），估算成本时主要看预期的输出长度。</p>
+<p>实际影响有两点。第一，在 5 倍或 6 倍的模型上，缩短回答比缩短提示词更省钱：在 claude-sonnet-4-6 上少写 200 个输出 token 能省 $0.003，相当于少发 1,000 个输入 token。第二，需要生成大量文本的工作（起草、生成代码、写报告），估算成本时主要看预计输出多长。</p>
 <h2 id="缓存输入与推理-token">缓存输入与推理 token</h2>
-<p>厂商价目表上有两种 token，第一次读账单的人最容易卡住。</p>
-<h3 id="缓存输入是厂商的计价功能">缓存输入是厂商的计价功能</h3>
-<p>部分厂商对命中缓存的重复提示前缀另定较低单价，费率与规则因厂商和模型而异。ATP Token 按<a href="/zh-cn/docs/pricing-model/">计价模式</a>以输入与输出 token 计费，所以 ATP 预算请按输入与输出价格来估算。</p>
+<p>厂商价目表上还有两种 token，第一次看账单的人容易看不懂。</p>
+<h3 id="缓存输入-单价由各厂商自己定">缓存输入：单价由各厂商自己定</h3>
+<p>有些厂商对命中缓存的重复提示词前缀收较低的单价，具体价格和规则因厂商和模型而异。在 ATP Token 上，部分文本模型的缓存输入价格也较低。做预算时先按完整的输入和输出价格估算（<a href="/zh-cn/docs/pricing-model/">价格与计费方式</a>），缓存省下的部分不要先算进去。</p>
 <h3 id="推理-token-按输出计费">推理 token 按输出计费</h3>
-<p>推理模型回答前会先思考，这些看不见的 token 也要付费。OpenAI 写明推理 token 按输出 token 计费（<a href="https://developers.openai.com/api/docs/guides/reasoning" target="_blank" rel="noopener noreferrer">OpenAI 推理指南</a>），Anthropic 也把 extended thinking 的 token 按输出计费（<a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">Claude Code 成本</a>）。如果上面那条客服回复在 claude-sonnet-4-6 上用了 1,500 个 thinking token，就多出 1,500 × $15 ÷ 1,000,000 = $0.0225，单次成本从 $0.010032 变成 $0.032532，约 3.2 倍。</p>
-<p>推理预算也能解释一种让人困惑的日志：返回 <code>200</code> 但内容为空。<code>max_tokens</code> 设得太低时，模型把预算全用在思考上，没有产出文本。在 ATP 上这类请求通常显示零用量、不扣点数；解决方法是调高 <code>max_tokens</code>（<a href="/zh-cn/docs/errors/">错误码</a>）。</p>
-<h2 id="单笔请求记录告诉你什么">单笔请求记录告诉你什么</h2>
-<p>月度总额只说得出花了多少。单笔请求记录说得出是哪个项目、哪个模型、用了多少 token。下面是示意用的记录，列出计算单次成本需要的字段，并不是 ATP 实际的日志格式。</p>
+<p>推理模型回答前会先思考，这些看不见的 token 也要付费。OpenAI 写明推理 token 按输出 token 计费（<a href="https://developers.openai.com/api/docs/guides/reasoning" target="_blank" rel="noopener noreferrer">OpenAI 推理指南</a>）。Anthropic 也把 extended thinking 的 token 按输出计费（<a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">Claude Code 成本</a>）。如果上面那条客服回复在 claude-sonnet-4-6 上用了 1,500 个 thinking token，就多出 1,500 × $15 ÷ 1,000,000 = $0.0225，单次成本从 $0.010032 变成 $0.032532，约 3.2 倍。</p>
+<p>日志里有一种让人困惑的情况也和推理有关：返回 <code>200</code>，内容却是空的。<code>max_tokens</code> 设得太低时，模型把额度全用在思考上，没有写出文本。在 ATP 上，这类请求的用量通常显示为零，也不扣点数。解决方法是调高 <code>max_tokens</code>（<a href="/zh-cn/docs/errors/">错误码</a>）。</p>
+<h2 id="单次请求记录能看出什么">单次请求记录能看出什么</h2>
+<p>月度总额只能告诉你花了多少，单次请求记录还能看出是哪个项目、哪个模型、用了多少 token。下面是一条示意记录，列出计算单次成本需要的字段，并不是 ATP 实际的日志格式。</p>
 <pre><code class="language-json">{
   &quot;request_id&quot;: &quot;req_example_01&quot;,
   &quot;project&quot;: &quot;support-bot-prod&quot;,
@@ -135,34 +135,34 @@ print(token_cost(&quot;claude-sonnet-4-6&quot;, 1284, 412))  # 约 (0.010032, 1.
 </code></pre>
 <p>在 ATP Token 里，这些信息分布在三个地方：</p>
 <ul>
-<li>请求日志，每次调用一行：时间、范围（工作区与项目）、模型、端点、HTTP 状态、供应商结果、输入与输出 token、计费状态与请求 ID。可按时间范围、范围、模型、状态或请求 ID 筛选（<a href="/zh-cn/docs/monitoring/">用量与日志</a>）。保留 7 天，费用异常要在一周内查。</li>
-<li>账务事件，即逐笔计费账本，控制台以 90 天呈现，可按模型、密钥、计费状态或请求 ID 筛选（<a href="/zh-cn/docs/console-api-billing/">账务 API</a>）。计费以这份账本为准。</li>
-<li>用量页，按模型与 <a class="doc-term" href="/zh-cn/docs/console-keys/" data-def="以 atp- 开头的密钥，继承所属 项目 的允许模型清单与点数余额。">API 密钥</a>汇总一段时间内的点数与 token。</li>
+<li>请求记录（一次请求可能有好几条，不要相加）：时间、所属工作区与项目、模型、端点、HTTP 状态、供应商结果、输入与输出 token、计费状态与请求 ID。可按时间、工作区或项目、模型、状态或请求 ID 筛选（<a href="/zh-cn/docs/monitoring/">用量与记录</a>）。日志保留 7 天，费用异常要在一周内查。</li>
+<li>账务事件，也就是逐条的计费明细，控制台可以查看 90 天，可按模型、密钥、计费状态或请求 ID 筛选（<a href="/zh-cn/docs/console-api-billing/">账务与充值</a>）。计费以这份明细为准。</li>
+<li>用量页，按模型与 <a class="doc-term" href="/zh-cn/docs/console-keys/" data-def="以 atp- 开头的密钥，可用模型和点数都跟随所属项目。">API 密钥</a>汇总一段时间内的点数与 token。</li>
 </ul>
-<p>每个响应还带有 <code>x-request-id</code> 头，工程师可以把应用日志里的某次调用，对应到控制台里的那一行。</p>
+<p>每个响应还带有 <code>x-request-id</code> 响应头，工程师可以用它把应用日志里的某次调用，对应到控制台里的那条记录。</p>
 <h2 id="三种账单异常与排查方法">三种账单异常与排查方法</h2>
-<h3 id="某一周费用突然跳升">某一周费用突然跳升</h3>
-<p>在用量页按 API 密钥排序。如果密钥和项目一一对应，跳升会立刻落到某个负责人身上。接着在请求日志里筛选该项目，比较跳升前后每次请求的 token 数。输入从约 1,300 涨到 13,000 token，通常是有人开始每一轮都发送整份文档。</p>
+<h3 id="某一周费用突然上涨">某一周费用突然上涨</h3>
+<p>在用量页按 API 密钥排序。如果密钥和项目一一对应，马上就能看出是哪个项目涨了、该找谁。接着在请求记录里筛选该项目，比较上涨前后每次请求的 token 数。输入从约 1,300 涨到 13,000 token，通常是有人改成了每一轮都发送整份文档。</p>
 <h3 id="单价没错-总额却对不上">单价没错，总额却对不上</h3>
-<p>检查模型组合。把 10 万条客服回复中的 20% 从 claude-sonnet-4-6 改到 gpt-5.5，流量不变，当月就从 $1,003.20 变成 $1,178.16。</p>
+<p>看看各模型的占比有没有变。10 万条客服回复里，只要有 20% 从 claude-sonnet-4-6 换到 gpt-5.5，流量不变，当月费用也会从 $1,003.20 变成 $1,178.16。</p>
 <h3 id="请求成功却没有文本">请求成功却没有文本</h3>
-<p>查找推理模型上输出 token 为零的 <code>200</code> 记录，把 <code>max_tokens</code> 调到足以覆盖思考加回答。</p>
-<h2 id="在-atp-token-上怎么设置">在 ATP Token 上怎么设置</h2>
+<p>在日志里找推理模型返回 <code>200</code>、输出 token 却为零的记录，再把 <code>max_tokens</code> 调高，让思考和回答都够用。</p>
+<h2 id="让每笔费用都查得到负责人">让每笔费用都查得到负责人</h2>
 <ol>
-<li>每个服务、每个环境各建一个项目，各配一把 <code>atp-</code> 密钥，用量页的「按密钥」就等于「按负责人」。</li>
-<li>为每个项目分配点数。分配额就是项目的上限，余额用完时调用会返回 <code>402</code>（<a href="/zh-cn/docs/cb-budget-caps/">预算上限设置</a>）。项目也可以开启自动<a class="doc-term" href="/zh-cn/docs/topup/" data-def="为钱包加值点数，USD 5 起充值，用多少付多少。">充值</a>，设置触发阈值与每月上限。</li>
+<li>每个服务、每个环境各建一个项目，各配一把 <code>atp-</code> 密钥。这样在用量页按密钥看，就等于按负责人看。</li>
+<li>为每个项目分配点数。每次请求都从这笔额度里扣点，余额用完后会返回 <code>402</code>（<a href="/zh-cn/docs/cb-budget-caps/">创建带预算上限的团队</a>）。项目也可以开启自动<a class="doc-term" href="/zh-cn/docs/topup/" data-def="给钱包充值点数，5 美元起。">充值</a>，设置触发阈值与每月上限。</li>
 <li>记录每个响应的 <code>usage</code> 与模型 ID，每周按项目运行一次上面的计算器。</li>
-<li>月底以账务事件对账，7 天内的细节用请求日志追查。</li>
+<li>月底用账务事件对账；最近 7 天的细节，到请求记录里查。</li>
 </ol>
-<p><a href="/zh-cn/docs/quickstart/">从快速开始接入</a></p>
+<p>手上已经有一条想查的请求，可以照着<a href="/zh-cn/docs/console-reconcile/">从一次请求到月底对账</a>，从请求记录一路查到扣款明细。</p>
 <h2 id="延伸阅读">延伸阅读</h2>
 <ul>
-<li><a href="/zh-cn/blog/enterprise-ai-cost-management-guide/">企业 AI 成本管理与 LLM 成本优化指南</a></li>
-<li><a href="/zh-cn/blog/why-ai-bills-explode-after-go-live/">上线后 AI 账单为什么会暴增</a></li>
-<li><a href="/zh-cn/blog/what-is-the-agent-tax/">什么是智能体税？</a></li>
-</ul>0:{"rsc":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://atptoken.ai/zh-cn/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"观点\",\"item\":\"https://atptoken.ai/zh-cn/blog/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"LLM token 成本怎么算？计算公式、5 个模型实算与 AI 账单读法（2026）\",\"item\":\"https://atptoken.ai/zh-cn/blog/how-to-read-your-ai-bill/\"}]}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"LLM token 成本怎么算？计算公式、5 个模型实算与 AI 账单读法（2026）\",\"description\":\"LLM token 成本怎么算：单次请求计算公式、同一请求在 5 个模型上的实际花费、输入与输出价差、缓存与推理 token，以及 AI 账单该看哪些字段。\",\"datePublished\":\"2026-07-21\",\"dateModified\":\"2026-12-19\",\"inLanguage\":\"zh-Hans-CN\",\"keywords\":\"LLM token 成本, AI 账务, ATP\",\"url\":\"https://atptoken.ai/zh-cn/blog/how-to-read-your-ai-bill/\",\"mainEntityOfPage\":\"https://atptoken.ai/zh-cn/blog/how-to-read-your-ai-bill/\",\"image\":\"https://atptoken.ai/og/zh-cn/blog/how-to-read-your-ai-bill.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"hung-chien\",\"jobTitle\":\"技术商务经理\",\"worksFor\":{\"@id\":\"https://www.horizon-ai.ai/#organization\"}},\"publisher\":{\"@id\":\"https://www.horizon-ai.ai/#organization\"},\"isPartOf\":{\"@type\":\"Blog\",\"@id\":\"https://atptoken.ai/#blog\",\"name\":\"ATP Token 观点\",\"url\":\"https://atptoken.ai/blog/\",\"description\":\"ATP Token 团队的实务笔记：企业 AI 治理、AI Token 用量账务，以及用一把密钥管理多个模型的日常。\",\"inLanguage\":\"zh-Hans-CN\",\"publisher\":{\"@id\":\"https://www.horizon-ai.ai/#organization\"}}}"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}]],["$","$L3",null,{"data":{"lang":"zh-CN","post":{"slug":"how-to-read-your-ai-bill","title":"LLM token 成本怎么算？计算公式、5 个模型实算与 AI 账单读法（2026）","metaTitle":"LLM token 成本怎么算？公式与 AI 账单读法（2026）","description":"LLM token 成本怎么算：单次请求计算公式、同一请求在 5 个模型上的实际花费、输入与输出价差、缓存与推理 token，以及 AI 账单该看哪些字段。","date":"2026-07-21","updated":"2026-12-19","tags":["LLM token 成本","AI 账务","ATP"],"author":"hung-chien","authorTitle":"技术商务经理","tldr":["单次请求的 LLM token 成本 = 输入 token × 输入单价 + 输出 token × 输出单价，单价按每 100 万 token 计。claude-sonnet-4-6（$3 / $15）处理 1,284 个输入与 412 个输出 token，成本是 $0.010032，也就是 1.0032 点 ATP 点数。","同一笔请求在 gpt-5.5 上是 $0.01878，在 qwen-3-7-flash 上是 $0.00009208，相差 204 倍。模型选择对账单的影响，大于其他任何单一设置。","常见模型的输出单价是输入的 2 到 6 倍，推理 token 也按输出计费。读账单时先按项目与模型看，再趁 7 天的请求日志还在时追到单笔请求。"],"faq":[{"q":"LLM token 成本怎么计算？","a":"把输入 token 乘以模型的输入单价、输出 token 乘以输出单价，由于单价按每 100 万 token 计，各自再除以 1,000,000，最后相加。例如 claude-sonnet-4-6（$3 / $15）处理 1,284 个输入与 412 个输出 token，成本是 $0.003852 + $0.00618 = $0.010032。"},{"q":"为什么输出 token 比输入 token 贵？","a":"厂商对生成的定价高于读取。按 ATP 价格，gpt-5.5 的输出是输入的 6 倍、claude-sonnet-4-6 是 5 倍、deepseek-v4-flash 是 2 倍，所以提示短、回答长的请求，成本大多落在输出上。"},{"q":"推理 token 要付费吗？","a":"要。OpenAI 与 Anthropic 都把推理（thinking）token 按输出 token 计费，即使它不会出现在回答里。在 claude-sonnet-4-6 上多用 1,500 个 thinking token，单次请求就多 $0.0225。"},{"q":"在 ATP Token 上一次请求会扣多少点数？","a":"1 点 = 0.01 美元，所以点数 = 美元成本 × 100。$0.010032 的请求扣 1.0032 点。余额显示到小数点后四位。"},{"q":"ATP 的请求日志保留多久？","a":"请求日志保留 7 天，用于排查问题。计费以账务事件（billing events）为准，控制台以 90 天账本呈现。"}],"readingMinutes":5,"cover":"how-to-read-your-ai-bill","html":"$4"},"newer":{"slug":"why-ai-bills-explode-after-go-live","title":"为什么 LLM 成本在上线后暴涨：五个控制缺口与一个测算示例（2026）","date":"2026-07-29","cover":"why-ai-bills-explode-after-go-live"},"older":{"slug":"ai-governance-checklist","title":"AI 治理清单：模型 API 使用的 12 个可验证检查项（2026）","date":"2026-07-14","cover":"ai-governance-checklist"}}}]],["$L5","$L6","$L7"],"$L8"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"m6bRiV_T5W7QdbuPRthUp"}
-5:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1jwevguitou0r.css","precedence":"next"}]
-6:["$","script","script-0",{"src":"/_next/static/chunks/3tq9kpmr874c-.js","async":true}]
-7:["$","script","script-1",{"src":"/_next/static/chunks/23yr8t3uh89f6.js","async":true}]
-8:["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]
-b:null
+<li><a href="/zh-cn/blog/enterprise-ai-cost-management-guide/">大模型成本怎么降</a></li>
+<li><a href="/zh-cn/blog/why-ai-bills-explode-after-go-live/">大模型上线后账单为什么暴涨</a></li>
+<li><a href="/zh-cn/blog/what-is-the-agent-tax/">什么是智能体税</a></li>
+</ul>0:{"rsc":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"首页\",\"item\":\"https://atptoken.ai/zh-cn/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"观点\",\"item\":\"https://atptoken.ai/zh-cn/blog/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"大模型 token 费用怎么算：公式、五个模型实算、账单怎么看\",\"item\":\"https://atptoken.ai/zh-cn/blog/how-to-read-your-ai-bill/\"}]}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$3"}}]],["$","$L4",null,{"data":{"lang":"zh-CN","post":{"slug":"how-to-read-your-ai-bill","title":"大模型 token 费用怎么算：公式、五个模型实算、账单怎么看","metaTitle":"大模型 token 费用怎么算：公式和五个模型实算","description":"大模型 token 费用这样算：输入 token 乘输入单价，加上输出 token 乘输出单价。同一条客服回复在 gpt-5.5 上是 0.01878 美元，在 qwen-3-7-flash 上不到 0.0001 美元，相差 204 倍。","date":"2026-07-21","updated":"2026-12-19","tags":["大模型 token 费用","AI 账务","ATP"],"author":"Hung Chien","authorTitle":"技术商务经理","tldr":["单次请求的 token 费用 = 输入 token × 输入单价 + 输出 token × 输出单价，单价按每 100 万 token 计。claude-sonnet-4-6（$3 / $15）处理 1,284 个输入与 412 个输出 token，成本是 $0.010032，也就是 ATP Token 的 1.0032 点。","同一个请求在 gpt-5.5 上要 $0.01878，在 qwen-3-7-flash 上只要 $0.00009208，相差 204 倍。选哪个模型，对账单的影响比其他任何设置都大。","常见模型的输出单价是输入的 2 到 6 倍，推理 token 也按输出计费。看账单时先看项目和模型，再到请求记录里查具体的请求；请求记录只保留 7 天。"],"faq":[{"q":"大模型 token 费用怎么计算？","a":"输入 token 乘以模型的输入单价，输出 token 乘以输出单价；单价按每 100 万 token 计，所以两项都要除以 1,000,000，最后相加。例如 claude-sonnet-4-6（$3 / $15）处理 1,284 个输入与 412 个输出 token，成本是 $0.003852 + $0.00618 = $0.010032。"},{"q":"为什么输出 token 比输入 token 贵？","a":"因为厂商对生成内容的定价比读取内容高。按 ATP 价格，gpt-5.5 的输出单价是输入的 6 倍，claude-sonnet-4-6 是 5 倍，deepseek-v4-flash 是 2 倍，所以提示词短、回答长的请求，成本大多在输出上。"},{"q":"推理 token 要付费吗？","a":"要。OpenAI 与 Anthropic 都把推理（thinking）token 按输出 token 计费，即使它不会出现在回答里。在 claude-sonnet-4-6 上多用 1,500 个 thinking token，单次请求就多 $0.0225。"},{"q":"在 ATP Token 上一次请求会扣多少点数？","a":"1 点 = 0.01 美元，所以点数 = 美元成本 × 100。$0.010032 的请求扣 1.0032 点。余额显示到小数点后四位。"},{"q":"ATP 的请求记录保留多久？","a":"请求记录保留 7 天，用于排查问题。计费以账务事件（billing events）为准，在控制台可以查看 90 天的明细。"}],"readingMinutes":5,"cover":"how-to-read-your-ai-bill","html":"$5"},"newer":{"slug":"why-ai-bills-explode-after-go-live","title":"大模型上线后账单为什么暴涨：以一个客服机器人为例","date":"2026-07-29","cover":"why-ai-bills-explode-after-go-live"},"older":{"slug":"ai-governance-checklist","title":"AI 治理清单：企业用大模型 API 要查的 12 件事","date":"2026-07-14","cover":"ai-governance-checklist"}}}]],["$L6","$L7","$L8"],"$L9"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"bInKhrVMZ8xaj3zyKZHii"}
+6:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1jwevguitou0r.css","precedence":"next"}]
+7:["$","script","script-0",{"src":"/_next/static/chunks/11lni27c9qj3q.js","async":true}]
+8:["$","script","script-1",{"src":"/_next/static/chunks/43v4ze75u68pw.js","async":true}]
+9:["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]
+c:null

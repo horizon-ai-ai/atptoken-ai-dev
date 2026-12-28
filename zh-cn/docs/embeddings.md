@@ -4,11 +4,11 @@
 
 `POST /v1/embeddings`
 
-一次同步呼叫把文字、图片、音讯或影片转成向量。请求格式沿用 OpenAI 的 embeddings 结构，官方 `openai` SDK 只要改 base URL 就能用。Embedding 只按 **input tokens** 计费——没有 output 计量。费率见[价格页](https://atptoken.ai/zh-cn/pricing/)。
+一次同步调用把文本、图片、音频或视频转成向量。请求格式沿用 OpenAI 的 embeddings 接口，官方 `openai` SDK 改一下 base URL 就能用。Embedding 只按**输入 token** 计费，没有输出费用。费率见[价格页](https://atptoken.ai/zh-cn/pricing/)。
 
 ## 请求
 
-`input` 是一个字串或一个阵列；每个元素各回一个向量，顺序与送出时相同。字串以文字处理。图片、音讯或影片改送物件而不是字串，见「输入类型」。
+`input` 是一个字符串或一个数组；数组里的每个元素各返回一个向量，顺序与发送时相同。字符串按文本处理。图片、音频或视频要传对象，不能传字符串，见“输入类型”。
 
 ```curl
 curl https://api.atptoken.ai/v1/embeddings \
@@ -47,17 +47,17 @@ console.log(r.data.length, r.data[0].embedding.length);
 
 只有 `model` 与 `input` 必填。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 |---|---|---|
-| model | string · required | 下方表格里的向量模型 id，必须在项目的允许清单上。 |
-| input | string, object, or array of either · required | 要转成向量的内容。字串是文字；物件是一个内容片段（`inlineData` 或 `fileData`），或带 `parts` 阵列的完整内容。阵列会依序各回一个向量。 |
-| dimensions | integer | 向量长度。送模型支持的值（见表格）可取得较短的向量；不送就用模型原生长度。 |
-| encoding_format | string | 只回传 `float`。 |
-| user | string | 你自己追踪用的识别字串，不影响结果。 |
+| model | string · 必填 | 下方表格里的向量模型 id，项目必须有这个模型的权限。 |
+| input | string、object，或两者组成的数组 · 必填 | 要转成向量的内容。字符串表示文本；对象表示一个内容片段（`inlineData` 或 `fileData`），或带 `parts` 数组的完整内容。传数组时，按顺序为每个元素返回一个向量。 |
+| dimensions | integer | 向量长度。传模型支持的值（见表格）可以得到较短的向量；不传则用模型的原生长度。 |
+| encoding_format | string | 默认 `float`。`text-embedding-3-*` 也接受 `base64`。 |
+| user | string | 供你自己追踪用的标识字符串，不影响结果。 |
 
-## 回应
+## 响应
 
-```
+```json
 {
   "object": "list",
   "model": "gemini-embedding-2-text",
@@ -70,38 +70,45 @@ console.log(r.data.length, r.data[0].embedding.length);
 ```
 
 - `data[].index` 是该元素在 `input` 里的位置。
-- `usage.prompt_tokens` 是计费数量，为整个请求所有元素的加总。
-- 批次是全有或全无：任一元素失败，整个请求回错误、不计费。
+- `usage.prompt_tokens` 是计费用量，等于请求里所有元素的总和。
+- 一次请求里的元素要么全部成功，要么全部失败：任何一个元素失败，整个请求都会返回错误，不计费。
 
 ## 模型
 
-| Model | Native size | `dimensions` | Input per element |
+| 模型 | 原生维度 | `dimensions` | 每个元素的输入 |
 |---|---|---|---|
-| gemini-embedding-2-text | 3072 | 128 到 3072 | 文字，最多 8,192 tokens |
+| gemini-embedding-2-text | 3072 | 128 到 3072 | 文本，最多 8,192 token |
 | gemini-embedding-2-image | 3072 | 128 到 3072 | 图片（PNG、JPEG、WebP、BMP、HEIC、HEIF、AVIF），最多 6 张 |
-| gemini-embedding-2-audio | 3072 | 128 到 3072 | 音讯（MP3、WAV），最长 180 秒 |
-| gemini-embedding-2-video | 3072 | 128 到 3072 | 影片（MP4、MPEG），最长 120 秒 |
-| text-embedding-3-large | 3072 | 3072 以内任意值 | 文字，最多 8,191 tokens |
-| text-embedding-3-small | 1536 | 1536 以内任意值 | 文字，最多 8,191 tokens |
+| gemini-embedding-2-audio | 3072 | 128 到 3072 | 音频（MP3、WAV），最长 180 秒 |
+| gemini-embedding-2-video | 3072 | 128 到 3072 | 视频（MP4、MPEG），最长 120 秒 |
+| text-embedding-3-large | 3072 | 3072 以内任意值 | 仅支持文本，最多 8,192 token |
+| text-embedding-3-small | 1536 | 1536 以内任意值 | 仅支持文本，最多 8,192 token |
 
-四个 Gemini id 是同一个模型、依内容类型各一个计量。它们写进同一个 3072 维空间，所以不同 id 产生的向量可以互相比较——文字对图片、查询对影片都行。各 id 的费率见[价格页](https://atptoken.ai/zh-cn/pricing/)。
+四个 Gemini id 是同一个模型，按内容类型分开计费。生成的向量都在同一个 3072 维空间里，所以不同 id 的向量可以互相比较，例如用文本匹配图片、用查询匹配视频。各 id 的费率见[价格页](https://atptoken.ai/zh-cn/pricing/)。
+
+### 长度上限
+
+- **`text-embedding-3-*`：** 每个元素最多 8,192 个 token。超过时整个请求返回 `400`，不会截断内容。上限按元素分别计算，所以一个请求里可以放两个各 5,000 token 的元素。
+- **`gemini-embedding-2-*`：** 同一个请求的所有元素合计最多 8,192 个 token，超出的内容会被截断，不会报错。
 
 ## 输入类型
 
-`input` 的每个元素是下列其中一种：
+`input` 的每个元素是以下类型之一：
 
-| Element | Shape | What it becomes |
+| 元素 | 格式 | 转换结果 |
 |---|---|---|
-| 字串 | `"a passage of text"` | 一个文字片段 |
-| 内嵌数据 | `{ "inlineData": { "mimeType": "image/png", "data": "<base64>" } }` | 一个带着字节的片段 |
-| 文件参照 | `{ "fileData": { "mimeType": "image/png", "fileUri": "https://…" } }` | 一个由模型自行抓取的片段 |
+| 字符串 | `"a passage of text"` | 一个文本片段 |
+| 内嵌数据 | `{ "inlineData": { "mimeType": "image/png", "data": "<base64>" } }` | 一个包含文件数据的片段 |
+| 文件引用 | `{ "fileData": { "mimeType": "image/png", "fileUri": "https://…" } }` | 一个由模型自行下载的片段 |
 | 完整内容 | `{ "parts": [ { "text": "…" }, { "inlineData": { … } } ] }` | 多个片段，合成一个向量 |
 
-物件原样转送。模型用不了的片段——未知的栏位、超过限制的文件、抓不到的网址——会回 `400`，消息是模型自己的说法。
+三种对象写法只适用于 `gemini-embedding-2-*`。`text-embedding-3-*` 只接受文本，传对象会返回 `400`。
+
+遇到模型无法处理的片段（未知字段、超过限制的文件、无法访问的 URL），会返回 `400`，并附上模型自己的报错信息。
 
 #### 带图片的请求
 
-```
+```bash
 curl https://api.atptoken.ai/v1/embeddings \
   -H "Authorization: Bearer $ATP_API_KEY" \
   -H "Content-Type: application/json" \
@@ -115,22 +122,29 @@ curl https://api.atptoken.ai/v1/embeddings \
 
 > **id 决定费率**
 >
-> 每个 Gemini id 都收所有元素类型，请求按你呼叫的 id 费率计费。图片请走 `gemini-embedding-2-image`、音讯走 `-audio`、影片走 `-video`、文字走 `-text`。
+> 每个 Gemini id 都接受所有元素类型，请求按你调用的 id 计费。图片用 `gemini-embedding-2-image`，音频用 `-audio`，视频用 `-video`，文本用 `-text`。
 
 ## 计费
 
-Embedding 只按 input tokens 计费。Gemini 各 id 的 token 数依内容而定：文字照 tokens 计、图片每张 258 tokens、音讯每秒 25 tokens、影片每帧 66 tokens（每秒一帧）。含多个片段的元素，计费是各片段的加总。所有元素共用一个 8,192 tokens 的视窗，超过的内容会被截掉而不是拒收。tokens 如何换算成点数见[点数](https://atptoken.ai/zh-cn/docs/credits/)。
+Embedding 只按输入 token 计费。Gemini 各 id 的 token 数取决于内容：
+
+- 文本：按 token 计
+- 图片：每张 258 个 token
+- 音频：每秒 25 个 token
+- 视频：每帧 66 个 token，每秒一帧
+
+包含多个片段的元素，按各片段之和计费。token 怎么换算成点数见[点数如何运作](https://atptoken.ai/zh-cn/docs/credits.md)。
 
 ## 错误
 
-- 400 — `input` 缺少或为空，或模型拒收某个元素：未知的栏位、超过限制的文件、抓不到的网址。消息是模型自己的说法。
-- 402 — `insufficient_quota`：余额用完。不要重试，先加值。
-- 403 — 模型不在项目的允许清单上，不是密钥或余额的问题。
-- 422 — `embedding_error`：这个 id 对你的项目不是以向量模型提供。用 `GET /v1/project/models` 核对。
-- 429 — 被限流，或这个模型现在没有容量。依 `Retry-After` 重试。
+- 400 — 没传 `input` 或内容为空，或模型拒绝了某个元素：未知字段、超过限制的文件、无法访问的 URL。报错信息由模型返回。
+- 402 — `insufficient_quota`：余额用完。不要重试，先充值。
+- 403 — 项目没有这个模型的权限，不是密钥或余额的问题。
+- 422 — `embedding_error`：这个 id 在你的项目里不是向量模型。用 `GET /v1/project/models` 核对。
+- 429 — 被限流，或这个模型当前没有可用容量。按 `Retry-After` 重试。
 
 ## 下一步
 
-- [模型探索](https://atptoken.ai/zh-cn/docs/models/) — 列出项目可呼叫的所有模型 id，含向量模型。
-- [媒体模型](https://atptoken.ai/zh-cn/docs/media/) — 同一把密钥的图像、影片与语音生成。
-- [点数](https://atptoken.ai/zh-cn/docs/credits/) — 计费 tokens 如何换算成点数。
+- [模型查询](https://atptoken.ai/zh-cn/docs/models.md) — 列出项目可调用的所有模型 id，包括向量模型。
+- [媒体模型](https://atptoken.ai/zh-cn/docs/media.md) — 用同一把密钥生成图像、视频和语音。
+- [点数如何运作](https://atptoken.ai/zh-cn/docs/credits.md) — 计费 token 怎么换算成点数。

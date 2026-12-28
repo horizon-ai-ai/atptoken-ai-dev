@@ -4,7 +4,7 @@
 
 `POST /omni/media/v1/audio/generations/tasks`
 
-`fish-s2-pro` 是文字轉語音（text-to-speech）模型。它是非同步的：建立任務、輪詢到狀態終止，再下載有效期 24 小時的簽名 `audio_url`。
+`fish-s2-pro` 是文字轉語音（text-to-speech）模型。呼叫是非同步的：先建立任務，輪詢到任務結束，再於 24 小時內從 `audio_url` 的簽章 URL 下載音檔。
 
 ## 一覽
 
@@ -18,17 +18,18 @@
 
 ## 請求
 
-```
+```bash
+KEY=$(uuidgen)  # one key per task; reuse it only to resend this request
 curl https://api.atptoken.ai/omni/media/v1/audio/generations/tasks \
   -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
-  -H "Idempotency-Key: tts-job-001" \
+  -H "Idempotency-Key: $KEY" \
   -d '{ "model": "fish-s2-pro", "text": "Hello from ATP Token.", "format": "mp3" }'
 # → 202 { "id": "aud_..." }
 ```
 
-輪詢、簽名網址、錯誤與其他參數見[語音生成 (TTS)](https://atptoken.ai/zh-tw/docs/media-audio/)。
+輪詢、簽章 URL、錯誤與其他參數見[語音生成 (TTS)](https://atptoken.ai/zh-tw/docs/media-audio.md)。
 
 ## 下一步
 
-- [語音生成 (TTS)](https://atptoken.ai/zh-tw/docs/media-audio/) — 建立、輪詢、下載與錯誤。
-- [媒體模型](https://atptoken.ai/zh-tw/docs/media/) — 各媒體介面的比較。
+- [語音生成 (TTS)](https://atptoken.ai/zh-tw/docs/media-audio.md) — 建立、輪詢、下載與錯誤。
+- [媒體模型](https://atptoken.ai/zh-tw/docs/media.md) — 各媒體端點的比較。

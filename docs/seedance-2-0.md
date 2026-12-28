@@ -4,7 +4,7 @@
 
 `POST /omni/media/v1/contents/generations/tasks`
 
-The Seedance family supports text-to-video, image-to-video, first and last frame control, reference images, reference video and reference audio, with optional generated audio. Every Seedance model uses the endpoint and `content[]` format described in [Video generation](https://atptoken.ai/docs/media-video/): create a task, poll until it is terminal, then download `content.video_url`. If unsure, use `seedance-2-0`.
+The Seedance family supports text-to-video, image-to-video, first and last frame control, reference images, reference video and reference audio, with optional generated audio. Every Seedance model uses the endpoint and `content[]` format described in [Video generation](https://atptoken.ai/docs/media-video.md): create a task, poll until it is terminal, then download `content.video_url`. If you're not sure which one to use, start with `seedance-2-0`.
 
 ## Choose a model
 
@@ -17,7 +17,7 @@ The Seedance family supports text-to-video, image-to-video, first and last frame
 
 > **Check which models this key can use**
 >
-> Call `GET https://api.atptoken.ai/v1/project/models` with the same key you create tasks with; it is the project's complete list (`/v1/models` lists chat models only). A model missing from a list is not necessarily unusable; without permission, create returns `403` and nothing is billed.
+> Call `GET https://api.atptoken.ai/v1/project/models` with the same key you create tasks with; it is the project's complete list (`/v1/models` lists chat models only). If your project doesn't have access to a model, creating the task returns `403` and nothing is billed.
 >
 > The model ID is `seedance-2-0-mini`. `seedance-2-mini` is not an alias for it and returns `400 InvalidParameter`.
 
@@ -31,7 +31,7 @@ The Seedance family supports text-to-video, image-to-video, first and last frame
 | References | One or more `reference_image`, `reference_video` or `reference_audio` parts |
 | Generated audio | `generate_audio: true` |
 
-First/last frame and references are different operations. A first frame becomes the opening shot of the video; a reference image only supplies a look, style or character and is not used as the opening shot.
+First and last frames work differently from references. A first frame becomes the opening shot of the video; a reference image only supplies a look, style or character and is not used as the opening shot.
 
 ### Supported media combinations
 
@@ -67,7 +67,7 @@ First/last frame and references are different operations. A first frame becomes 
 | `content` | Text plus optional media parts | | Required. |
 | `resolution` | Per model, see "Choose a model" | `480p` | `480p` is good for low-cost tests. `4k` is `seedance-2-0` only; the fast and mini models top out at `720p`. |
 | `ratio` | `16:9, 9:16, 4:3, 3:4, 1:1, 21:9, adaptive` | `16:9` | See below for requests with a first frame. |
-| `duration` | Whole seconds, see "Choose a model" | `4` | `4` is the cheapest functional test. `seedance-2-5` also takes `-1`: the model uses its default length, which usually follows the input video when there is one; billed on the actual output length. |
+| `duration` | Whole seconds, see "Choose a model" | `4` | Use `4` for the lowest-cost test. `seedance-2-5` also takes `-1`: the model uses its default length, which usually follows the input video when there is one; billed on the actual output length. |
 | `generate_audio` | `true`, `false` | `false` | Ask the model to generate a soundtrack too. |
 | `return_last_frame` | `true`, `false` | | When enabled, a finished task also carries `content.last_frame_url`. |
 | `output_format` | `mp4`, `mov` | `mp4` | `seedance-2-5` only. |
@@ -79,7 +79,7 @@ First/last frame and references are different operations. A first frame becomes 
 
 ## Passing media
 
-`content[].image_url.url` can hold a public `https://` URL, base64, or an `asset://…` URI (`AssetUri`) from the asset API. How to register assets, common mistakes and queueing rules are in [Video generation](https://atptoken.ai/docs/media-video/) under "Passing media".
+`content[].image_url.url` can hold a public `https://` URL, a base64 data URI (`data:image/jpeg;base64,…`), or an `asset://…` URI (`AssetUri`) from the asset API. If a model answers `invalid_parameters` to a data URI, use a public URL. How to register assets, common mistakes and queueing rules are in [Video generation](https://atptoken.ai/docs/media-video.md) under "Passing media".
 
 | Model | Public URL | Asset (`asset://`) |
 | --- | --- | --- |
@@ -94,26 +94,27 @@ A `/v1/files` file id (`an_…`) is not a media URL and returns `400`.
 >
 > When registering assets for `seedance-2-0` or `seedance-2-0-mini`, a `name` over 64 characters still gets 200 at registration, but `assets/get` reports failure (`InvalidParameter.Name`) and the task gets `ATP_ASSET_FAILED`.
 >
-> This is not intermittent: shorten `name`; there is no need to switch to public URLs.
+> Retrying won't help. Shorten `name`; you don't need to switch to public URLs.
 
 ### Photos of real people
 
-A public URL of a photo of a real person can be rejected with `400 … may contain real person`. When that happens, register the same image as an asset and pass the `AssetUri`; no identity verification is needed. `seedance-2-0-fast` cannot use assets, so **real-person photos and `-fast` do not go together**; use `seedance-2-0` or `seedance-2-5`. If your product requires identity verification, the flow is in [Video generation](https://atptoken.ai/docs/media-video/) under "Photos of real people".
+A public URL of a photo of a real person can be rejected with `400 … may contain real person`. When that happens, register the same image as an asset and pass the `AssetUri`; no identity verification is needed. `seedance-2-0-fast` cannot use assets, so **don't use `-fast` with photos of real people**; use `seedance-2-0` or `seedance-2-5`. If your product requires identity verification, the flow is in [Video generation](https://atptoken.ai/docs/media-video.md) under "Photos of real people".
 
 ## Examples
 
-Every example below is sent to the same endpoint:
+All the examples below use the same endpoint:
 
 ```bash
+KEY=$(uuidgen)  # one key per task; reuse it only to resend this request
 curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
   -H "Authorization: Bearer $ATP_API_KEY" \
   -H "Content-Type: application/json" \
-  -H "Idempotency-Key: my-video-job-001" \
+  -H "Idempotency-Key: $KEY" \
   --data-binary @request.json
 # → 202 { "id": "cgt_..." }
 ```
 
-Save any of the bodies below as `request.json`. When you resend the same request after a network failure, reuse the same `Idempotency-Key`; use a new key for a new piece of work.
+Save any of the bodies below as `request.json`. When you resend the same request after a network failure, reuse the same `Idempotency-Key`; use a new key for a new task.
 
 ### Text-to-video
 
@@ -192,19 +193,19 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks/cgt_xxx \
   -H "Authorization: Bearer $ATP_API_KEY"
 ```
 
-Keep polling until `status` is `succeeded`, `failed`, `cancelled` or `expired`. On success, download the video from `content.video_url`.
+Keep polling until `status` is `succeeded`, `failed`, `cancelled` or `expired`. On success, download the video from `content.video_url`. [Video generation](https://atptoken.ai/docs/media-video.md) has a full Python example under "Python example".
 
 The URL expires after **24 hours**: the status stays `succeeded`, but `video_url` becomes `null` and `expired: true` appears. Copy the file to your own storage within that window.
 
 ## Billing
 
-Video is billed on video tokens, settled on actual usage once the task is terminal:
+Video is billed by video tokens, based on actual usage once the task finishes:
 
 ```text
 video_tokens = (in_dur + out_dur) × W × H × fps ÷ 1024
 ```
 
-`in_dur` is the input video length in seconds and `out_dur` the output length. When a model reports its own usage, that figure is used. Failed tasks are not billed. The cheapest end-to-end smoke test is `480p`, `duration: 4`, `generate_audio: false`.
+`in_dur` is the input video length in seconds and `out_dur` the output length. When a model reports its own usage, that figure is used. Failed tasks are not billed. The lowest-cost end-to-end smoke test is `480p`, `duration: 4`, `generate_audio: false`.
 
 **Price per second of output · 480p**
 
@@ -215,6 +216,6 @@ video_tokens = (in_dur + out_dur) × W × H × fps ÷ 1024
 
 ## Next steps
 
-- [Video generation](https://atptoken.ai/docs/media-video/) — endpoint reference, including accepted `url` forms, the asset API and error codes.
-- [Pricing](https://atptoken.ai/docs/pricing-model/) — how usage billing and per-model rates work.
-- [How credits work](https://atptoken.ai/docs/credits/) — how usage is deducted from credits.
+- [Video generation](https://atptoken.ai/docs/media-video.md) — endpoint reference, including accepted `url` forms, the asset API and error codes.
+- [Pricing](https://atptoken.ai/docs/pricing-model.md) — how usage billing and per-model rates work.
+- [How credits work](https://atptoken.ai/docs/credits.md) — how usage is deducted from credits.

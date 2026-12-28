@@ -2,23 +2,23 @@
 
 > Source: https://atptoken.ai/zh-cn/docs/sdk-anthropic/
 
-直接用官方 Anthropic SDK，不改任何东西。把 base URL 设成 Gateway（不用加 `/v1`——SDK 会自己补上 `/v1/messages`）、带一把项目（project） API 密钥，并呼叫项目允许、且在 `/v1/messages` 服务的模型。
+官方 Anthropic SDK 可以直接用。把 base URL 设成 Gateway（不用加 `/v1`，SDK 会自动补上 `/v1/messages`），填上项目（project）的 API 密钥，就能调用项目已启用、支持 `/v1/messages` 的模型。
 
-## 设定客户端
+## 设置客户端
 
-| 设定 | 值 |
+| 设置 | 值 |
 |---|---|
 | Base URL | `https://api.atptoken.ai` |
 | 验证 | `x-api-key: atp-…`（SDK 默认；`Authorization: Bearer` 也可以） |
-| 模型 | 项目允许、在 `/v1/messages` 服务的模型——从 GET /v1/project/models 找 |
+| 模型 | 项目已启用、支持 `/v1/messages` 的模型（用 GET /v1/project/models 查） |
 
-不要去 `GET /v1/models` 找 Claude 模型：那是 OpenAI 的清单端点，多数 `claude-*` 不在上面。SDK 的 `models.list()` 打的也是 `/v1/models`，所以不会报错，只会少东西。Anthropic 没有自己的清单端点；完整清单请打 `GET /v1/project/models`。
+不要用 `GET /v1/models` 查 Claude 模型：那是 OpenAI 的清单端点，里面没有 `claude-*`。SDK 的 `models.list()` 请求的也是 `/v1/models`，所以不会报错，但看不到这些模型。Gateway 没有另外提供 Anthropic 格式的清单端点；完整清单请用 `GET /v1/project/models`。
 
-拿不在 `/v1/messages` 服务的模型来打，会回 `422`，消息会指名正确的入口。
+文本模型不支持 `/v1/messages` 时返回 `422`，报错信息会给出正确的端点。
 
-## 送出第一个请求
+## 发送第一个请求
 
-```
+```Python
 from anthropic import Anthropic
 
 client = Anthropic(base_url="https://api.atptoken.ai", api_key="atp-...")
@@ -31,18 +31,33 @@ msg = client.messages.create(
 print(msg.content[0].text)
 ```
 
-## 串流与 system prompt
+```Node.js
+import Anthropic from "@anthropic-ai/sdk";
 
-这个入口有三件事要做对：
+const client = new Anthropic({ baseURL: "https://api.atptoken.ai", apiKey: "atp-..." });
+const msg = await client.messages.create({
+  model: "<model from GET /v1/project/models>",
+  max_tokens: 256,
+  stream: false,
+  messages: [{ role: "user", content: "hi" }],
+});
+console.log(msg.content[0].text);
+```
 
-- `max_tokens` 是必填（OpenAI 那边不是）。
-- 要带 `anthropic-version` header；SDK 会自动帮你送，自己发请求的写法见 [/v1/messages](https://atptoken.ai/zh-cn/docs/messages/)。
-- `stream` 在这里默认是 `true`，跟 Anthropic 官方相反，所以请明确送。要 SSE 用 `stream=True`（见 [Anthropic SSE](https://atptoken.ai/zh-cn/docs/sse-anthropic/)），要单一 JSON 回应用 `stream=False`。
+## 流式输出和系统提示词
 
-最上层 `system` 栏位可以是字串，也可以是文字区块阵列。
+调用这个端点要注意三点：
+
+- `max_tokens` 是必填（OpenAI 格式不是）。
+- 请求头要带 `anthropic-version`；SDK 会自动带上，自己发请求的写法见 [/v1/messages](https://atptoken.ai/zh-cn/docs/messages.md)。
+- `stream` 不传或传 `false`，会返回一个 JSON；要流式输出就传 `true`，见 [Anthropic SSE](https://atptoken.ai/zh-cn/docs/sse-anthropic.md)。
+
+顶层的 `system` 字段可以是字符串，也可以是文本块数组。
+
+要用工具，直接复制[工具调用](https://atptoken.ai/zh-cn/docs/messages.md#工具调用)里两个请求的完整示例。
 
 ## 下一步
 
-- [/v1/messages](https://atptoken.ai/zh-cn/docs/messages/) — 完整端点规格
-- [Anthropic SSE](https://atptoken.ai/zh-cn/docs/sse-anthropic/) — 串流时要读的事件序列
-- [在 ATP 上跑 Claude Code](https://atptoken.ai/zh-cn/docs/cb-claude-code/) — 把 Claude Code 指向 Gateway
+- [/v1/messages](https://atptoken.ai/zh-cn/docs/messages.md) — 端点的全部参数
+- [Anthropic SSE](https://atptoken.ai/zh-cn/docs/sse-anthropic.md) — 流式输出时要读的事件序列
+- [在 ATP 上运行 Claude Code](https://atptoken.ai/zh-cn/docs/cb-claude-code.md) — 把 Claude Code 指向 Gateway

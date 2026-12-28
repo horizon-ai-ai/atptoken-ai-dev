@@ -1,28 +1,28 @@
-# From one request to month-end reconciliation
+# Reconcile API usage: from one request to month end
 
 > Source: https://atptoken.ai/docs/console-reconcile/
 
-Follow one request through the Console — Request logs, Credit charges, Runway, and the month-end reconciliation CSV.
+Trace one request through the Console, from Request logs to Credit charges, then check your Runway and export the month-end reconciliation CSV.
 
 ## Before you start
 
-- A project API key that has already sent at least one request. The [Quickstart](https://atptoken.ai/docs/quickstart/) gets you there.
-- The request ID of the call you want to trace. Every response carries it in the `x-request-id` header, and the `id` in the response body is the same value.
+- A project API key that has already sent at least one request. The [Quickstart](https://atptoken.ai/docs/quickstart.md) gets you there.
+- The request ID of the call you want to trace. Take it from the `x-request-id` header, which every response carries. On `/v1/chat/completions` and `/v1/messages` the `id` in the body is the same value; on other endpoints it is not.
 - All four views live under **Usage** in the Console sidebar, as tabs: Usage, Request logs, Credit charges, and Reconciliation. The workspace and project filters at the top of the Usage page set the scope for every tab.
 
 ## 1. Find the request in Request logs
 
 Open **Usage → Request logs**. On the Console overview, **View all** next to **Recent requests** opens the same tab.
 
-Filter by time range (the last 24 hours by default; logs are kept for 7 days), **Status**, **Model**, or **Request ID** — paste the full request ID. Filters apply as soon as you change them.
+Filter by time range (the last 24 hours by default; logs are kept for 7 days), **Status**, **Model**, or **Request ID** (paste the full ID). Filters apply as soon as you change them.
 
 | Column | What it shows |
 |---|---|
-| Request ID | The request ID, with a copy button. Quote it when you contact support |
+| Request ID | The request ID, with a copy button. Include it when you contact support |
 | Time | Shown in your local timezone |
 | Model | The model id the request called |
 | Caller | The key label for API calls, or the signed-in person for calls made from the Studio |
-| Status | The HTTP status code. A code of 400 or above links to its entry in [Error codes](https://atptoken.ai/docs/errors/) |
+| Status | The HTTP status code. A code of 400 or above links to its entry in [Error codes](https://atptoken.ai/docs/errors.md) |
 | Credits | Credits charged for this request, or its charge status |
 | Request usage | The usage this request reported |
 
@@ -78,17 +78,17 @@ Credits in the CSV have six decimal places. The file is UTF-8 with a BOM and CRL
 
 > **Re-check before you close the month**
 >
-> When media tasks are not yet posted to the ledger, Reconciliation shows how many are still pending — totals may still change.
+> When media tasks are not yet posted to the ledger, Reconciliation shows how many are pending, and totals may still change.
 
 ## Check that it worked
 
 - The Request ID from your response appears in both Request logs and Credit charges.
 - The `TOTAL` row of the CSV matches **Month total** on the Reconciliation tab.
 - Reconciliation covers your own keys and console session. For the whole organization's monthly total, use the period total in Credit charges.
-- Credit charges and the Usage CSV use UTC months; Reconciliation uses Taiwan months. The first 8 hours of a Taiwan month fall in the previous UTC month, so the two totals can differ at the edges.
+- Credit charges and the Usage CSV use UTC months; Reconciliation uses Taiwan months. The first 8 hours of a Taiwan month fall in the previous UTC month, so the two totals can differ around the start and end of a month.
 
 ## Next steps
 
-- [Usage & logs](https://atptoken.ai/docs/monitoring/) — The three places that show what happened and what it cost.
-- [How credits work](https://atptoken.ai/docs/credits/) — Available, received, and used credits.
-- [Error codes](https://atptoken.ai/docs/errors/) — What each status code in Request logs means.
+- [Usage & logs](https://atptoken.ai/docs/monitoring.md) — The three places that show what happened and what it cost.
+- [How credits work](https://atptoken.ai/docs/credits.md) — Available, received, and used credits.
+- [Error codes](https://atptoken.ai/docs/errors.md) — What each status code in Request logs means.

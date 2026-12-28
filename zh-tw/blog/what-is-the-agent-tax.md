@@ -1,19 +1,19 @@
-# 什麼是 agent tax？一步步算出 AI agent 的成本（2026）
+# Agent tax 是什麼？AI agent 為什麼特別花 token
 
 > 來源: https://atptoken.ai/zh-tw/blog/what-is-the-agent-tax/
-> 發表於: 2026-07-31 · 作者: hung-chien (技術商務經理)
+> 發表於: 2026-07-31 · 作者: Hung Chien (技術商務經理)
 
-AI agent 成本會隨步數增加，因為每一步都重送整段上下文。逐行試算一個 20 步的 agent，並整理五個降低 agent tax 的做法。
+Agent tax 是 AI agent 每走一步都重送整段上下文，因此多付的 token 成本。用 claude-sonnet-4-6 跑一項 20 步的任務約 1.77 美元，單輪對話只要 0.03 美元；先把工具輸出摘要，成本大約減半。
 
 ## 重點摘要
 
-- Agent tax 是用多次模型呼叫完成一項工作所多出的 token 成本，因為每次呼叫都會重送不斷變長的上下文。
-- 一個 20 步的 agent，基礎上下文 8,000 token、每步增加 2,000 token，總共讀入 540,000 個輸入 token：在 claude-sonnet-4-6 上每項任務約 1.77 美元，單輪對話只要 0.03 美元。
-- 把工具輸出先摘要，成本約可減半；專案分配額度則替成本設上限。每項完成任務的成本，要把自己的任務 ID 對應到 request ID 來算。
+- Agent 要呼叫模型很多次才能完成一項工作，每次都重送越來越長的上下文，因此多出來的 token 成本就叫 agent tax。
+- 一個 20 步的 agent，基礎上下文 8,000 token、每步增加 2,000 token，總共會讀入 540,000 個輸入 token。用 claude-sonnet-4-6 跑，每項任務約 1.77 美元，單輪對話只要 0.03 美元。
+- 先把工具輸出摘要，成本大約減半；替專案設好點數額度，花費就有上限。想知道完成一項任務花多少錢，要把自己的任務 ID 和 request ID 對起來算。
 
-Agent tax 是 AI agent 為了完成一項工作，每一步都重送整段且不斷變長的上下文，因而多付的 token 成本。單輪對話只為上下文付一次錢；20 步的 agent 要付 20 次，而且每次都比上一次大一點。以下用 ATP 價格逐行計算一項 agent 任務，再整理影響最大的五個做法。
+AI agent 要走很多步才能完成一項工作，每一步都會重送整段上下文，而且越送越長，因此多付的 token 成本就叫 agent tax。單輪對話只為上下文付一次錢；20 步的 agent 要付 20 次，而且每次都比上一次多一點。同一個模型、同樣的 ATP 價格，三種跑法差這麼多：
 
-| 執行形態 | 輸入 token | 輸出 token | claude-sonnet-4-6 成本 |
+| 跑法 | 輸入 token | 輸出 token | claude-sonnet-4-6 成本 |
 |---|---|---|---|
 | 單輪對話 | 8,000 | 500 | 0.03 美元 |
 | 20 步 agent | 540,000 | 10,000 | 1.77 美元 |
@@ -41,13 +41,13 @@ Agent tax 是 AI agent 為了完成一項工作，每一步都重送整段且不
 
 同樣的基礎上下文若用單輪回答，在 claude-sonnet-4-6 上是 8,000 × 3/M + 500 × 15/M = 0.024 + 0.0075 = 0.0315 美元。Agent 任務約是它的 56 倍。這個倍數就是 agent tax：費率沒變，變的是 token 數量。
 
-Anthropic 公布過一個實際數字：在 Claude Code 中，隊友以 plan 模式執行時，agent teams 的 token 用量約為一般工作階段的 7 倍，因為每個隊友都有自己的上下文視窗（[Claude Code 費用說明](https://code.claude.com/docs/en/costs)）。
+Anthropic 公布過一個實際數字：在 Claude Code 中，隊友（teammate）以 plan 模式執行時，agent teams 的 token 用量約為一般工作階段的 7 倍，因為每個隊友都有自己的上下文視窗（[Claude Code 費用說明](https://code.claude.com/docs/en/costs)）。
 
 ## 降低 agent tax 的五個做法
 
 ### 1. 限制步數
 
-輸入大致隨步數的平方成長，貴的是後段的步驟。設定硬性上限，達到時回傳明確的失敗。如果同一項任務 12 步就能完成，輸入降到 12 × 8,000 + 2,000 × 66 = 228,000 token，每項任務從 1.77 美元降為 0.77 美元。
+輸入大致隨步數的平方成長，貴的是後段的步驟。替步數設一個上限，到了就停下來，明確回報失敗。如果同一項任務 12 步就能完成，輸入降到 12 × 8,000 + 2,000 × 66 = 228,000 token，每項任務從 1.77 美元降為 0.77 美元。
 
 ### 2. 工具輸出進入上下文前先摘要
 
@@ -61,43 +61,41 @@ Anthropic 公布過一個實際數字：在 Claude Code 中，隊友以 plan 模
 - Flash：378,000 × 0.2/M + 7,000 × 0.4/M = 0.0756 + 0.0028 = 0.078 美元
 - 合計：每項任務約 0.61 美元，比全用 Sonnet 少 66%
 
-切換前先用自己的任務測試品質；[DeepSeek 與 Claude 比較](https://atptoken.ai/zh-tw/compare/deepseek-vs-claude/)可以當起點。
+切換前先用自己的任務測試品質；[DeepSeek vs Claude](https://atptoken.ai/zh-tw/compare/deepseek-vs-claude/) 可以當起點。
 
-### 4. 在供應商支援時使用 prompt caching
+### 4. 供應商有支援，就用 prompt caching
 
-Agent 的大部分輸入，是上一步已經送過的前綴。在 20 步範例中，540,000 個輸入 token 有 494,000 個是重複內容，所以在快取讀取以低於基本輸入的費率計算時，大部分輸入成本都能受益。快取有存活時間，等待慢速工具的步驟可能錯過快取。要依賴這個做法前，先確認你的供應商如何計算快取 token。
+Agent 的大部分輸入，是上一步已經送過的前綴。在 20 步範例中，540,000 個輸入 token 有 494,000 個是重複內容，所以只要供應商對快取讀取收較低的費率，大部分輸入成本都能降下來。快取有存活時間，某一步如果要等很慢的工具，快取可能已經失效。採用這個做法之前，先確認你的供應商怎麼計算快取 token。
 
 ### 5. 給每個 agent 獨立的預算
 
-把每個 agent 放進自己的專案，並分配點數給它。專案只能花被分配到的額度，餘額用完後請求會回傳 `402`，卡住的迴圈會停在上限，而不是拖到月底才被發現。每月 10,000 項 Sonnet 任務，分配額度就是 1,770,000 點（1 點 = 0.01 美元）。設定方式見[設定有預算上限的團隊](https://atptoken.ai/zh-tw/docs/cb-budget-caps)。
+每個 agent 開一個專案，各撥一筆點數。專案用多少就從這筆額度扣多少，餘額用完後請求會回傳 `402`，卡住的迴圈到上限就會停，不會拖到月底才發現。每月 10,000 項 Sonnet 任務，要撥 1,770,000 點（1 點 = 0.01 美元）。設定方式請參考[建立團隊並設定預算上限](https://atptoken.ai/zh-tw/docs/cb-budget-caps)。
 
-## 如何衡量每項完成任務的成本
+## 怎麼算完成一項任務的成本
 
 閘道看得到請求，但只有你的應用程式知道哪些請求屬於同一項任務。ATP 的每個回應都帶有 `x-request-id` 標頭。把它和你自己的任務或工作階段 ID、步驟編號，以及任務最後是否成功一起記錄。
 
 接著：
 
 1. 從請求紀錄取出這些 request ID 對應的列，每列顯示模型、狀態與輸入／輸出 token（[用量與紀錄](https://atptoken.ai/zh-tw/docs/monitoring)）。紀錄保留 7 天，請每週用[請求紀錄 API](https://atptoken.ai/zh-tw/docs/console-api-logs) 匯出。
-2. 把 token 乘上模型價格，依任務加總。
+2. 把 token 乘上模型價格（[價格頁](https://atptoken.ai/zh-tw/pricing)），依任務加總。
 3. 用總成本（包含失敗與中途放棄的任務）除以完成的任務數。
 
-失敗的任務要算進分子。成功率 80%、每次嘗試 1.77 美元的 agent，每項完成任務的成本是 1.77 / 0.8 = 2.21 美元。
+失敗的任務也要算進總成本。成功率 80%、每次嘗試 1.77 美元的 agent，平均完成一項任務的成本是 1.77 / 0.8 = 2.21 美元。
 
-紀錄裡要留意一種模式：內容為空的 `200`。在推理模型上，這通常代表 `max_tokens` 不足以涵蓋思考預算。ATP 通常會回報零用量、不扣點數，但沒有調高 `max_tokens` 就重試的 agent，會一直重複這個空回應（[錯誤](https://atptoken.ai/zh-tw/docs/errors)）。
-
-[了解計價方式](https://atptoken.ai/zh-tw/pricing)
+紀錄裡要留意一種情況：回傳 `200` 但內容是空的。在推理模型上，這通常代表 `max_tokens` 設得太低，模型光是思考就用完了。ATP 通常會回報零用量、不扣點數，但 agent 如果沒調高 `max_tokens` 就重試，只會一直拿到空回應（[錯誤碼](https://atptoken.ai/zh-tw/docs/errors)）。
 
 ## 延伸閱讀
 
-- [Claude Code 費用怎麼算：每位開發者一天多少錢，以及 10 項控管](https://atptoken.ai/zh-tw/blog/coding-agents-cost-control-checklist)
-- [為什麼 LLM 成本在上線後暴增](https://atptoken.ai/zh-tw/blog/why-ai-bills-explode-after-go-live)
-- [怎麼讀懂 AI 帳單](https://atptoken.ai/zh-tw/blog/how-to-read-your-ai-bill)
+- [Claude Code 團隊費用](https://atptoken.ai/zh-tw/blog/coding-agents-cost-control-checklist)
+- [LLM 上線後帳單為什麼暴增](https://atptoken.ai/zh-tw/blog/why-ai-bills-explode-after-go-live)
+- [LLM token 成本怎麼算](https://atptoken.ai/zh-tw/blog/how-to-read-your-ai-bill)
 
 ## 常見問題
 
 ### 跑一個 AI agent 要花多少錢？
 
-主要取決於步數與上下文增長，而不是每 token 的單價。一個從 8,000 token 開始、每步增加 2,000 token 的 20 步 agent，會讀入 540,000 個輸入 token、寫出 10,000 個輸出 token，以每百萬 token 3／15 美元計，每項任務約 1.77 美元。
+以每百萬 token 3／15 美元計，20 步的 agent 完成一項任務約 1.77 美元：從 8,000 token 開始，每步增加 2,000 token，總共讀入 540,000 個輸入 token、寫出 10,000 個輸出 token。單價之外，主要看步數，以及上下文每一步增加多少。
 
 ### 為什麼 AI agent 比一般對話 API 貴？
 
@@ -109,7 +107,7 @@ Agent 的大部分輸入，是上一步已經送過的前綴。在 20 步範例�
 
 ### 怎麼降低 AI agent 的 token 成本？
 
-限制步數、工具輸出進入上下文前先摘要、子步驟改用費率較低的模型、在供應商以較低費率計算快取讀取時使用 prompt caching，並給每個 agent 專案獨立的點數分配。
+限制步數、工具輸出進入上下文前先摘要、子步驟改用費率較低的模型、供應商對快取讀取收較低費率時就用 prompt caching，並替每個 agent 專案各撥一筆點數。
 
 ---
 

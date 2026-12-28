@@ -1,12 +1,12 @@
 1:"$Sreact.fragment"
-9:I[51713,["/_next/static/chunks/202wiri26ie6y.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/43apxzu9figkw.js","/_next/static/chunks/3tq9kpmr874c-.js","/_next/static/chunks/23yr8t3uh89f6.js"],"default"]
-b:I[97367,["/_next/static/chunks/202wiri26ie6y.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/43apxzu9figkw.js"],"OutletBoundary"]
+9:I[51713,["/_next/static/chunks/28evjad7k9get.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/00c9bnoozti87.js","/_next/static/chunks/11lni27c9qj3q.js","/_next/static/chunks/43v4ze75u68pw.js"],"default"]
+b:I[97367,["/_next/static/chunks/28evjad7k9get.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/00c9bnoozti87.js"],"OutletBoundary"]
 c:"$Sreact.suspense"
 :HL["/_next/static/chunks/1jwevguitou0r.css","style"]
-2:T4b1,{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI governance checklist: 12 verifiable checks for model API usage (2026)","description":"AI governance checklist for model API usage: 12 checks with an owner, a done criterion and audit evidence for each, mapped to the NIST AI RMF framework.","datePublished":"2026-07-14","dateModified":"2026-12-19","inLanguage":"en","keywords":"AI governance, AI governance checklist, ATP","url":"https://atptoken.ai/en/blog/ai-governance-checklist/","mainEntityOfPage":"https://atptoken.ai/en/blog/ai-governance-checklist/","image":"https://atptoken.ai/og/en/blog/ai-governance-checklist.jpg","author":{"@type":"Person","name":"hung-chien","jobTitle":"Technical Partnerships Manager","worksFor":{"@id":"https://www.horizon-ai.ai/#organization"}},"publisher":{"@id":"https://www.horizon-ai.ai/#organization"},"isPartOf":{"@type":"Blog","@id":"https://atptoken.ai/#blog","name":"ATP Token Blog","url":"https://atptoken.ai/blog/","description":"Field notes from the ATP Token team on AI governance, usage accounting, and running many models in production with one key.","inLanguage":"en","publisher":{"@id":"https://www.horizon-ai.ai/#organization"}}}3:T83b,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an AI governance checklist?","acceptedAnswer":{"@type":"Answer","text":"An AI governance checklist is a list of controls a company can verify, each with an owner and evidence, showing that AI use is approved, attributable and reviewable. An operational checklist like this one focuses on model API usage: keys, model access, data boundaries, spend and incident response."}},{"@type":"Question","name":"What should an AI governance checklist include?","acceptedAnswer":{"@type":"Answer","text":"At minimum: key ownership and revocation, separation of sandbox and production, a model allowlist per project, a data classification table, a vendor terms register, spending limits, per-request records, monthly reconciliation, an intake path for new services, a leaked-key runbook and a quarterly access review."}},{"@type":"Question","name":"What is the difference between an AI governance checklist and an AI governance framework?","acceptedAnswer":{"@type":"Answer","text":"A framework such as the NIST AI Risk Management Framework describes the full set of outcomes an organization should manage, including fairness, transparency and impact on people. A checklist turns a slice of that into specific checks with owners and evidence. This checklist covers the operational slice for model API usage."}},{"@type":"Question","name":"Who owns AI governance in a company?","acceptedAnswer":{"@type":"Answer","text":"Ownership is usually split: the platform team owns keys, model access and logs; security and legal own data classification and vendor terms; finance and each budget owner own spending limits and reconciliation. Each check should name one accountable owner."}},{"@type":"Question","name":"How often should AI governance controls be reviewed?","acceptedAnswer":{"@type":"Answer","text":"Review access and keys quarterly, reconcile spend monthly, and rehearse the leaked-key runbook at least once a year. Re-run the vendor terms review whenever a provider changes its terms or you add a new plan."}}]}0:{"rsc":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://atptoken.ai/en/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://atptoken.ai/en/blog/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"AI governance checklist: 12 verifiable checks for model API usage (2026)\",\"item\":\"https://atptoken.ai/en/blog/ai-governance-checklist/\"}]}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$3"}}]],"$L4"],["$L5","$L6","$L7"],"$L8"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"m6bRiV_T5W7QdbuPRthUp"}
-a:T3db3,<p>An AI governance checklist is a list of controls you can verify, each with an owner and evidence, that shows your company knows which teams call which AI models, with which data, and at what cost. This one has 12 checks in four groups for model API usage. Each check states what &quot;done&quot; looks like, who owns it and what an auditor would ask to see, and the groups map to the four functions of the NIST AI Risk Management Framework.</p>
+2:T4e2,{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI governance checklist for model APIs: 12 checks you can verify","description":"Twelve checks on how your company uses model APIs: keys, model access, data, spend, and incidents. Each has an owner, pass criteria, and audit evidence, mapped to the NIST AI RMF.","datePublished":"2026-07-14","dateModified":"2026-12-19","inLanguage":"en","keywords":"AI governance, AI governance checklist, ATP","url":"https://atptoken.ai/en/blog/ai-governance-checklist/","mainEntityOfPage":"https://atptoken.ai/en/blog/ai-governance-checklist/","image":"https://atptoken.ai/og/en/blog/ai-governance-checklist.jpg","author":{"@type":"Person","name":"Hung Chien","jobTitle":"Technical Partnerships Manager","worksFor":{"@id":"https://www.horizon-ai.ai/#organization"}},"publisher":{"@id":"https://www.horizon-ai.ai/#organization"},"isPartOf":{"@type":"Blog","@id":"https://atptoken.ai/#blog","name":"ATP Token Blog","url":"https://atptoken.ai/blog/","description":"How to budget for AI, read the bill, limit access and keep agents from overspending. Written by the ATP Token team for IT, engineering and finance leads.","inLanguage":"en","publisher":{"@id":"https://www.horizon-ai.ai/#organization"}}}3:T83b,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an AI governance checklist?","acceptedAnswer":{"@type":"Answer","text":"An AI governance checklist is a list of controls a company can verify, each with an owner and evidence, showing that AI use is approved, attributable and reviewable. An operational checklist like this one focuses on model API usage: keys, model access, data boundaries, spend and incident response."}},{"@type":"Question","name":"What should an AI governance checklist include?","acceptedAnswer":{"@type":"Answer","text":"At minimum: key ownership and revocation, separation of sandbox and production, a model allowlist per project, a data classification table, a vendor terms register, spending limits, per-request records, monthly reconciliation, an intake path for new services, a leaked-key runbook and a quarterly access review."}},{"@type":"Question","name":"What is the difference between an AI governance checklist and an AI governance framework?","acceptedAnswer":{"@type":"Answer","text":"A framework such as the NIST AI Risk Management Framework describes the full set of outcomes an organization should manage, including fairness, transparency and impact on people. A checklist turns a slice of that into specific checks with owners and evidence. This checklist covers the operational slice for model API usage."}},{"@type":"Question","name":"Who owns AI governance in a company?","acceptedAnswer":{"@type":"Answer","text":"Ownership is usually split: the platform team owns keys, model access and logs; security and legal own data classification and vendor terms; finance and each budget owner own spending limits and reconciliation. Each check should name one accountable owner."}},{"@type":"Question","name":"How often should AI governance controls be reviewed?","acceptedAnswer":{"@type":"Answer","text":"Review access and keys quarterly, reconcile spend monthly, and rehearse the leaked-key runbook at least once a year. Re-run the vendor terms review whenever a provider changes its terms or you add a new plan."}}]}0:{"rsc":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://atptoken.ai/en/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://atptoken.ai/en/blog/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"AI governance checklist for model APIs: 12 checks you can verify\",\"item\":\"https://atptoken.ai/en/blog/ai-governance-checklist/\"}]}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$3"}}]],"$L4"],["$L5","$L6","$L7"],"$L8"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"bInKhrVMZ8xaj3zyKZHii"}
+a:T3e8f,<p>An AI governance checklist lets your company show which teams call which AI models, with which data and at what cost. The 12 checks below cover model API usage, in four groups that map to the four functions of the NIST AI Risk Management Framework. Each check names an owner, says what &quot;done&quot; looks like and lists what an auditor would ask to see.</p>
 <h2 id="what-this-checklist-covers">What this checklist covers</h2>
-<p>It is an operational checklist for model API usage: API keys, model access, data boundaries, spend and incident response. It does not cover bias and fairness testing, transparency and explainability, model validation or the impact of AI decisions on people. For those, use the <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework</a> (AI RMF 1.0, released January 26, 2023) and its Generative AI Profile, NIST AI 600-1, released July 26, 2024. On December 9, 2026, NIST released a draft SI Risk Management Framework 2.0 for public comment until February 8, 2027.</p>
+<p>It is an operational checklist for model API usage: API keys, model access, data boundaries, spend and incident response. It doesn&#39;t cover bias and fairness testing, transparency and explainability, model validation or the impact of AI decisions on people. For those, use the <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework</a> (AI RMF 1.0, released January 26, 2023) and its Generative AI Profile, NIST AI 600-1, released July 26, 2024. On December 9, 2026, NIST released the draft Super Intelligence Risk Management Framework (SI RMF) 2.0, the first update to the AI RMF. Public comments close on February 8, 2027.</p>
 <h2 id="the-12-checks-at-a-glance">The 12 checks at a glance</h2>
 <table>
 <thead>
@@ -79,7 +79,7 @@ a:T3db3,<p>An AI governance checklist is a list of controls you can verify, each
 </tr>
 <tr>
 <td>11</td>
-<td>A leaked-key runbook exists and was rehearsed</td>
+<td>A leaked-key runbook exists and has been rehearsed</td>
 <td>Security on-call</td>
 <td>Rehearsal record with timings</td>
 </tr>
@@ -131,35 +131,35 @@ a:T3db3,<p>An AI governance checklist is a list of controls you can verify, each
 <li>Evidence: the key inventory export, plus a sample of five services showing five different keys.</li>
 </ul>
 <h3 id="2-offboarding-revokes-ai-access-the-same-day">2. Offboarding revokes AI access the same day</h3>
-<p>The offboarded contractor&#39;s key is the most common gap. Add AI keys and console roles to the offboarding checklist next to email and SSO.</p>
+<p>It&#39;s easy to miss a contractor&#39;s key that still works after they leave. Add AI keys and console roles to the offboarding checklist next to email and SSO.</p>
 <ul>
-<li>Done when: the offboarding checklist has a line for AI keys and roles, and the last three leavers were processed within one business day.</li>
+<li>Done when: the offboarding checklist has a line for AI keys and roles, and access for the last three departures was revoked on the day they left.</li>
 <li>Owner: IT, with the platform team revoking keys.</li>
-<li>Evidence: the offboarding tickets for the last three leavers with revocation timestamps.</li>
+<li>Evidence: the offboarding tickets for the last three departures, with revocation timestamps.</li>
 </ul>
 <h3 id="3-sandbox-is-separate-from-production-and-has-a-fixed-budget">3. Sandbox is separate from production and has a fixed budget</h3>
-<p>Experiments run in their own project with their own key and a budget small enough that a runaway loop can&#39;t become a month-end surprise, for example USD 50 per team per month.</p>
+<p>Experiments run in their own project with their own key and a budget small enough that a runaway loop can&#39;t become a month-end surprise, for example $50 per team per month.</p>
 <ul>
-<li>Done when: no sandbox key can reach production budget, and every sandbox project has a fixed allocation.</li>
+<li>Done when: no sandbox key can spend from a production budget, and every sandbox project has a fixed allocation.</li>
 <li>Owner: engineering managers.</li>
 <li>Evidence: the project list showing environment and budget for each project.</li>
 </ul>
 <h2 id="group-2-models-and-data-boundaries-map">Group 2: Models and data boundaries (Map)</h2>
 <h3 id="4-each-project-has-a-model-allowlist-with-a-recorded-reason">4. Each project has a model allowlist with a recorded reason</h3>
-<p>A support-summary project may only need <a href="/models/claude-haiku-4-5/">Claude Haiku 4.5</a>. Adding a more expensive model should be a ticket with a reason, and a call to a model outside the list should fail.</p>
+<p>A support-summary project may only need <a href="/models/claude-haiku-4-5/">Claude Haiku 4.5</a>. Adding a more expensive model should require a ticket with a reason, and a call to a model outside the list should fail.</p>
 <ul>
 <li>Done when: every project has an explicit allowlist, and a test call to a model outside it returns an error.</li>
 <li>Owner: the project&#39;s tech lead, approved by the platform team.</li>
 <li>Evidence: allowlist export per project, change tickets, and the failed test call.</li>
 </ul>
 <h3 id="5-data-classes-are-mapped-to-permitted-vendors-and-models">5. Data classes are mapped to permitted vendors and models</h3>
-<p>Engineers should not decide case by case whether customer records can go to an external model. A one-page table answers it: data class, permitted vendors or models, required preprocessing such as redaction.</p>
+<p>Engineers shouldn&#39;t have to decide case by case whether customer records can go to an external model. Give them a one-page table that lists each data class, the permitted vendors or models, and any required preprocessing such as redaction.</p>
 <ul>
-<li>Done when: the table is approved, versioned, and each project is tagged with the highest data class it sends.</li>
+<li>Done when: the table is approved and versioned, and each project is tagged with the highest data class it sends.</li>
 <li>Owner: security or privacy.</li>
 <li>Evidence: the signed table with its version date, and the project-to-data-class list.</li>
 </ul>
-<h3 id="6-each-vendor-39-s-data-terms-are-recorded">6. Each vendor&#39;s data terms are recorded</h3>
+<h3 id="6-each-vendors-data-terms-are-recorded"><span id="6-each-vendor-39-s-data-terms-are-recorded"></span>6. Each vendor&#39;s data terms are recorded</h3>
 <p>Retention period, use of data for training and processing region differ between providers and between plans of the same provider. Record them per vendor and plan, with a link to the terms version you reviewed.</p>
 <ul>
 <li>Done when: every AI vendor and plan in use has a row in the register, reviewed in the last 12 months.</li>
@@ -182,7 +182,7 @@ a:T3db3,<p>An AI governance checklist is a list of controls you can verify, each
 <li>Evidence: one request traced end to end, and the documented retention or export job.</li>
 </ul>
 <h3 id="9-spend-is-reconciled-monthly-by-project">9. Spend is reconciled monthly by project</h3>
-<p>Convert usage from every provider into one unit and reconcile the invoice total against the sum of project usage. <a href="/blog/how-to-read-your-ai-bill/">How to read your AI bill</a> covers the line items.</p>
+<p>Convert usage from every provider into one unit and reconcile the invoice total against the sum of project usage. <a href="/blog/how-to-read-your-ai-bill/">How to calculate LLM token cost</a> covers the line items.</p>
 <ul>
 <li>Done when: the monthly report ties the invoice to project totals, and any variance above an agreed threshold has a written explanation.</li>
 <li>Owner: finance, with data from the platform team.</li>
@@ -196,10 +196,10 @@ a:T3db3,<p>An AI governance checklist is a list of controls you can verify, each
 <li>Owner: platform team with procurement.</li>
 <li>Evidence: intake tickets and the expense review result.</li>
 </ul>
-<h3 id="11-a-leaked-key-runbook-exists-and-was-rehearsed">11. A leaked-key runbook exists and was rehearsed</h3>
+<h3 id="11-a-leaked-key-runbook-exists-and-has-been-rehearsed">11. A leaked-key runbook exists and has been rehearsed</h3>
 <p>The runbook lists revoke, trace and reissue steps, plus who notifies whom. Rehearse it and time it.</p>
 <ul>
-<li>Done when: the runbook is published and was rehearsed in the last 12 months with time-to-revoke recorded.</li>
+<li>Done when: the runbook is published and has been rehearsed in the last 12 months with time-to-revoke recorded.</li>
 <li>Owner: security on-call.</li>
 <li>Evidence: the runbook and the rehearsal record with timestamps.</li>
 </ul>
@@ -240,7 +240,7 @@ a:T3db3,<p>An AI governance checklist is a list of controls you can verify, each
 </tr>
 </tbody></table>
 <h2 id="running-this-checklist-on-atp-token">Running this checklist on ATP Token</h2>
-<p>ATP Token covers the checks that live in the API path. Data classification (check 5) and vendor terms (check 6) remain your policy documents, and the intake, runbook and review processes (checks 10 to 12) remain your process. ATP supplies the records those processes use.</p>
+<p>ATP Token covers the checks that happen in the API path. Data classification (check 5) and vendor terms (check 6) stay in your own policy documents, and you still run the intake, runbook and review processes (checks 10 to 12). ATP Token supplies the records those processes use.</p>
 <table>
 <thead>
 <tr>
@@ -261,7 +261,7 @@ a:T3db3,<p>An AI governance checklist is a list of controls you can verify, each
 </tr>
 <tr>
 <td>3, 7</td>
-<td>Credits are allocated organization → workspace → project, and a project can only spend what it was allocated; the Usage page shows Allocated vs Consumed per level</td>
+<td>Credits are allocated organization → workspace → project, and a project&#39;s requests stop once its credits run out; the Usage page shows Allocated and Used for each level</td>
 <td><a href="/docs/cb-budget-caps/">Set up a team with budget caps</a></td>
 </tr>
 <tr>
@@ -276,7 +276,7 @@ a:T3db3,<p>An AI governance checklist is a list of controls you can verify, each
 </tr>
 <tr>
 <td>9</td>
-<td>One unit across 100+ models: 1 credit = USD 0.01; Usage page by model and by key</td>
+<td>One unit across 100+ models: 1 credit = $0.01; Usage page by model and by key</td>
 <td><a href="/docs/credits/" class="doc-term-def" data-def="The billing unit. 1 USD = 100 credits; usage converts at each model's price.">How credits work</a>, <a href="/docs/spend/">Tracking spend</a></td>
 </tr>
 <tr>
@@ -286,15 +286,15 @@ a:T3db3,<p>An AI governance checklist is a list of controls you can verify, each
 </tr>
 </tbody></table>
 <p>For check 8, the 7-day request log is a debugging view. If your audit period is longer, call the Console API&#39;s request logs endpoint on a schedule and keep the results in your own storage.</p>
-<p><a href="/docs/cb-budget-caps/">Set up a team with budget caps</a></p>
+<p>To put the fixed budgets from checks 3 and 7 in place, <a href="/docs/cb-budget-caps/">set up a team with budget caps</a>.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
 <li><a href="/blog/one-project-one-key/">One project, one key</a></li>
-<li><a href="/blog/ai-spending-caps-that-work/">AI spending caps that work</a></li>
+<li><a href="/blog/ai-spending-caps-that-work/">AI API spending limits compared</a></li>
 <li><a href="/blog/shadow-ai-governed-control-plane/">What is shadow AI?</a></li>
-</ul>4:["$","$L9",null,{"data":{"lang":"en","post":{"slug":"ai-governance-checklist","title":"AI governance checklist: 12 verifiable checks for model API usage (2026)","metaTitle":"AI governance checklist: 12 API checks (2026)","description":"AI governance checklist for model API usage: 12 checks with an owner, a done criterion and audit evidence for each, mapped to the NIST AI RMF framework.","date":"2026-07-14","updated":"2026-12-19","tags":["AI governance","AI governance checklist","ATP"],"author":"hung-chien","authorTitle":"Technical Partnerships Manager","tldr":["This checklist covers how a company uses model APIs: keys, model access, data boundaries, spend and incident response. Bias, transparency and model validation belong to a full framework such as the NIST AI RMF.","Each of the 12 checks has a done criterion, a named owner and the evidence an auditor would ask for, so it can be ticked off or failed on the day of the review.","The four groups map to the NIST AI RMF functions Govern, Map, Measure and Manage. Data classification and vendor retention terms stay with security and legal whatever tooling you use."],"faq":[{"q":"What is an AI governance checklist?","a":"An AI governance checklist is a list of controls a company can verify, each with an owner and evidence, showing that AI use is approved, attributable and reviewable. An operational checklist like this one focuses on model API usage: keys, model access, data boundaries, spend and incident response."},{"q":"What should an AI governance checklist include?","a":"At minimum: key ownership and revocation, separation of sandbox and production, a model allowlist per project, a data classification table, a vendor terms register, spending limits, per-request records, monthly reconciliation, an intake path for new services, a leaked-key runbook and a quarterly access review."},{"q":"What is the difference between an AI governance checklist and an AI governance framework?","a":"A framework such as the NIST AI Risk Management Framework describes the full set of outcomes an organization should manage, including fairness, transparency and impact on people. A checklist turns a slice of that into specific checks with owners and evidence. This checklist covers the operational slice for model API usage."},{"q":"Who owns AI governance in a company?","a":"Ownership is usually split: the platform team owns keys, model access and logs; security and legal own data classification and vendor terms; finance and each budget owner own spending limits and reconciliation. Each check should name one accountable owner."},{"q":"How often should AI governance controls be reviewed?","a":"Review access and keys quarterly, reconcile spend monthly, and rehearse the leaked-key runbook at least once a year. Re-run the vendor terms review whenever a provider changes its terms or you add a new plan."}],"readingMinutes":9,"cover":"ai-governance-checklist","html":"$a"},"newer":{"slug":"how-to-read-your-ai-bill","title":"LLM token cost: how to calculate it and read your AI bill, with 5-model examples (2026)","date":"2026-07-21","cover":"how-to-read-your-ai-bill"},"older":null}}]
+</ul>4:["$","$L9",null,{"data":{"lang":"en","post":{"slug":"ai-governance-checklist","title":"AI governance checklist for model APIs: 12 checks you can verify","metaTitle":"AI governance checklist for model APIs","description":"Twelve checks on how your company uses model APIs: keys, model access, data, spend, and incidents. Each has an owner, pass criteria, and audit evidence, mapped to the NIST AI RMF.","date":"2026-07-14","updated":"2026-12-19","tags":["AI governance","AI governance checklist","ATP"],"author":"Hung Chien","authorTitle":"Technical Partnerships Manager","tldr":["This checklist covers how a company uses model APIs: keys, model access, data boundaries, spend and incident response. Bias, transparency and model validation belong to a full framework such as the NIST AI RMF.","Each of the 12 checks has pass criteria, a named owner, and the evidence an auditor would ask for, so in a review it either passes or fails.","The four groups map to the NIST AI RMF functions Govern, Map, Measure and Manage. Data classification and vendor retention terms stay with security and legal whatever tooling you use."],"faq":[{"q":"What is an AI governance checklist?","a":"An AI governance checklist is a list of controls a company can verify, each with an owner and evidence, showing that AI use is approved, attributable and reviewable. An operational checklist like this one focuses on model API usage: keys, model access, data boundaries, spend and incident response."},{"q":"What should an AI governance checklist include?","a":"At minimum: key ownership and revocation, separation of sandbox and production, a model allowlist per project, a data classification table, a vendor terms register, spending limits, per-request records, monthly reconciliation, an intake path for new services, a leaked-key runbook and a quarterly access review."},{"q":"What is the difference between an AI governance checklist and an AI governance framework?","a":"A framework such as the NIST AI Risk Management Framework describes the full set of outcomes an organization should manage, including fairness, transparency and impact on people. A checklist turns a slice of that into specific checks with owners and evidence. This checklist covers the operational slice for model API usage."},{"q":"Who owns AI governance in a company?","a":"Ownership is usually split: the platform team owns keys, model access and logs; security and legal own data classification and vendor terms; finance and each budget owner own spending limits and reconciliation. Each check should name one accountable owner."},{"q":"How often should AI governance controls be reviewed?","a":"Review access and keys quarterly, reconcile spend monthly, and rehearse the leaked-key runbook at least once a year. Re-run the vendor terms review whenever a provider changes its terms or you add a new plan."}],"readingMinutes":9,"cover":"ai-governance-checklist","html":"$a"},"newer":{"slug":"how-to-read-your-ai-bill","title":"How to calculate LLM token cost, with one request priced on five models","date":"2026-07-21","cover":"how-to-read-your-ai-bill"},"older":null}}]
 5:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1jwevguitou0r.css","precedence":"next"}]
-6:["$","script","script-0",{"src":"/_next/static/chunks/3tq9kpmr874c-.js","async":true}]
-7:["$","script","script-1",{"src":"/_next/static/chunks/23yr8t3uh89f6.js","async":true}]
+6:["$","script","script-0",{"src":"/_next/static/chunks/11lni27c9qj3q.js","async":true}]
+7:["$","script","script-1",{"src":"/_next/static/chunks/43v4ze75u68pw.js","async":true}]
 8:["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]
 d:null

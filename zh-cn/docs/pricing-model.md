@@ -2,37 +2,38 @@
 
 > Source: https://atptoken.ai/zh-cn/docs/pricing-model/
 
-账单以用量计费。文字模型的计算基准是 **input + output tokens**；其他种类的模型各按自己的单位计费（见下表）。每个模型有自己的费率；确切的单模型计价由 Gateway 的 pricing table 在 request time 决定，不是靠这一页的静态表。一把密钥能呼叫哪些模型，由其项目（project）范围决定。
+按用量计费。文本模型按**输入和输出 token** 计费，其他模型各有自己的计费单位（见下表）。每个模型的费率不同，Gateway 按处理请求时的价格计费，具体见[价格页](https://atptoken.ai/zh-cn/pricing/)。密钥能调用哪些模型，由所属的项目（project）决定。
 
 ## 各种模型怎么计费
 
 | 模型种类 | 计费单位 | 细节 |
 | --- | --- | --- |
-| 文字（chat、messages、Gemini） | input tokens + output tokens | [Chat](https://atptoken.ai/zh-cn/docs/chat/) |
-| 向量（Embedding） | 只按 input tokens，没有 output 计量 | [向量](https://atptoken.ai/zh-cn/docs/embeddings/) |
-| 决策（TypeSafe） | 只按 input tokens，没有 output 计量 | [/typesafe/v1/systemone](https://atptoken.ai/zh-cn/docs/decision/) |
-| 图像 | 每张成功交付的图片，按尺寸阶层（`1K` / `2K` / `4K`）计价 | [图像生成](https://atptoken.ai/zh-cn/docs/media-image/) |
-| 影片 | 影片 tokens，任务结束后按实际用量结算；有来源影片时，输入秒数也计费 | [影片生成](https://atptoken.ai/zh-cn/docs/media-video/) |
-| 语音（text-to-speech） | 按输入文字的字符数 | [语音生成 (TTS)](https://atptoken.ai/zh-cn/docs/media-audio/) |
-| 提示词 | 每个成功的任务收一次固定金额 | [提示词生成](https://atptoken.ai/zh-cn/docs/prompt/) |
+| 文本（chat、messages、Gemini） | 输入 token + 输出 token | [Chat](https://atptoken.ai/zh-cn/docs/chat.md) |
+| 向量（Embedding） | 只按输入 token，输出不收费 | [向量](https://atptoken.ai/zh-cn/docs/embeddings.md) |
+| 决策（TypeSafe） | 只按输入 token，输出不收费 | [/typesafe/v1/systemone](https://atptoken.ai/zh-cn/docs/decision.md) |
+| 图像 | 每张成功交付的图片，按尺寸档位（`1K` / `2K` / `4K`）计价；`gpt-image-2` 和 `gpt-image-2-edit` 按 token 计费 | [图像生成](https://atptoken.ai/zh-cn/docs/media-image.md) |
+| 视频 | 大多数模型按视频 token，少数按每秒固定价格；任务结束后按实际用量结算。有输入视频时，输入秒数也计费 | [视频生成](https://atptoken.ai/zh-cn/docs/media-video.md) |
+| 语音（text-to-speech） | 按输入文本的字符数 | [语音生成 (TTS)](https://atptoken.ai/zh-cn/docs/media-audio.md) |
+| 提示词 | 每个成功的任务收一笔固定费用 | [提示词生成](https://atptoken.ai/zh-cn/docs/prompt.md) |
 
-- **失败的工作不计费。** 失败的图像、影片或提示词任务不计费；提示词任务过期或被取消，也不计费。
-- **创建任务时只检查余额。** 项目余额用完时，图像、影片、语音与提示词任务会被拒绝并回 `402`；费用在任务结束后才结算。
-- **项目没开放的模型回 `403`，不计费。** 一把密钥能调用哪些模型，由其项目范围决定。
+- **文本模型的缓存可能单独计价。** 有些文本模型的缓存读取和缓存写入各有单价，写入可能比普通输入贵。两种价格都列在[模型目录](https://atptoken.ai/zh-cn/models/)里该模型的页面。
+- **任务失败不计费。** 图像、视频和提示词任务都是如此；提示词任务过期或被取消，也不计费。
+- **创建任务时只检查余额。** 项目余额用完时，图像、视频、语音与提示词任务会被拒绝，返回 `402`；费用在任务结束后才结算。
+- **项目没启用的模型返回 `403`，不计费。** 密钥能调用哪些模型，由所属项目的可用模型决定。
 
-## 月费与存取层级
+## 月费和访问级别
 
-没有月费。模型阵容与存取层级请见 [价格页](https://atptoken.ai/zh-cn/pricing/)。
+没有月费。模型清单和访问级别见[价格页](https://atptoken.ai/zh-cn/pricing/)。
 
-## 试算一次请求
+## 估算一次请求要多少钱
 
-用现行价格试算一次影片、文字、图像或向量请求：
+用下面的计算器，按现行价格估算一次视频、文本、图像或向量请求：
 
-**计费试算**
+**计费计算器**
 
-视频：video tokens ≈ 宽 × 高 × 秒数 × 24 ÷ 1024；费用 ≈ video tokens × 该分辨率档每 1M video tokens 的 USD 费率。像素按 16:9 计。实际输出可能比请求略长（例如请求 5 秒、输出 5.04 秒），所以结果是近似值。
+视频：视频 token ≈ 宽 × 高 × 秒数 × 24 ÷ 1024；费用 ≈ 视频 token × 该分辨率档位的费率（美元 / 百万视频 token）。像素按 16:9 计。实际输出可能比请求略长（例如请求 5 秒、输出 5.04 秒），所以结果是近似值。
 
-| 模型 | 分辨率 | Video tokens（5 秒） | USD / 1M | USD（5 秒） |
+| 模型 | 分辨率 | 视频 token（5 秒） | 美元 / 百万 token | 美元（5 秒） |
 | --- | --- | --- | --- | --- |
 | `seedance-2-0` | 480p | ≈ 48,038 | 7 | ≈ 0.3363 |
 | `seedance-2-0` | 720p | ≈ 108,000 | 7 | ≈ 0.7560 |
@@ -144,10 +145,10 @@
 | `wan2.7-videoedit` | 720P | ≈ 108,000 | 4.444444 | ≈ 0.4800 |
 | `wan2.7-videoedit` | 1080P | ≈ 243,000 | 2.962963 | ≈ 0.7200 |
 
-文本：费用 = 输入 tokens × 输入费率 + 缓存读取 tokens × 缓存读取费率 + 输出 tokens × 输出费率（USD / 1M tokens）。
-1 点数 = USD 0.01。
+文本：费用 = 输入 token × 输入费率 + 缓存读取 token × 缓存读取费率 + 输出 token × 输出费率（美元 / 百万 token）。
+1 点 = 0.01 美元。
 
-| 模型 | 输入 (USD / 1M) | 缓存读取 (USD / 1M) | 输出 (USD / 1M) |
+| 模型 | 输入 (美元 / 百万 token) | 缓存读取 (美元 / 百万 token) | 输出 (美元 / 百万 token) |
 | --- | --- | --- | --- |
 | `gpt-5.4-pro` | 30 | — | 180 |
 | `claude-fable-5` | 10 | 1 | 50 |
@@ -215,6 +216,6 @@
 
 ## 下一步
 
-- [点数如何运作](https://atptoken.ai/zh-cn/docs/credits/) — 一点值多少，以及点数怎么流到项目。
-- [充值与钱包](https://atptoken.ai/zh-cn/docs/topup/) — 购买点数，查看充值方案。
-- [追踪消耗](https://atptoken.ai/zh-cn/docs/spend/) — 依模型、密钥与层级看点数花去哪里。
+- [点数如何运作](https://atptoken.ai/zh-cn/docs/credits.md) — 1 点等于多少钱，点数怎么分配到项目。
+- [充值与钱包](https://atptoken.ai/zh-cn/docs/topup.md) — 购买点数，查看充值方案。
+- [追踪消耗](https://atptoken.ai/zh-cn/docs/spend.md) — 按模型、密钥和层级查看点数花在哪里。

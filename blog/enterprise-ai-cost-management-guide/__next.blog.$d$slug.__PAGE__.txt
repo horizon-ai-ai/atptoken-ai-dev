@@ -1,10 +1,10 @@
 1:"$Sreact.fragment"
-9:I[51713,["/_next/static/chunks/202wiri26ie6y.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/43apxzu9figkw.js","/_next/static/chunks/3tq9kpmr874c-.js","/_next/static/chunks/23yr8t3uh89f6.js"],"default"]
-b:I[97367,["/_next/static/chunks/202wiri26ie6y.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/43apxzu9figkw.js"],"OutletBoundary"]
+9:I[51713,["/_next/static/chunks/28evjad7k9get.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/00c9bnoozti87.js","/_next/static/chunks/11lni27c9qj3q.js","/_next/static/chunks/43v4ze75u68pw.js"],"default"]
+b:I[97367,["/_next/static/chunks/28evjad7k9get.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/00c9bnoozti87.js"],"OutletBoundary"]
 c:"$Sreact.suspense"
 :HL["/_next/static/chunks/1jwevguitou0r.css","style"]
-2:T4e4,{"@context":"https://schema.org","@type":"BlogPosting","headline":"LLM cost optimization: the enterprise AI cost management guide, with 10 levers (2026)","description":"LLM cost optimization for enterprises: four layers of AI cost management, 10 levers with sourced or worked effects, model choices by task, and a 30-day plan.","datePublished":"2026-08-05","dateModified":"2026-12-19","inLanguage":"en","keywords":"LLM cost optimization, AI cost management, ATP","url":"https://atptoken.ai/blog/enterprise-ai-cost-management-guide/","mainEntityOfPage":"https://atptoken.ai/blog/enterprise-ai-cost-management-guide/","image":"https://atptoken.ai/og/en/blog/enterprise-ai-cost-management-guide.jpg","author":{"@type":"Person","name":"hung-chien","jobTitle":"Technical Partnerships Manager","worksFor":{"@id":"https://www.horizon-ai.ai/#organization"}},"publisher":{"@id":"https://www.horizon-ai.ai/#organization"},"isPartOf":{"@type":"Blog","@id":"https://atptoken.ai/#blog","name":"ATP Token Blog","url":"https://atptoken.ai/blog/","description":"Field notes from the ATP Token team on AI governance, usage accounting, and running many models in production with one key.","inLanguage":"en","publisher":{"@id":"https://www.horizon-ai.ai/#organization"}}}3:T692,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is LLM cost optimization?","acceptedAnswer":{"@type":"Answer","text":"LLM cost optimization is reducing what you pay per useful model output by choosing the right model per task, limiting input and output tokens, using vendor batch and caching pricing where it applies, and capping spend per project so mistakes stay small."}},{"@type":"Question","name":"What is the fastest way to reduce LLM costs?","acceptedAnswer":{"@type":"Answer","text":"Start with model choice and output length. Output tokens cost 5× input on claude-sonnet-4-6 and 6× on gpt-5.5, and a smaller model in the same family can cost one third as much per token. Test quality on 50 to 100 real prompts before switching."}},{"@type":"Question","name":"How do you attribute AI costs to teams?","acceptedAnswer":{"@type":"Answer","text":"Give each service and environment its own project and key, then read usage by key. On ATP Token a key belongs to exactly one project, so usage by key is usage by owner."}},{"@type":"Question","name":"How do AI agents change cost management?","acceptedAnswer":{"@type":"Answer","text":"Agents send many requests per job, and each step can resend the full context. Track cost per completed task next to cost per request, and limit steps and retries in the agent configuration."}},{"@type":"Question","name":"Does batch processing reduce LLM cost?","acceptedAnswer":{"@type":"Answer","text":"Vendor batch APIs run work asynchronously on batch terms that each vendor sets, so check the vendor's own terms before planning on it. It suits evaluations, backfills and nightly jobs."}}]}0:{"rsc":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://atptoken.ai/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://atptoken.ai/blog/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"LLM cost optimization: the enterprise AI cost management guide, with 10 levers (2026)\",\"item\":\"https://atptoken.ai/blog/enterprise-ai-cost-management-guide/\"}]}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$3"}}]],"$L4"],["$L5","$L6","$L7"],"$L8"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"m6bRiV_T5W7QdbuPRthUp"}
-a:T2edb,<p>LLM cost management is the practice of pricing, attributing and capping what your company spends on language models, and LLM cost optimization is lowering that spend per useful output without losing quality. This guide gives you four layers with one concrete practice each, a 10-lever optimization table, model choices by task, and a 30-day rollout plan.</p>
+2:T4fb,{"@context":"https://schema.org","@type":"BlogPosting","headline":"LLM cost optimization: 10 ways to lower enterprise AI spend","description":"Model choice and output length move the bill most: the same support reply costs a third as much on a smaller model, if quality holds. Ten ways to spend less, and a 30-day plan.","datePublished":"2026-08-05","dateModified":"2026-12-19","inLanguage":"en","keywords":"LLM cost optimization, AI cost management, ATP","url":"https://atptoken.ai/blog/enterprise-ai-cost-management-guide/","mainEntityOfPage":"https://atptoken.ai/blog/enterprise-ai-cost-management-guide/","image":"https://atptoken.ai/og/en/blog/enterprise-ai-cost-management-guide.jpg","author":{"@type":"Person","name":"Hung Chien","jobTitle":"Technical Partnerships Manager","worksFor":{"@id":"https://www.horizon-ai.ai/#organization"}},"publisher":{"@id":"https://www.horizon-ai.ai/#organization"},"isPartOf":{"@type":"Blog","@id":"https://atptoken.ai/#blog","name":"ATP Token Blog","url":"https://atptoken.ai/blog/","description":"How to budget for AI, read the bill, limit access and keep agents from overspending. Written by the ATP Token team for IT, engineering and finance leads.","inLanguage":"en","publisher":{"@id":"https://www.horizon-ai.ai/#organization"}}}3:T695,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is LLM cost optimization?","acceptedAnswer":{"@type":"Answer","text":"LLM cost optimization means paying less for each useful model output: choosing the right model per task, limiting input and output tokens, using vendor batch and caching prices where they apply, and capping spend per project so mistakes stay small."}},{"@type":"Question","name":"What is the fastest way to reduce LLM costs?","acceptedAnswer":{"@type":"Answer","text":"Start with model choice and output length. Output tokens cost 5× input on claude-sonnet-4-6 and 6× on gpt-5.5, and a smaller model in the same family can cost one third as much per token. Test quality on 50 to 100 real prompts before switching."}},{"@type":"Question","name":"How do you attribute AI costs to teams?","acceptedAnswer":{"@type":"Answer","text":"Give each service and environment its own project and key, then read usage by key. On ATP Token a key belongs to exactly one project, so usage by key is usage by owner."}},{"@type":"Question","name":"How do AI agents change cost management?","acceptedAnswer":{"@type":"Answer","text":"Agents send many requests per job, and each step can resend the full context. Track cost per completed task next to cost per request, and limit steps and retries in the agent configuration."}},{"@type":"Question","name":"Does batch processing reduce LLM cost?","acceptedAnswer":{"@type":"Answer","text":"It can, depending on the batch terms each vendor sets, so check those before you plan on it. Batch APIs run work asynchronously, so they work well for evaluations, backfills, and nightly jobs."}}]}0:{"rsc":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://atptoken.ai/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://atptoken.ai/blog/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"LLM cost optimization: 10 ways to lower enterprise AI spend\",\"item\":\"https://atptoken.ai/blog/enterprise-ai-cost-management-guide/\"}]}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$3"}}]],"$L4"],["$L5","$L6","$L7"],"$L8"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"bInKhrVMZ8xaj3zyKZHii"}
+a:T2ed6,<p>LLM cost optimization means spending less on language models for each useful output, without losing quality. It starts with cost management: until you can price a request, name the owner of every key and cap each <a class="doc-term" href="/docs/resources/" data-def="The unit for access and billing. Keys, allowed models and the credit budget all belong to a project.">project</a>, you can&#39;t tell where a smaller model or a shorter answer will pay off.</p>
 <p>All model rates are ATP prices from the model pages, as of October 2026.</p>
 <table>
 <thead>
@@ -17,11 +17,11 @@ a:T2edb,<p>LLM cost management is the practice of pricing, attributing and cappi
 <tbody><tr>
 <td>1. Token economics</td>
 <td>Price your top three request shapes per 1,000 requests</td>
-<td><a href="/docs/pricing-model/">Pricing model</a></td>
+<td><a href="/docs/pricing-model/">How API pricing and billing work</a></td>
 </tr>
 <tr>
 <td>2. Credits</td>
-<td>Fund one monthly budget in credits and split it by <a class="doc-term" href="/docs/resources/" data-def="A grouping inside an organization, used to keep teams or environments apart.">workspace</a></td>
+<td>Fund one monthly budget in credits and split it by workspace</td>
 <td><a href="/docs/credits/" class="doc-term-def" data-def="The billing unit. 1 USD = 100 credits; usage converts at each model's price.">How credits work</a></td>
 </tr>
 <tr>
@@ -32,29 +32,29 @@ a:T2edb,<p>LLM cost management is the practice of pricing, attributing and cappi
 <tr>
 <td>4. Caps and review</td>
 <td>Allocate a fixed budget per project and review usage weekly</td>
-<td><a href="/docs/cb-budget-caps/">Budget caps recipe</a></td>
+<td><a href="/docs/cb-budget-caps/">Set up a team with budget caps</a></td>
 </tr>
 </tbody></table>
 <h2 id="layer-1-token-economics">Layer 1: token economics</h2>
-<p>The practice: price the three request shapes that make up most of your traffic, per 1,000 requests, before you argue about the monthly total.</p>
-<p>A support reply with 1,284 input and 412 output tokens on claude-sonnet-4-6 ($3 / $15 per 1M) costs 1,284 × 3 ÷ 1,000,000 + 412 × 15 ÷ 1,000,000 = $0.010032, or $10.03 per 1,000 requests. At 300,000 replies a month that is $3,009.60. Once you have that number per shape, every lever below has a dollar value. The full method, with five models side by side, is in <a href="/blog/how-to-read-your-ai-bill/">LLM token cost: how to calculate it</a>.</p>
-<h2 id="layer-2-credits-as-the-settlement-unit">Layer 2: credits as the settlement unit</h2>
-<p>The practice: fund one monthly budget in credits and push it down the hierarchy, so finance reconciles one unit while engineering keeps model-level detail.</p>
-<p>On ATP Token, 1 credit = USD 0.01. A $3,000 month is 300,000 credits, which is three Scale <a class="doc-term" href="/docs/topup/" data-def="Adding credits to the wallet. Minimum 5 USD, pay as you go.">top-ups</a> of USD 1,000 each. Credits flow <a class="doc-term" href="/docs/console-setup/" data-def="The top level of an account. Workspaces and projects sit underneath it.">organization</a> → workspace → project, and each level shows Available, Received, Allocated and Consumed. Pay-as-you-go credits do not expire, and top-ups are non-refundable, so fund for the month you are planning rather than the year.</p>
+<p>Price the three request shapes that make up most of your traffic, per 1,000 requests, before you argue about the monthly total.</p>
+<p>A support reply with 1,284 input and 412 output tokens on claude-sonnet-4-6 ($3 / $15 per 1M) costs 1,284 × 3 ÷ 1,000,000 + 412 × 15 ÷ 1,000,000 = $0.010032, or $10.03 per 1,000 requests. At 300,000 replies a month that is $3,009.60. Once you have that number for each request shape, you can put a dollar value on every item below. The full method, with five models side by side, is in <a href="/blog/how-to-read-your-ai-bill/">how to calculate LLM token cost</a>.</p>
+<h2 id="layer-2-one-budget-in-credits">Layer 2: one budget in credits</h2>
+<p>Fund one monthly budget in credits and push it down the hierarchy, so finance reconciles one unit while engineering keeps model-level detail.</p>
+<p>On ATP Token, 1 credit = $0.01. A $3,000 monthly budget is 300,000 credits, or three Scale <a class="doc-term" href="/docs/topup/" data-def="Adding credits to the wallet. The minimum is USD 5.">top-ups</a> of $1,000 each. Credits flow <a class="doc-term" href="/docs/console-setup/" data-def="The top level of an account. Workspaces and projects sit underneath it.">organization</a> → workspace → project, and each level shows Available, Received, Allocated and Used. Pay-as-you-go credits don&#39;t expire, and top-ups are non-refundable, so fund for the month you are planning rather than the year.</p>
 <h2 id="layer-3-ownership-through-projects-and-keys">Layer 3: ownership through projects and keys</h2>
-<p>The practice: one project per service per environment, each with its own key.</p>
-<p>Six services in staging and production means 12 projects and 12 keys. A key belongs to exactly one project and inherits its allowed models and credit balance, so the Usage page&#39;s breakdown by key reads directly as spend by owner. When a contractor leaves, revoking their project&#39;s key stops it immediately without breaking the other 11 services. The pattern is explained in <a href="/blog/one-project-one-key/">one project, one key</a>.</p>
+<p>Create one project per service per environment, each with its own key.</p>
+<p>Six services in staging and production means 12 projects and 12 keys. A key belongs to exactly one project and inherits its allowed models and credit balance, so the Usage page&#39;s breakdown by key reads directly as spend by owner. When a contractor leaves, revoking their project&#39;s key stops it immediately without touching the other 11 projects. The pattern is explained in <a href="/blog/one-project-one-key/">one project, one key</a>.</p>
 <h2 id="layer-4-caps-and-a-weekly-review">Layer 4: caps and a weekly review</h2>
-<p>The practice: give every project a fixed allocation, and look at usage once a week.</p>
-<p>A project spends from what it was allocated. A staging project with 5,000 credits stops at about $50: when its balance runs out, calls return <code>402</code>. Charges settle after a request finishes, so the last requests can take it past its allocation; it is then flagged In debt and refuses requests until it gets more credits. The staging job that ran all weekend costs about $50.</p>
+<p>Give every project a fixed allocation, and look at usage once a week.</p>
+<p>A project spends from what it was allocated. A staging project with 5,000 credits stops at about $50: when its balance runs out, calls return <code>402</code>. Charges settle after a request finishes, so the last requests can take it past its allocation; it&#39;s then flagged In debt and refuses requests until it gets more credits. A staging job left running all weekend then costs about $50.</p>
 <p>For the review, ATP <a href="/docs/monitoring/">request logs</a> keep 7 days of per-request rows (model, status, input and output tokens, request ID), so a weekly look catches anomalies while the detail still exists. Month-end reconciliation uses <a href="/docs/console-api-billing/">billing events</a>, the 90-day ledger that is the billing source of truth.</p>
-<h2 id="10-levers-for-llm-cost-optimization">10 levers for LLM cost optimization</h2>
-<p>Worked effects use the support-reply example above (1,284 in / 412 out on claude-sonnet-4-6, $0.010032).</p>
+<h2 id="10-ways-to-lower-llm-cost">10 ways to lower LLM cost</h2>
+<p>The effects below use the support-reply example above (1,284 in / 412 out on claude-sonnet-4-6, $0.010032).</p>
 <table>
 <thead>
 <tr>
 <th>#</th>
-<th>Lever</th>
+<th>What to do</th>
 <th>Typical effect</th>
 <th>Where to set it</th>
 </tr>
@@ -87,7 +87,7 @@ a:T2edb,<p>LLM cost management is the practice of pricing, attributing and cappi
 <td>5</td>
 <td>Use vendor prompt caching</td>
 <td>Lowers the input cost of repeated prompt prefixes; rates and rules differ by vendor and model</td>
-<td>Vendor caching settings, on direct vendor calls</td>
+<td>The vendor&#39;s caching settings; cached-input prices are on each <a href="/models/">model page</a></td>
 </tr>
 <tr>
 <td>6</td>
@@ -120,9 +120,9 @@ a:T2edb,<p>LLM cost management is the practice of pricing, attributing and cappi
 <td>Usage page by key; API keys page</td>
 </tr>
 </tbody></table>
-<p>Levers 1 to 4 and 9 apply to any provider. Levers 5 and 6 are vendor pricing programs with their own rules, so price them per vendor. Levers 7, 8 and 10 are controls you configure in the ATP console.</p>
+<p>Items 1 to 4 and 9 apply to any provider. Items 5 and 6 are vendor pricing programs with their own rules, so price them per vendor. Items 7, 8 and 10 are controls you configure in the ATP console.</p>
 <h2 id="choosing-models-by-task">Choosing models by task</h2>
-<p>Lever 1 usually saves the most, and it needs an evaluation first. Run 50 to 100 real prompts from each workload through two or three candidates and compare quality before moving traffic.</p>
+<p>Item 1 usually saves the most, and it needs an evaluation first. Run 50 to 100 real prompts from each workload through two or three candidates and compare quality before moving traffic.</p>
 <table>
 <thead>
 <tr>
@@ -150,15 +150,15 @@ a:T2edb,<p>LLM cost management is the practice of pricing, attributing and cappi
 <p>Token counts also differ between models. Anthropic notes the Claude 4.7+ tokenizer produces approximately 30% more tokens for the same text, so compare cost on your own prompts rather than on rate cards.</p>
 <h2 id="agents-measure-cost-per-completed-task">Agents: measure cost per completed task</h2>
 <p>A coding or research agent sends many requests per job, and each step can resend the full context. Anthropic reports that Claude Code averages around $13 per developer per active day and $150 to $250 per developer per month, and that agent teams use approximately 7× more tokens than standard sessions in plan mode (<a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">Claude Code costs</a>).</p>
-<p>Cost per request stays flat while cost per task climbs, so track both. Put agents in their own project with their own allocation, so a looping agent hits its own cap instead of draining production. For coding agents specifically, see the <a href="/blog/coding-agents-cost-control-checklist/">coding agents cost control checklist</a>.</p>
+<p>Cost per request stays flat while cost per task climbs, so track both. Put agents in their own project with their own allocation, so a looping agent hits its own cap instead of draining production. For coding agents specifically, see <a href="/blog/coding-agents-cost-control-checklist/">Claude Code cost for teams</a>.</p>
 <h2 id="30-day-rollout-plan">30-day rollout plan</h2>
 <ul>
 <li>Week 1: list every key and vendor account in use, and the service behind each. Price the top three request shapes per 1,000 requests.</li>
-<li>Week 2: create the organization, workspaces and one project per service per environment. Move the three highest-spend services to project keys; the change is a base URL and key swap for OpenAI, Anthropic and Gemini SDKs.</li>
-<li>Week 3: allocate monthly credits per project, set allowed models, and move agents into separate projects. Apply levers 1 to 4 to the most expensive workload.</li>
-<li>Week 4: close the month from billing events, compare Consumed against Allocated per project, and set next month&#39;s allocations from that.</li>
+<li>Week 2: create the organization, workspaces and one project per service per environment. Move the three highest-spend services to project keys; with the OpenAI, Anthropic and Google GenAI SDKs, you change the base URL, key and model id.</li>
+<li>Week 3: allocate monthly credits per project, set allowed models, and move agents into separate projects. Apply items 1 to 4 to the most expensive workload.</li>
+<li>Week 4: close the month from billing events, compare Used against Allocated per project, and set next month&#39;s allocations from that.</li>
 </ul>
-<h2 id="metrics-scoreboard">Metrics scoreboard</h2>
+<h2 id="what-to-track-who-owns-it-and-how-often-to-check-it">What to track, who owns it and how often to check it</h2>
 <table>
 <thead>
 <tr>
@@ -168,7 +168,7 @@ a:T2edb,<p>LLM cost management is the practice of pricing, attributing and cappi
 </tr>
 </thead>
 <tbody><tr>
-<td>Consumed vs allocated credits, per project</td>
+<td>Used vs allocated credits, per project</td>
 <td>Platform and finance</td>
 <td>Weekly</td>
 </tr>
@@ -193,22 +193,21 @@ a:T2edb,<p>LLM cost management is the practice of pricing, attributing and cappi
 <td>Monthly</td>
 </tr>
 </tbody></table>
-<h2 id="setting-this-up-in-atp-token">Setting this up in ATP Token</h2>
+<h2 id="put-the-four-layers-in-place">Put the four layers in place</h2>
 <ol>
-<li>Create a Team organization, then workspaces and projects in Resources.</li>
-<li>For each project, choose its allowed models and allocate credits. In a team organization, keys spend org-allocated credits, not a personal wallet.</li>
+<li>In ATP Token, create a Team organization, then workspaces and projects in Resources.</li>
+<li>For each project, choose its allowed models and allocate credits. In a team organization, keys spend the credits allocated by the organization, not anyone&#39;s personal credit balance.</li>
 <li>Create one <code>atp-</code> key per project. The secret is shown once; the API keys page lists every key across workspaces and lets you revoke any of them.</li>
 <li>Read the Usage page weekly by model and by key, and use request logs to drill into a spike within 7 days.</li>
 </ol>
-<p><a href="/docs/quickstart/">Start with the quickstart</a></p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="/blog/how-to-read-your-ai-bill/">LLM token cost: how to calculate it and read your AI bill</a></li>
-<li><a href="/blog/why-ai-bills-explode-after-go-live/">Why AI bills explode after go-live</a></li>
-<li><a href="/blog/from-seats-to-tokens-ai-budgeting/">Token-based pricing vs per-seat AI budgets</a></li>
-</ul>4:["$","$L9",null,{"data":{"lang":"en","post":{"slug":"enterprise-ai-cost-management-guide","title":"LLM cost optimization: the enterprise AI cost management guide, with 10 levers (2026)","metaTitle":"LLM cost optimization guide: 10 levers (2026)","description":"LLM cost optimization for enterprises: four layers of AI cost management, 10 levers with sourced or worked effects, model choices by task, and a 30-day plan.","date":"2026-08-05","updated":"2026-12-19","tags":["LLM cost optimization","AI cost management","ATP"],"author":"hung-chien","authorTitle":"Technical Partnerships Manager","tldr":["LLM cost management runs on four layers: price per request, one settlement unit, an owner for every key, and a cap per project. Each layer has one practice you can set up this month.","The biggest levers are model choice and output length. Moving a support reply from claude-sonnet-4-6 to claude-haiku-4-5 cuts it from $0.010032 to $0.003344 at ATP prices, if quality holds.","Project controls cap the cost of mistakes: a project allowed only gpt-5.6-luna ($1.20 output) cannot call gpt-5.5 ($30 output), and a staging project allocated 5,000 credits stops near $50."],"faq":[{"q":"What is LLM cost optimization?","a":"LLM cost optimization is reducing what you pay per useful model output by choosing the right model per task, limiting input and output tokens, using vendor batch and caching pricing where it applies, and capping spend per project so mistakes stay small."},{"q":"What is the fastest way to reduce LLM costs?","a":"Start with model choice and output length. Output tokens cost 5× input on claude-sonnet-4-6 and 6× on gpt-5.5, and a smaller model in the same family can cost one third as much per token. Test quality on 50 to 100 real prompts before switching."},{"q":"How do you attribute AI costs to teams?","a":"Give each service and environment its own project and key, then read usage by key. On ATP Token a key belongs to exactly one project, so usage by key is usage by owner."},{"q":"How do AI agents change cost management?","a":"Agents send many requests per job, and each step can resend the full context. Track cost per completed task next to cost per request, and limit steps and retries in the agent configuration."},{"q":"Does batch processing reduce LLM cost?","a":"Vendor batch APIs run work asynchronously on batch terms that each vendor sets, so check the vendor's own terms before planning on it. It suits evaluations, backfills and nightly jobs."}],"readingMinutes":7,"cover":"enterprise-ai-cost-management-guide","html":"$a"},"newer":{"slug":"one-project-one-key","title":"API key management for LLM APIs: one project, one key, and a 30-day migration runbook (2026)","date":"2026-08-07","cover":"one-project-one-key"},"older":{"slug":"what-is-the-agent-tax","title":"What is the agent tax? AI agent cost, worked out step by step (2026)","date":"2026-07-31","cover":"what-is-the-agent-tax"}}}]
+<li><a href="/blog/how-to-read-your-ai-bill/">How to calculate LLM token cost</a></li>
+<li><a href="/blog/why-ai-bills-explode-after-go-live/">Why LLM costs jump after launch</a></li>
+<li><a href="/blog/from-seats-to-tokens-ai-budgeting/">Token-based vs per-seat AI pricing</a></li>
+</ul>4:["$","$L9",null,{"data":{"lang":"en","post":{"slug":"enterprise-ai-cost-management-guide","title":"LLM cost optimization: 10 ways to lower enterprise AI spend","metaTitle":"LLM cost optimization: 10 ways to spend less","description":"Model choice and output length move the bill most: the same support reply costs a third as much on a smaller model, if quality holds. Ten ways to spend less, and a 30-day plan.","date":"2026-08-05","updated":"2026-12-19","tags":["LLM cost optimization","AI cost management","ATP"],"author":"Hung Chien","authorTitle":"Technical Partnerships Manager","tldr":["LLM cost management has four layers: price per request, one budget in credits, an owner for every key, and a cap per project.","Model choice and output length matter most. Moving a support reply from claude-sonnet-4-6 to claude-haiku-4-5 cuts it from $0.010032 to $0.003344 at ATP prices, if quality holds.","Project controls cap the cost of mistakes: a project allowed only gpt-5.6-luna ($1.20 output) can't call gpt-5.5 ($30 output), and a staging project allocated 5,000 credits stops near $50."],"faq":[{"q":"What is LLM cost optimization?","a":"LLM cost optimization means paying less for each useful model output: choosing the right model per task, limiting input and output tokens, using vendor batch and caching prices where they apply, and capping spend per project so mistakes stay small."},{"q":"What is the fastest way to reduce LLM costs?","a":"Start with model choice and output length. Output tokens cost 5× input on claude-sonnet-4-6 and 6× on gpt-5.5, and a smaller model in the same family can cost one third as much per token. Test quality on 50 to 100 real prompts before switching."},{"q":"How do you attribute AI costs to teams?","a":"Give each service and environment its own project and key, then read usage by key. On ATP Token a key belongs to exactly one project, so usage by key is usage by owner."},{"q":"How do AI agents change cost management?","a":"Agents send many requests per job, and each step can resend the full context. Track cost per completed task next to cost per request, and limit steps and retries in the agent configuration."},{"q":"Does batch processing reduce LLM cost?","a":"It can, depending on the batch terms each vendor sets, so check those before you plan on it. Batch APIs run work asynchronously, so they work well for evaluations, backfills, and nightly jobs."}],"readingMinutes":7,"cover":"enterprise-ai-cost-management-guide","html":"$a"},"newer":{"slug":"one-project-one-key","title":"API key management for LLM APIs: one project, one key","date":"2026-08-07","cover":"one-project-one-key"},"older":{"slug":"what-is-the-agent-tax","title":"What is the agent tax? Why AI agents pay for their context at every step","date":"2026-07-31","cover":"what-is-the-agent-tax"}}}]
 5:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1jwevguitou0r.css","precedence":"next"}]
-6:["$","script","script-0",{"src":"/_next/static/chunks/3tq9kpmr874c-.js","async":true}]
-7:["$","script","script-1",{"src":"/_next/static/chunks/23yr8t3uh89f6.js","async":true}]
+6:["$","script","script-0",{"src":"/_next/static/chunks/11lni27c9qj3q.js","async":true}]
+7:["$","script","script-1",{"src":"/_next/static/chunks/43v4ze75u68pw.js","async":true}]
 8:["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]
 d:null

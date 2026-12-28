@@ -4,15 +4,17 @@
 
 `GET /api/orgs`
 
-Read your resource tree — the source of the `org_id` / `workspace_id` / `project_id` values every usage endpoint needs.
+List your organizations, workspaces, projects, and members, and get the `org_id` / `workspace_id` / `project_id` values that every usage endpoint needs.
 
 ## Find your org, workspace and project IDs
 
-```
+```bash
 curl -sS "https://admin.atptoken.ai/api/orgs" -H "Authorization: Bearer $TOKEN"
 curl -sS "https://admin.atptoken.ai/api/workspaces?org=<org_id>" -H "Authorization: Bearer $TOKEN"
 curl -sS "https://admin.atptoken.ai/api/projects?workspace=<workspace_id>" -H "Authorization: Bearer $TOKEN"
 ```
+
+`$TOKEN` is the session token of a person signed in to the console. It lasts about 2 hours, and an `atp-` API key in its place returns `401`. See [Authentication](https://atptoken.ai/docs/console-api.md) for how to get it.
 
 ## Resource and member endpoints
 
@@ -30,6 +32,6 @@ List endpoints use `limit` / `page` paging (`limit` capped at 100).
 
 ## Next steps
 
-- [Usage & balance](https://atptoken.ai/docs/console-api-usage/) — Pass these IDs to read balances and usage.
-- [Workspaces & projects](https://atptoken.ai/docs/resources/) — Create workspaces and projects and move credits between them.
-- [Team & roles](https://atptoken.ai/docs/team/) — Add people and assign them roles at the workspace or project level.
+- [Usage & balance](https://atptoken.ai/docs/console-api-usage.md) — Pass these IDs to read balances and usage.
+- [Workspaces & projects](https://atptoken.ai/docs/resources.md) — Create workspaces and projects and move credits between them.
+- [Team & roles](https://atptoken.ai/docs/team.md) — Add people and assign them roles at the workspace or project level.

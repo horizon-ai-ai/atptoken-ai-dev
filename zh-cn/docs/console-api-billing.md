@@ -1,48 +1,48 @@
-# 帐务与充值
+# 账务与充值
 
 > Source: https://atptoken.ai/zh-cn/docs/console-api-billing/
 
 `GET /api/billing/events`
 
-读取计费活动与充值记录、轮询结帐状态、取得付款连结，以及查询人工点数调整历史。
+读取计费活动与充值记录、轮询结账状态、获取付款链接，以及查询人工点数调整历史。
 
 ## 计费活动
 
 ### GET /api/billing/events
 
-逐笔计费活动（控制台里 90 天 ledger 视图的 API 版）。可依时间区间、模态、模型、计费状态、密钥或 request id 过滤；`cursor` 分页。
+逐条列出计费活动，对应控制台里 90 天的账本（ledger）视图。可按时间范围、模态、模型、计费状态、密钥或 request id 筛选，用 `cursor` 分页。
 
-| Param | Type | Description |
+| 字段 | 类型 | 说明 |
 |---|---|---|
 | org_id | string · 必填 | 组织 id。 |
-| from / to | string | 时间区间（ISO 8601）。 |
-| modality / unified_model_name | string | 依模态或模型过滤。 |
-| billing_status | string | 例：billed／pending／unbilled。 |
-| api_key_doc_id / request_id | string | 下钻到单一密钥或单一请求。 |
+| from / to | string | 时间范围（ISO 8601）。 |
+| modality / unified_model_name | string | 按模态或模型筛选。 |
+| billing_status | string | 例如 billed、pending、unbilled。 |
+| api_key_doc_id / request_id | string | 只看某把密钥或某次请求。 |
 | limit / cursor | — | 分页。 |
 
-## 充值与结帐
+## 充值与结账
 
 ### GET /api/billing/topups
 
-呼叫者 account 的充值记录（ledger 并上即时付款状态）。
+调用者账号的充值记录（账本数据加上实时付款状态）。
 
 ### GET /api/billing/topup-status
 
-以 `session_id` 轮询单笔结帐的入帐状态。
+用 `session_id` 轮询单笔充值的到账状态。
 
 ### GET /api/billing/checkout-url
 
-依 `sku` 回传付款连结 URL——控制台充值按钮的 API 版。
+按 `sku` 返回付款链接 URL，和控制台的充值按钮作用相同。
 
 ## 人工点数调整
 
 ### GET /api/me/manual-credit-history
 
-自己账号的人工点数调整历史（拨补、更正），支持 `action`、时间区间与 offset 分页。
+自己账号的人工点数调整历史（发放、更正），支持按 `action` 和时间范围筛选，用 offset 分页。
 
 ## 下一步
 
-- [用量与余额](https://atptoken.ai/zh-cn/docs/console-api-usage/) — 即时余额与每月用量。
-- [充值与钱包](https://atptoken.ai/zh-cn/docs/topup/) — 从账单页替随用随付（PAYG）钱包充值。
-- [点数如何运作](https://atptoken.ai/zh-cn/docs/credits/) — 一点点数值多少，以及点数如何下放到项目。
+- [用量与余额](https://atptoken.ai/zh-cn/docs/console-api-usage.md) — 实时余额与每月用量。
+- [充值与钱包](https://atptoken.ai/zh-cn/docs/topup.md) — 在账单页给按量付费（PAYG）钱包充值。
+- [点数如何运作](https://atptoken.ai/zh-cn/docs/credits.md) — 一个点数值多少钱，以及点数怎么分配到项目。

@@ -1,6 +1,6 @@
 ---
 name: atptoken-audio
-description: Generate speech (text-to-speech / TTS) through the Atptoken LLM Gateway media surface at /omni/media/v1/audio/generations/tasks. Asynchronous — POST returns 202 + an aud_ task id; poll until terminal, then download the top-level audio_url (signed, 24 hours). Required fields are model and text. Use for fish-s2-pro / gemini-3-1-flash-tts via Atptoken with an atp- key. See atptoken-gateway for auth and errors.
+description: Generate speech (text-to-speech / TTS) through the Atptoken LLM Gateway media surface at /omni/media/v1/audio/generations/tasks. Asynchronous — POST returns 202 + an aud_ task id; poll until terminal, then download the top-level audio_url (signed, 24 hours). Required fields are model and text. Use for fish-s2-pro via Atptoken with an atp- key. See atptoken-gateway for auth and errors.
 ---
 
 # Atptoken audio generation (text-to-speech)
@@ -12,12 +12,13 @@ TTS is **asynchronous** — there is no synchronous version. Create a task (`202
 
 - **Base URL:** `https://api.atptoken.ai/omni/media/v1`
 - **Auth:** `Authorization: Bearer atp-...` (or `x-api-key: atp-...`) + `Content-Type: application/json`
-- **Models:** `fish-s2-pro`, `gemini-3-1-flash-tts`.
+- **Model:** `fish-s2-pro`.
 
 **Which models can this key use?** `GET /v1/project/models` is the complete list for
-the key's project. `GET /v1/models` lists only openai-dialect chat models — **speech
-models are never on it**. Not being on a list does not mean unusable; an unauthorized
-model is refused at create with `403 permission_denied`, and you are not billed.
+the key's project. `GET /v1/models` lists only OpenAI-format chat models — **speech
+models are never on it**. A model missing from `GET /v1/models` may still be available;
+`GET /v1/project/models` decides. A model your project does not allow is refused at
+create with `403 permission_denied`, and you are not billed.
 
 **Output delivery:** signed URL `https://media-<env>.atptoken.ai/v/audio/...?exp=&sig=`
 valid for **24 hours**. Download it to keep it.
@@ -37,7 +38,7 @@ shape that serves long text.
 ```bash
 # 1) enqueue — 202; synthesis has not started yet
 TASK=$(curl -s https://api.atptoken.ai/omni/media/v1/audio/generations/tasks \
-  -H "Authorization: Bearer $ATPTOKEN_KEY" -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $ATP_API_KEY" -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(uuidgen)" \
   -d '{ "model": "fish-s2-pro", "text": "Hello from Atptoken.", "format": "mp3" }' \
   | jq -r '.id')          # aud_…
@@ -45,7 +46,7 @@ TASK=$(curl -s https://api.atptoken.ai/omni/media/v1/audio/generations/tasks \
 # 2) poll until terminal — break on ALL four terminal statuses
 while true; do
   RESP=$(curl -s https://api.atptoken.ai/omni/media/v1/audio/generations/tasks/$TASK \
-           -H "Authorization: Bearer $ATPTOKEN_KEY")
+           -H "Authorization: Bearer $ATP_API_KEY")
   S=$(echo "$RESP" | jq -r '.status'); echo "status = $S"
   case "$S" in
     succeeded) break ;;
@@ -72,7 +73,7 @@ curl -s -o out.mp3 "$URL"
 | `POST` | `/omni/media/v1/audio/generations/tasks` | create → `202 { "id": "aud_..." }` |
 | `GET` | `/omni/media/v1/audio/generations/tasks/{id}` | poll |
 | `GET` | `/omni/media/v1/audio/generations/tasks` | list your project's tasks |
-| `DELETE` | `/omni/media/v1/audio/generations/tasks/{id}` | `queued` → cancelled; terminal → record deleted; `running` → `409`; `503` = cancel **not delivered** (the task will still run and bill) — retry, never treat as cancelled |
+| `DELETE` | `/omni/media/v1/audio/generations/tasks/{id}` | `queued` → cancelled; terminal → record deleted; `running`, or charge still being settled → `409`; `503` = cancel **not delivered** (the task will still run and bill) — retry, never treat as cancelled |
 
 **Idempotency:** keys are per media surface. A key already used for an image or video
 task returns `409` here — use a new key.
@@ -82,8 +83,7 @@ task returns `409` here — use a new key.
 `model` and **`text`** are required. The field is `text` — **not `input`, not
 `prompt`**. The table is the full parameter set; each model uses the subset that maps
 and applies its own defaults for the rest. As everywhere on the media surface, a field a
-model doesn't read is ignored silently — compare the output to confirm. These fields
-come from the endpoint contract and have not been checked model by model.
+model doesn't read is ignored silently — compare the output to confirm.
 
 | Field | Type | Req | Default | Notes |
 |---|---|:--:|---|---|
@@ -121,9 +121,9 @@ come from the endpoint contract and have not been checked model by model.
 | `402` `insufficient_quota` | project balance exhausted | not a transient limit — **don't retry**; top up first |
 | `403` `permission_denied` | model is restricted; your project isn't on its allow-list | not a key or balance problem. Not billed |
 | `404` | task not found / not yours | check the id |
-| `409` | `Idempotency-Key` already points at a task on another media surface; or DELETE on a `running` task | use a new key |
+| `409` | at create: `Idempotency-Key` already points at a task on another media surface; at cancel: the task is `running`, or its charge is still being settled | at create: use a new key; still settling: retry later; `running`: can't be cancelled |
 | `422` | the model has no available capacity | switch models |
-| `503` | enqueue failed, or `balance_check_unavailable` (balance **read** failed — not insufficient; nothing started, nothing charged) | retryable |
+| `503` | at cancel: the cancellation did not go through and the task is still billed; at create: enqueue failed, or `balance_check_unavailable` (balance **read** failed — not insufficient; nothing started, nothing charged) | retryable |
 
 Quote the response's `x-request-id` when reporting a problem. For video or image see the
 **atptoken-video** / **atptoken-image** skills; for auth and the cross-surface error

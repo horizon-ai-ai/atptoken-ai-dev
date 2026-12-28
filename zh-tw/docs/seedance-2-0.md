@@ -4,7 +4,7 @@
 
 `POST /omni/media/v1/contents/generations/tasks`
 
-Seedance 系列支援文生影片、圖生影片、首幀與尾幀控制、參考圖、參考影片與參考音訊，以及可選的生成音訊。所有 Seedance 模型共用[影片生成](https://atptoken.ai/zh-tw/docs/media-video/)的端點與 `content[]` 格式：建立任務、輪詢到終態、下載 `content.video_url`。不確定用哪個，就用 `seedance-2-0`。
+Seedance 系列支援文生影片、圖生影片、首幀與尾幀控制、參考圖、參考影片與參考音訊，以及可選的生成音訊。所有 Seedance 模型共用[影片生成](https://atptoken.ai/zh-tw/docs/media-video.md)的端點與 `content[]` 格式：建立任務、輪詢到終態、下載 `content.video_url`。不確定用哪個，就用 `seedance-2-0`。
 
 ## 選模型
 
@@ -17,7 +17,7 @@ Seedance 系列支援文生影片、圖生影片、首幀與尾幀控制、參�
 
 > **先確認這把金鑰能用哪些模型**
 >
-> 用建立任務時的同一把金鑰呼叫 `GET https://api.atptoken.ai/v1/project/models`，這是專案能用的完整清單（`/v1/models` 只列 chat 模型）。清單上沒有不代表不能用；沒有權限時，建立任務會回 `403`，不收費。
+> 用建立任務時的同一把金鑰呼叫 `GET https://api.atptoken.ai/v1/project/models`，這是專案能用的完整清單（`/v1/models` 只列對話模型）。專案沒有權限的模型，建立任務時會回 `403`，不收費。
 >
 > 模型 ID 是 `seedance-2-0-mini`。`seedance-2-mini` 不是它的別名，送出會回 `400 InvalidParameter`。
 
@@ -25,10 +25,10 @@ Seedance 系列支援文生影片、圖生影片、首幀與尾幀控制、參�
 
 | 模式 | 要送什麼 |
 | --- | --- |
-| 文生影片 | 只有文字 part |
-| 圖生影片 | 一個 `role: "first_frame"` 的圖片 part |
-| 首幀與尾幀 | 分別帶 `first_frame` 與 `last_frame` 的圖片 parts |
-| 參考素材 | 一或多個 `reference_image`、`reference_video` 或 `reference_audio` parts |
+| 文生影片 | 只有文字區塊 |
+| 圖生影片 | 一個 `role: "first_frame"` 的圖片區塊 |
+| 首幀與尾幀 | 分別帶 `first_frame` 與 `last_frame` 的圖片區塊 |
+| 參考素材 | 一或多個 `reference_image`、`reference_video` 或 `reference_audio` 區塊 |
 | 生成音訊 | `generate_audio: true` |
 
 首幀／尾幀模式和參考素材模式是兩種不同的操作：首幀會成為影片的第一個畫面；參考圖只提供外觀、風格或角色，不會被當成第一個畫面。
@@ -38,7 +38,7 @@ Seedance 系列支援文生影片、圖生影片、首幀與尾幀控制、參�
 | 模型 | 支援的組合（另外都支援純文字） |
 | --- | --- |
 | `seedance-2-0` | 首幀；首幀＋尾幀；參考圖；參考圖＋參考音訊；參考影片；圖＋影片＋音訊全模態 |
-| `seedance-2-0-fast` | 首幀；首幀＋尾幀；參考圖（全部走公開網址） |
+| `seedance-2-0-fast` | 首幀；首幀＋尾幀；參考圖（全部用公開網址） |
 | `seedance-2-0-mini` | 首幀（公開網址）；首幀＋尾幀（素材）；最多 3 張參考圖（公開網址） |
 | `seedance-2-5` | 只給參考音訊；首幀＋尾幀；參考圖；參考圖＋參考音訊；參考影片 |
 
@@ -49,9 +49,9 @@ Seedance 系列支援文生影片、圖生影片、首幀與尾幀控制、參�
 | `seedance-2-0`、`-fast`、`-mini` | 9 | 3 | 3，**不能單獨使用** |
 | `seedance-2-5` | 30 | 10 | 10，**可以只有音訊** |
 
-### 媒體 roles
+### 素材的 role 可用值
 
-| Role | part 類型 | 用途 |
+| `role` | 區塊類型 | 用途 |
 | --- | --- | --- |
 | `first_frame` | `image_url` | 影片的起始畫面。 |
 | `last_frame` | `image_url` | 影片的結尾畫面。 |
@@ -64,10 +64,10 @@ Seedance 系列支援文生影片、圖生影片、首幀與尾幀控制、參�
 | 欄位 | 可用值 | 預設 | 說明 |
 | --- | --- | --- | --- |
 | `model` | 見上方「選模型」 | | 必填。 |
-| `content` | 文字加上可選媒體 parts | | 必填。 |
+| `content` | 文字，可以再加素材區塊 | | 必填。 |
 | `resolution` | 依模型，見上方「選模型」 | `480p` | `480p` 適合低成本測試。`4k` 只有 `seedance-2-0`；fast、mini 版最高 `720p`。 |
 | `ratio` | `16:9, 9:16, 4:3, 3:4, 1:1, 21:9, adaptive` | `16:9` | 有首幀時的用法見下方。 |
-| `duration` | 整數秒，見上方「選模型」 | `4` | 最便宜的功能測試可用 `4` 秒。`seedance-2-5` 可送 `-1`：交給模型用預設長度，有輸入影片時通常跟著影片長度；依實際輸出秒數計費。 |
+| `duration` | 整數秒，見上方「選模型」 | `4` | 只想測功能的話，用 `4` 秒最省。`seedance-2-5` 可送 `-1`：交給模型用預設長度，有輸入影片時通常跟著影片長度；依實際輸出秒數計費。 |
 | `generate_audio` | `true`、`false` | `false` | 要求模型同時生成音軌。 |
 | `return_last_frame` | `true`、`false` | | 啟用後，完成的任務會多帶 `content.last_frame_url`。 |
 | `output_format` | `mp4`、`mov` | `mp4` | 僅 `seedance-2-5`。 |
@@ -79,7 +79,7 @@ Seedance 系列支援文生影片、圖生影片、首幀與尾幀控制、參�
 
 ## 素材怎麼傳
 
-`content[].image_url.url` 可以放公開 `https://` URL、base64，或素材 API 回傳的 `asset://…`（`AssetUri`）。登記素材的做法、常見錯誤與排隊規則，見[影片生成](https://atptoken.ai/zh-tw/docs/media-video/)的「素材怎麼傳」。
+`content[].image_url.url` 可以放公開 `https://` URL、base64 data URI（`data:image/jpeg;base64,…`），或素材 API 回傳的 `asset://…`（`AssetUri`）。用 data URI 時如果模型回 `invalid_parameters`，請改用公開網址。登記素材的做法、常見錯誤與排隊規則，見[影片生成](https://atptoken.ai/zh-tw/docs/media-video.md)的「素材怎麼傳」。
 
 | 模型 | 公開網址 | 素材（`asset://`） |
 | --- | --- | --- |
@@ -92,28 +92,29 @@ Seedance 系列支援文生影片、圖生影片、首幀與尾幀控制、參�
 
 > **素材名稱最多 64 個字元**
 >
-> 在 `seedance-2-0`、`seedance-2-0-mini` 上登記素材時，`name` 超過 64 個字元，登記照樣回 200，但 `assets/get` 會回失敗（`InvalidParameter.Name`），建任務得到 `ATP_ASSET_FAILED`。
+> 在 `seedance-2-0`、`seedance-2-0-mini` 上登記素材時，`name` 超過 64 個字元，登記照樣回 200，但 `assets/get` 會回失敗（`InvalidParameter.Name`），用它建立的任務會回 `ATP_ASSET_FAILED`。
 >
-> 這不是偶發，縮短 `name` 即可，不必改用公開網址。
+> 每次都會這樣，把 `name` 縮短就好，不必改用公開網址。
 
 ### 真人照片
 
-真人照片用公開 URL 送出時，可能被拒並回 `400 … may contain real person`。被擋時把同一張圖登記成素材，改傳 `AssetUri`，不需要核身。`seedance-2-0-fast` 不能用素材，所以**真人照片和 `-fast` 不能一起用**，請改用 `seedance-2-0` 或 `seedance-2-5`。產品要求核身時，流程見[影片生成](https://atptoken.ai/zh-tw/docs/media-video/)的「真人照片」。
+真人照片用公開 URL 送出時，可能被拒並回 `400 … may contain real person`。被擋時把同一張圖登記成素材，改傳 `AssetUri`，不需要身分驗證。`seedance-2-0-fast` 不能用素材，所以**真人照片和 `-fast` 不能一起用**，請改用 `seedance-2-0` 或 `seedance-2-5`。你的產品要求身分驗證時，流程見[影片生成](https://atptoken.ai/zh-tw/docs/media-video.md)的「真人照片」。
 
 ## 範例
 
 以下範例都送到同一個端點：
 
 ```bash
+KEY=$(uuidgen)  # one key per task; reuse it only to resend this request
 curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
   -H "Authorization: Bearer $ATP_API_KEY" \
   -H "Content-Type: application/json" \
-  -H "Idempotency-Key: my-video-job-001" \
+  -H "Idempotency-Key: $KEY" \
   --data-binary @request.json
 # → 202 { "id": "cgt_..." }
 ```
 
-把下列任一段存成 `request.json`。網路中斷後重送同一個請求時，沿用同一個 `Idempotency-Key`；新的作品換新的 key。
+把下列任一段存成 `request.json`。網路中斷後重送同一個請求時，沿用同一個 `Idempotency-Key`；要生成另一支影片就換新的 key。
 
 ### 文生影片
 
@@ -192,21 +193,21 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks/cgt_xxx \
   -H "Authorization: Bearer $ATP_API_KEY"
 ```
 
-持續輪詢，直到 `status` 變成 `succeeded`、`failed`、`cancelled` 或 `expired`。成功時從 `content.video_url` 下載影片。
+持續輪詢，直到 `status` 變成 `succeeded`、`failed`、`cancelled` 或 `expired`。成功時從 `content.video_url` 下載影片。完整的 Python 程式見[影片生成](https://atptoken.ai/zh-tw/docs/media-video.md)的「Python 範例」。
 
 這個網址 **24 小時**後失效：狀態仍是 `succeeded`，但 `video_url` 變成 `null`、另有 `expired: true`。請在期限內存到自己的儲存空間。
 
 ## 計費
 
-影片按 video tokens 計費，任務進入終態後依實際用量結算：
+影片按影片 token 計費，任務進入終態後依實際用量結算：
 
 ```text
 video_tokens = (in_dur + out_dur) × W × H × fps ÷ 1024
 ```
 
-`in_dur` 是輸入影片秒數、`out_dur` 是輸出秒數。模型自己回報用量時，以回報的為準。任務失敗不計費。最便宜的端到端 smoke test 可用 `480p`、`duration: 4`、`generate_audio: false`。
+`in_dur` 是輸入影片秒數、`out_dur` 是輸出秒數。模型自己回報用量時，以回報的為準。任務失敗不計費。想用最低費用把整個流程測一遍，可以用 `480p`、`duration: 4`、`generate_audio: false`。
 
-**每秒輸出價格 · 480p**
+**輸出影片的每秒價格 · 480p**
 
 | 項目 | USD / s |
 |---|---:|
@@ -215,6 +216,6 @@ video_tokens = (in_dur + out_dur) × W × H × fps ÷ 1024
 
 ## 下一步
 
-- [影片生成](https://atptoken.ai/zh-tw/docs/media-video/) — 端點參考，含 `url` 接受的形式、素材 API 與錯誤碼。
-- [價格](https://atptoken.ai/zh-tw/docs/pricing-model/) — 用量計費與各模型費率怎麼運作。
-- [點數如何運作](https://atptoken.ai/zh-tw/docs/credits/) — 用量怎麼從點數扣款。
+- [影片生成](https://atptoken.ai/zh-tw/docs/media-video.md) — 端點參考，含 `url` 接受的形式、素材 API 與錯誤碼。
+- [價格與計費方式](https://atptoken.ai/zh-tw/docs/pricing-model.md) — 各種模型怎麼計費。
+- [點數如何運作](https://atptoken.ai/zh-tw/docs/credits.md) — 用量怎麼換算成點數，再從餘額扣掉。

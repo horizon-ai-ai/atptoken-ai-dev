@@ -1,32 +1,33 @@
-# 價格
+# 價格與計費方式
 
 > Source: https://atptoken.ai/zh-tw/docs/pricing-model/
 
-帳單以用量計費。文字模型的計算基準是 **input + output tokens**；其他種類的模型各按自己的單位計費（見下表）。每個模型有自己的費率；確切的單模型計價由 Gateway 的 pricing table 在 request time 決定，不是靠這一頁的靜態表。一把金鑰能呼叫哪些模型，由其專案（project）範圍決定。
+ATP 依用量計費，沒有月費。文字模型按**輸入與輸出 token** 計費，其他種類的模型各有自己的計費單位（見下表）。每個模型的費率不同，Gateway 會在處理請求時查價，價格請看[價格頁](https://atptoken.ai/zh-tw/pricing/)。一把金鑰能呼叫哪些模型，由所屬的專案（project）決定。
 
 ## 各種模型怎麼計費
 
 | 模型種類 | 計費單位 | 細節 |
 | --- | --- | --- |
-| 文字（chat、messages、Gemini） | input tokens + output tokens | [Chat](https://atptoken.ai/zh-tw/docs/chat/) |
-| 向量（Embedding） | 只按 input tokens，沒有 output 計量 | [向量](https://atptoken.ai/zh-tw/docs/embeddings/) |
-| 決策（TypeSafe） | 只按 input tokens，沒有 output 計量 | [/typesafe/v1/systemone](https://atptoken.ai/zh-tw/docs/decision/) |
-| 圖像 | 每張成功交付的圖片，依尺寸階層（`1K` / `2K` / `4K`）計價 | [圖像生成](https://atptoken.ai/zh-tw/docs/media-image/) |
-| 影片 | 影片 tokens，任務結束後按實際用量結算；有來源影片時，輸入秒數也計費 | [影片生成](https://atptoken.ai/zh-tw/docs/media-video/) |
-| 語音（text-to-speech） | 按輸入文字的字元數 | [語音生成 (TTS)](https://atptoken.ai/zh-tw/docs/media-audio/) |
-| 提示詞 | 每個成功的任務收一次固定金額 | [提示詞生成](https://atptoken.ai/zh-tw/docs/prompt/) |
+| 文字（chat、messages、Gemini） | 輸入 token + 輸出 token | [/v1/chat/completions](https://atptoken.ai/zh-tw/docs/chat.md) |
+| 嵌入（embedding） | 只按輸入 token，輸出不收費 | [/v1/embeddings](https://atptoken.ai/zh-tw/docs/embeddings.md) |
+| 決策（TypeSafe） | 只按輸入 token，輸出不收費 | [/typesafe/v1/systemone](https://atptoken.ai/zh-tw/docs/decision.md) |
+| 圖像 | 按成功交付的張數，依尺寸（`1K` / `2K` / `4K`）計價；`gpt-image-2` 與 `gpt-image-2-edit` 按 token 計費 | [圖像生成](https://atptoken.ai/zh-tw/docs/media-image.md) |
+| 影片 | 大多數模型按影片 token，少數是每秒固定價格；任務結束後按實際用量結算。有來源影片時，輸入秒數也計費 | [影片生成](https://atptoken.ai/zh-tw/docs/media-video.md) |
+| 語音（text-to-speech） | 按輸入文字的字元數 | [語音生成 (TTS)](https://atptoken.ai/zh-tw/docs/media-audio.md) |
+| 提示詞 | 每個成功的任務收一次固定金額 | [提示詞生成](https://atptoken.ai/zh-tw/docs/prompt.md) |
 
-- **失敗的工作不計費。** 失敗的圖像、影片或提示詞任務不計費；提示詞任務過期或被取消，也不計費。
+- **文字模型的快取可能另外計價。** 有些文字模型的快取讀取與快取寫入各有單價，寫入可能比一般輸入貴。兩種價格都列在[模型目錄](https://atptoken.ai/zh-tw/models/)裡該模型的頁面。
+- **任務失敗不計費。** 圖像、影片和提示詞任務都一樣；提示詞任務過期或被取消，也不計費。
 - **建立任務時只檢查餘額。** 專案餘額用完時，圖像、影片、語音與提示詞任務會被拒絕並回 `402`；費用在任務結束後才結算。
-- **專案沒開放的模型回 `403`，不計費。** 一把金鑰能呼叫哪些模型，由其專案範圍決定。
+- **專案沒開放的模型回 `403`，不計費。** 一把金鑰能呼叫哪些模型，由它所屬的專案決定。
 
 ## 月費與存取層級
 
-沒有月費。模型陣容與存取層級請見 [價格頁](https://atptoken.ai/zh-tw/pricing/)。
+沒有月費。有哪些模型、存取層級怎麼分，請看[價格頁](https://atptoken.ai/zh-tw/pricing/)。
 
 ## 試算一次請求
 
-用現行價格試算一次影片、文字、圖像或向量請求：
+用現行價格試算一次影片、文字、圖像或嵌入請求：
 
 **計費試算**
 
@@ -215,6 +216,6 @@
 
 ## 下一步
 
-- [點數如何運作](https://atptoken.ai/zh-tw/docs/credits/) — 一點值多少，以及點數怎麼流到專案。
-- [儲值與錢包](https://atptoken.ai/zh-tw/docs/topup/) — 購買點數，查看儲值方案。
-- [追蹤消耗](https://atptoken.ai/zh-tw/docs/spend/) — 依模型、金鑰與層級看點數花去哪裡。
+- [點數如何運作](https://atptoken.ai/zh-tw/docs/credits.md) — 一點值多少，以及點數怎麼撥到專案。
+- [儲值與錢包](https://atptoken.ai/zh-tw/docs/topup.md) — 購買點數，查看儲值方案。
+- [追蹤點數花在哪裡](https://atptoken.ai/zh-tw/docs/spend.md) — 依模型、金鑰與層級看點數花去哪裡。

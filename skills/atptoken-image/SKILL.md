@@ -16,10 +16,10 @@ Image generation is **asynchronous** and has no synchronous version: create a ta
 
 **Which models can this key use?** `GET /v1/project/models` is the complete list for
 the key's project — every model, any modality, each entry just an `id`.
-`GET /v1/models` is OpenAI's list endpoint and shows only openai-dialect chat models;
-**image models are never on it**. Not being on a list does not mean unusable: send the
-request — an unauthorized model is refused at create with `403 permission_denied`, and
-you are not billed.
+`GET /v1/models` is OpenAI's list endpoint and shows only OpenAI-format chat models;
+**image models are never on it**. A model missing from `GET /v1/models` may still be
+available; `GET /v1/project/models` decides. A model your project does not allow is
+refused at create with `403 permission_denied`, and you are not billed.
 
 **Output delivery:** a succeeded task carries `data[].url` — a signed URL
 `https://media-<env>.atptoken.ai/v/...?exp=&sig=` valid for **24 hours**, never inline
@@ -38,9 +38,9 @@ whether your payload was correct.
 | `POST` | `/omni/media/v1/images/generations/tasks` | create → `202 { "id": "img_..." }` |
 | `GET` | `/omni/media/v1/images/generations/tasks/{id}` | poll status/result (`404` if not found or not yours) |
 | `GET` | `/omni/media/v1/images/generations/tasks` | list your project's tasks |
-| `DELETE` | `/omni/media/v1/images/generations/tasks/{id}` | `queued` → cancelled; terminal → record deleted; `running` → `409` |
+| `DELETE` | `/omni/media/v1/images/generations/tasks/{id}` | `queued` → cancelled; terminal → record deleted; `running`, or charge still being settled → `409`; `503` = the cancellation did **not go through** (the task still runs and is billed) — retry, never treat as cancelled |
 
-**Do not call these — they return `404 Not Found` (verified 2026-08-04):**
+**Do not call these — they return `404 Not Found`:**
 
 - `POST /omni/media/v1/images/generations` (no synchronous image surface exists)
 - `POST /omni/media/v1/models/{model}:generateContent` (no Gemini-native surface on
@@ -133,7 +133,7 @@ its presence waives `prompt`), `seed`. Sending only `image` does **not** waive
 
 ### Models with no documented parameters
 
-`qwen-image-edit-spicy`, `wan-2-7-image`, `wan-2-7-pro-image`, `z-image-spicy`. Do not
+`qwen-image-edit-spicy`, `z-image-spicy`. Do not
 invent a plausible field set. Send `model` + `prompt` (+ your input image), read the
 response: recognized-but-rejected fields come back as a 4xx naming the field and valid
 values. A field that "worked" may still have been ignored — compare outputs.
@@ -165,7 +165,7 @@ curl https://api.atptoken.ai/omni/media/v1/images/generations/tasks \
   }'
 ```
 
-Rejected shapes (verified 2026-08-04):
+Rejected shapes:
 
 | You send | Result |
 |---|---|
@@ -178,8 +178,8 @@ Rejected shapes (verified 2026-08-04):
 
 | Form | Image endpoint | Notes |
 |---|---|---|
-| public `https://…` URL | **works** | the upstream must be able to fetch it **without auth** |
-| `data:image/png;base64,…` | **works** | whole payload travels in the request body; keep the base64 under 2 MB, larger payloads can fail upstream |
+| public `https://…` URL | **works** | the provider must be able to fetch it **without auth** |
+| `data:image/png;base64,…` | **works** | whole payload travels in the request body; keep the base64 under 2 MB, larger payloads can fail |
 | `asset://<id>` or `asset://<pid>.<id>` | **NOT SUPPORTED** | fails at generation with `provider_error / generation_failed` |
 
 A file uploaded to `POST /v1/files` cannot be used either: its `an_<ulid>` is a chat
@@ -204,11 +204,9 @@ separate final user message — neither is dropped. Do **not** send qwen input i
 ### Multi-image edits
 
 `nano-banana-2-edit` accepts up to 14 `reference_assets` (`nano-banana-edit` and `nano-banana-pro-edit` up to 10), and the prompt can refer to
-them as "Image 1", "Image 2", …. Treat cross-image instructions as **unverified**: in a
-single production test (2026-08-04) a two-reference cross-composition instruction was
-accepted, rendered and billed, but the instruction was not carried out — the output
-kept the first reference's own background. Generate one cheap sample and look at it
-before running a batch.
+them as "Image 1", "Image 2", …. Results of cross-image instructions vary: a request
+can succeed and be billed while the output keeps the first image's own background.
+Try one image with your own references and look at it before running a batch.
 
 ## Poll until terminal
 
@@ -237,13 +235,13 @@ curl https://api.atptoken.ai/omni/media/v1/images/generations/tasks/img_... \
 - `status: "failed"` → `error: { code, message }`, plus `upstream_status` when the
   failure carried an HTTP status.
 - **Value errors surface on poll, not at create**, for the `nano-banana` family,
-  `gpt-image-2` and `qwen-image`: create validates only the shape (model exists,
+  `gpt-image-2` and `qwen-image-3.0`: create validates only the shape (model exists,
   something to generate). Example qwen size error:
   `{"code":"upstream_400","upstream_status":400,"message":"Image area must be between …"}`.
   `kling-*` models instead fail at create, with the status code passed through
   unchanged and a body of `{error:{code,type,message,retryable}}`.
 
-**The extension in `data[].url` is not a format signal** (verified 2026-08-04): a URL
+**The extension in `data[].url` is not a format signal**: a URL
 ending `.png` can carry JPEG bytes. If you re-upload or convert the result, sniff the
 magic number instead of trusting the filename.
 
@@ -271,12 +269,12 @@ field and valid values. Quote the response's `x-request-id` when reporting a pro
 | `402` | `insufficient_quota` (balance exhausted; checked **before** validation), or the model's own 402 passed through | not a transient limit — **don't retry**; top up first |
 | `403` `permission_denied` | model is restricted; your project isn't on its allow-list | not a key or balance problem; switch models or ask an admin. Not billed |
 | `404` | task not found / not yours — **or you called a non-existent endpoint (see above)** | check id and path |
-| `409` | `Idempotency-Key` already used for a task on another media surface; or DELETE on a `running` task | use a new key |
+| `409` | at create: `Idempotency-Key` already used for a task on another media surface; at cancel: the task is `running`, or its charge is still being settled | at create: use a new key; still settling: retry later; `running`: can't be cancelled |
 | `422` | the model has no available capacity, or the model's own `validation_error` naming field + valid values | switch models / fix the field |
 | `429` | the model is rate-limited | `retryable` says whether to retry; back off |
 | `500` | the model's own 5xx, passed through (not folded into 502) | — |
 | `502` | no response from the model (timeout, connection failure, unparseable body) | retryable |
-| `503` | task could not be queued, or `balance_check_unavailable` (balance **read** failed — not insufficient; nothing started, nothing charged) | retryable |
+| `503` | at cancel: the cancellation did not go through and the task is still billed; at create: task could not be queued, or `balance_check_unavailable` (balance **read** failed — not insufficient; nothing started, nothing charged) | retryable |
 
 For video or audio see the **atptoken-video** / **atptoken-audio** skills; for auth and
 the cross-surface error table see **atptoken-gateway**.

@@ -2,7 +2,7 @@
 
 > Source: https://atptoken.ai/docs/spend/
 
-The Usage page and the credit allocation tree show where your credits go.
+The Usage page shows which models and keys your credits went to, and what each workspace and project received and used.
 
 > **Where to find it**
 >
@@ -18,13 +18,14 @@ The Usage page summarizes credits and tokens for a chosen period, broken down by
 
 ## Allocation at each level
 
-The credit allocation tree lets you drill from organization down to workspace and project to see Allocated versus Consumed at each level, so you can tell exactly where credits are going before a balance runs low.
+The "Credit allocation" table on the Usage page lists the available and received credits of each workspace and project. Two more columns show where they went:
 
-In the "Credit allocation" table, the "Used / allocated" column shows credits consumed by API calls for projects, and credits allocated to the level below for organizations and workspaces.
+- **Used**: credits a project's API calls consumed.
+- **Allocated down**: credits a workspace passed on to its projects.
 
 ## Next steps
 
-- [Usage & logs](https://atptoken.ai/docs/monitoring/) — The Usage, Request logs, and Activity pages.
-- [How credits work](https://atptoken.ai/docs/credits/) — What Allocated and Consumed mean.
-- [Top up & wallet](https://atptoken.ai/docs/topup/) — Add credits, or allocate them down in a team organization.
-- [Set up a team with budget caps](https://atptoken.ai/docs/cb-budget-caps/) — Use allocation as a spending cap.
+- [Usage & logs](https://atptoken.ai/docs/monitoring.md) — The Usage, Request logs, and Activity pages.
+- [How credits work](https://atptoken.ai/docs/credits.md) — What a credit is worth and what each balance figure means.
+- [Top up & wallet](https://atptoken.ai/docs/topup.md) — Add credits, or allocate them down in a team organization.
+- [Set up a team with budget caps](https://atptoken.ai/docs/cb-budget-caps.md) — Use allocation as a spending cap.

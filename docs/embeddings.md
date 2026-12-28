@@ -4,11 +4,11 @@
 
 `POST /v1/embeddings`
 
-Turn text, images, audio or video into vectors with one synchronous call. The request body follows OpenAI's embeddings schema, so the official `openai` SDK works with only the base URL changed. Embeddings bill on **input tokens only** — there is no output meter. Rates are on the [pricing page](https://atptoken.ai/pricing/).
+Turn text, images, audio or video into vectors with one synchronous call. The request body follows OpenAI's embeddings schema, so the official `openai` SDK works with only the base URL changed. Embeddings are billed on **input tokens only**, with no charge for output. Rates are on the [pricing page](https://atptoken.ai/pricing/).
 
 ## Request
 
-`input` is one string or an array; each element becomes one vector, returned in the same order. A string is embedded as text. For images, audio or video, send an object instead of a string — see the input types section.
+`input` is one string or an array; each element becomes one vector, returned in the same order. A string is embedded as text. For images, audio or video, send an object instead of a string, as described under Input types.
 
 ```curl
 curl https://api.atptoken.ai/v1/embeddings \
@@ -52,12 +52,12 @@ Only `model` and `input` are required.
 | model | string · required | An embedding model id from the table below. It must be on your project's allowed list. |
 | input | string, object, or array of either · required | What to embed. A string is text. An object is one content part (`inlineData` or `fileData`), or a whole content with a `parts` array. An array returns one vector per element, in the same order. |
 | dimensions | integer | Vector length. Send a value the model supports (see the table) to get shorter vectors; leave it out for the model's native size. |
-| encoding_format | string | Only `float` is returned. |
+| encoding_format | string | `float` (default). The `text-embedding-3-*` ids also accept `base64`. |
 | user | string | A free-form identifier for your own tracing. It does not change the result. |
 
 ## Response
 
-```
+```json
 {
   "object": "list",
   "model": "gemini-embedding-2-text",
@@ -81,10 +81,15 @@ Only `model` and `input` are required.
 | gemini-embedding-2-image | 3072 | 128 to 3072 | images (PNG, JPEG, WebP, BMP, HEIC, HEIF, AVIF), up to 6 |
 | gemini-embedding-2-audio | 3072 | 128 to 3072 | audio (MP3, WAV), up to 180 seconds |
 | gemini-embedding-2-video | 3072 | 128 to 3072 | video (MP4, MPEG), up to 120 seconds |
-| text-embedding-3-large | 3072 | any value up to 3072 | text, up to 8,191 tokens |
-| text-embedding-3-small | 1536 | any value up to 1536 | text, up to 8,191 tokens |
+| text-embedding-3-large | 3072 | any value up to 3072 | text only, up to 8,192 tokens |
+| text-embedding-3-small | 1536 | any value up to 1536 | text only, up to 8,192 tokens |
 
-The four Gemini ids are one model with one meter per content type. They write vectors into the same 3072-dimension space, so a vector from one can be compared with a vector from another — text against images, or a query against a video. Rates per id are on the [pricing page](https://atptoken.ai/pricing/).
+The four Gemini ids are one model, with a separate rate for each content type. They write vectors into the same 3072-dimension space, so a vector from one can be compared with a vector from another: text against images, or a query against a video. Rates per id are on the [pricing page](https://atptoken.ai/pricing/).
+
+### Length limits
+
+- **`text-embedding-3-*`:** each element can be up to 8,192 tokens. A longer one makes the request return `400`; nothing is cut off. The limit applies to each element separately, so two elements of 5,000 tokens fit in one request.
+- **`gemini-embedding-2-*`:** all elements in a request share one 8,192-token window, and content past that limit is dropped without an error.
 
 ## Input types
 
@@ -97,11 +102,13 @@ Each element of `input` is one of the following:
 | file reference | `{ "fileData": { "mimeType": "image/png", "fileUri": "https://…" } }` | one part the model fetches itself |
 | content | `{ "parts": [ { "text": "…" }, { "inlineData": { … } } ] }` | several parts, one vector for all of them |
 
-Objects are forwarded as sent. A part the model cannot use — an unknown key, a file over its limit, or a URL it cannot fetch — returns `400` with the model's own message.
+The three object shapes are for the `gemini-embedding-2-*` ids. The `text-embedding-3-*` ids take text only and return `400` for an object.
+
+A part the model cannot use (an unknown key, a file over its limit, or a URL it cannot fetch) returns `400` with the model's own message.
 
 #### Request with an image
 
-```
+```bash
 curl https://api.atptoken.ai/v1/embeddings \
   -H "Authorization: Bearer $ATP_API_KEY" \
   -H "Content-Type: application/json" \
@@ -115,11 +122,18 @@ curl https://api.atptoken.ai/v1/embeddings \
 
 > **The id sets the rate**
 >
-> Every Gemini id accepts every element type, and the request bills at the rate of the id you called. Send images through `gemini-embedding-2-image`, audio through `-audio`, video through `-video`, and text through `-text`.
+> Every Gemini id accepts every element type, and the request is billed at the rate of the id you called. Send images through `gemini-embedding-2-image`, audio through `-audio`, video through `-video`, and text through `-text`.
 
 ## Billing
 
-Embeddings bill on input tokens only. For the Gemini ids the token count follows the content: text by tokens, image at 258 tokens per image, audio at 25 tokens per second, and video at 66 tokens per frame at one frame per second. A content element with several parts bills the sum of its parts. Every element shares one 8,192-token window, and content past it is dropped rather than refused. How tokens turn into credits is on [Credits](https://atptoken.ai/docs/credits/).
+Embeddings are billed on input tokens only. For the Gemini ids, the token count depends on the content:
+
+- Text: by tokens
+- Image: 258 tokens per image
+- Audio: 25 tokens per second
+- Video: 66 tokens per frame, at one frame per second
+
+A content element with several parts is billed for the sum of its parts. [How credits work](https://atptoken.ai/docs/credits.md) explains how tokens turn into credits.
 
 ## Errors
 
@@ -131,6 +145,6 @@ Embeddings bill on input tokens only. For the Gemini ids the token count follows
 
 ## Next steps
 
-- [Model discovery](https://atptoken.ai/docs/models/) — List every model id your project may call, embeddings included.
-- [Media models](https://atptoken.ai/docs/media/) — Image, video and audio generation on the same key.
-- [Credits](https://atptoken.ai/docs/credits/) — How billed tokens turn into credits.
+- [Model discovery](https://atptoken.ai/docs/models.md) — List every model id your project may call, embeddings included.
+- [Media models](https://atptoken.ai/docs/media.md) — Image, video and audio generation on the same key.
+- [How credits work](https://atptoken.ai/docs/credits.md) — How billed tokens turn into credits.

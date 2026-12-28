@@ -6,7 +6,7 @@
 
 ## Request
 
-Call `:streamGenerateContent` instead of `:generateContent`. Gemini has no `stream` field. The route is the switch. Add `?alt=sse` if you build the request by hand, as Google's own API does.
+Call `:streamGenerateContent` instead of `:generateContent`. Gemini has no `stream` field; the route you call decides whether the response streams. Add `?alt=sse` if you build the request by hand, as Google's own API does.
 
 ```curl
 curl -N "https://api.atptoken.ai/v1beta/models/gemini-3-5-flash-lite:streamGenerateContent?alt=sse" \
@@ -57,40 +57,40 @@ console.log("\n", usage);
 
 There are no `event:` names. Every message is one `data:` line holding a complete `GenerateContentResponse` JSON object, followed by a blank line.
 
-```
-data: {"candidates":[{"content":{"parts":[{"text":"Hello there"}],"role":"model"},"finishReason":null,"index":0}]}
+```text
+data: {"candidates":[{"content":{"parts":[{"text":"Hello there"}],"role":"model"}}],"usageMetadata":{}}
 
-data: {"candidates":[{"content":{"parts":[{"text":", friend!"}],"role":"model"},"finishReason":null,"index":0}]}
+data: {"candidates":[{"content":{"parts":[{"text":", friend!"}],"role":"model"}}],"usageMetadata":{}}
 
-data: {"candidates":[{"content":{"parts":[{"text":""}],"role":"model"},"finishReason":"STOP","index":0}],"usageMetadata":{"candidatesTokenCount":5,"promptTokenCount":31,"totalTokenCount":36}}
+data: {"candidates":[{"content":{"parts":[{"text":""}],"role":"model"},"finishReason":"STOP"}],"usageMetadata":{"candidatesTokenCount":5,"promptTokenCount":31,"totalTokenCount":36}}
 ```
 
 | Field | When | What to read |
 | --- | --- | --- |
 | `candidates[0].content.parts[].text` | every chunk | the next piece of text. Append it |
-| `candidates[0].finishReason` | `null` until the last chunk | `STOP` when the model finished. The last chunk may carry an empty `text` |
-| `usageMetadata` | last chunk only | final `promptTokenCount`, `candidatesTokenCount` and `totalTokenCount` |
+| `candidates[0].finishReason` | missing or `null` until the last chunk | `STOP` when the model finished. The last chunk may carry an empty `text` |
+| `usageMetadata` | last chunk; empty before that | final `promptTokenCount`, `candidatesTokenCount` and `totalTokenCount` |
 
-The stream ends when the connection closes. There is **no** `data: [DONE]` line. A client that waits for it hangs. Read `usageMetadata` from the last chunk, not from the first.
+The stream ends when the connection closes. There is **no** `data: [DONE]` line, so a client that waits for one hangs. Read `usageMetadata` from the last chunk, not from the first.
 
 ## Tool calls
 
-A function call arrives as a `functionCall` part with its `args` already a JSON object. It is not split into fragments, so there is nothing to concatenate. Run the tool, then send the result back as a `functionResponse` part, matched by **name**. See [Tool calls](https://atptoken.ai/docs/gemini/).
+Don't stream a turn that may call a tool. A streamed `functionCall` part can arrive without its `thoughtSignature` or with incomplete `args`, and the request that returns the result then fails with `400`. Send that turn to `:generateContent`, and stream the turns that only return text. [Tool calls](https://atptoken.ai/docs/gemini.md#tool-calls) has a complete example.
 
-On a thinking model, a part can carry `thoughtSignature`, and reasoning text arrives as parts marked `"thought": true`. Send the signature back unchanged on the next turn, or the model cannot continue its reasoning.
+On a thinking model, reasoning text arrives as parts marked `"thought": true`. Skip them if you only want the answer.
 
 ## Billing and disconnects
 
-Billing uses the input and output tokens the upstream reports. If your client disconnects midway, the Gateway still reads the rest of the answer from the upstream to get the usage, and bills that part.
+Billing uses the input and output tokens the provider reports. If your client disconnects midway, the Gateway still reads the rest of the answer from the provider to get the usage, and bills that part.
 
 ## Errors
 
-Errors found before streaming starts come back as a normal JSON response with an HTTP status and no event stream. The shared list is on the [Gemini endpoint page](https://atptoken.ai/docs/gemini/), and [Error codes](https://atptoken.ai/docs/errors/) says what to check first.
+Errors found before streaming starts come back as a normal JSON response with an HTTP status and no event stream. The shared list is on the [Gemini endpoint page](https://atptoken.ai/docs/gemini.md), and [Error codes](https://atptoken.ai/docs/errors.md) says what to check first.
 
 If the connection closes before a chunk with a non-null `finishReason`, treat the answer as incomplete.
 
 ## Next steps
 
-- [/v1/models/{model}:generateContent](https://atptoken.ai/docs/gemini/) — request fields, tools and errors for the Gemini endpoint
-- [OpenAI SSE](https://atptoken.ai/docs/sse-openai/) — the chunk format on /v1/chat/completions
-- [Anthropic SSE](https://atptoken.ai/docs/sse-anthropic/) — the event sequence on /v1/messages
+- [/v1/models/{model}:generateContent](https://atptoken.ai/docs/gemini.md) — request fields, tools and errors for the Gemini endpoint
+- [OpenAI SSE](https://atptoken.ai/docs/sse-openai.md) — the chunk format on /v1/chat/completions
+- [Anthropic SSE](https://atptoken.ai/docs/sse-anthropic.md) — the event sequence on /v1/messages

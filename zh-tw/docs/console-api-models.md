@@ -4,26 +4,26 @@
 
 `GET /api/video/models`
 
-七個按模態分流的目錄端點，各自回傳平台上 active 的 `unifiedModelName` 清單（去重、字母排序）。
+七個目錄端點，每種模態一個，回傳平台上啟用中（active）的 `unifiedModelName` 清單，已去除重複並依字母排序。
 
 ## 各模態的目錄端點
 
 | 端點 | 模態 |
 |---|---|
-| `GET /api/chat/models` | Chat／文字 |
+| `GET /api/chat/models` | 文字對話 |
 | `GET /api/image/models` | 圖像生成 |
 | `GET /api/video/models` | 影片生成 |
 | `GET /api/audio/models` | 語音（TTS） |
-| `GET /api/embedding/models` | Embeddings |
-| `GET /api/decision/models` | Decision |
-| `GET /api/prompt/models` | Prompt generation |
+| `GET /api/embedding/models` | 嵌入（Embedding） |
+| `GET /api/decision/models` | 決策 |
+| `GET /api/prompt/models` | 提示詞生成 |
 
-## 平台目錄 vs 你的專案可用模型
+## 平台目錄和你的專案能用的模型，差在哪裡
 
-這幾個端點列的是**平台上存在**的模型。*你的金鑰* 能呼叫哪些，取決於專案（project）的允許清單——請在資料面用 `atp-` 金鑰打 `GET https://api.atptoken.ai/v1/models` 查（僅 chat 模型）。專案已開通的媒體模型可在主控台的金鑰精靈中查看。
+這幾個端點列的是**整個平台**有的模型。*你的金鑰*能呼叫哪些，取決於專案（project）允許的模型。請在資料面用 `atp-` 金鑰打 [`GET https://api.atptoken.ai/v1/project/models`](https://atptoken.ai/zh-tw/docs/models.md) 查詢，專案能呼叫的模型都會列出來，包含媒體模型。
 
 ## 下一步
 
-- [列出平台可用模型](https://atptoken.ai/zh-tw/docs/models/) — 在資料面用 `atp-` 金鑰查模型 ID。
-- [資源與成員](https://atptoken.ai/zh-tw/docs/console-api-resources/) — 專案明細含該專案的允許模型清單。
-- [媒體模型](https://atptoken.ai/zh-tw/docs/media/) — 圖像、影片、語音與 embedding 模型怎麼計費。
+- [列出這把金鑰能用的模型](https://atptoken.ai/zh-tw/docs/models.md) — 在資料面用 `atp-` 金鑰查模型 ID。
+- [資源與成員](https://atptoken.ai/zh-tw/docs/console-api-resources.md) — 專案明細裡有該專案允許的模型。
+- [媒體模型](https://atptoken.ai/zh-tw/docs/media.md) — 圖像、影片、語音與嵌入模型怎麼計費。

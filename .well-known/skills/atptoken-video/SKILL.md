@@ -1,6 +1,6 @@
 ---
 name: atptoken-video
-description: Generate video (text-to-video / image-to-video / video edit) through the Atptoken LLM Gateway media surface at /omni/media/v1. Video is asynchronous — create a task, poll until it is terminal, then download a signed URL within 24 hours. The model decides the body shape. Two client dialects (ModelArk-compatible and DashScope-native). Use for Seedance / Kling / Wan / HappyHorse / MiniMax video models via Atptoken with an atp- key. See atptoken-gateway for auth and errors. Includes a Wan 3.0 prompt-writing guide.
+description: Generate video (text-to-video / image-to-video / video edit) through the Atptoken LLM Gateway media surface at /omni/media/v1. Video is asynchronous — create a task, poll until it is terminal, then download a signed URL within 24 hours. The model decides the body shape. Most models use the contents/generations/tasks endpoint (content[] format); happyhorse-1.0-video-edit uses the video-synthesis endpoint (input.media[] format). Use for Seedance / Kling / Wan / HappyHorse / MiniMax video models via Atptoken with an atp- key. See atptoken-gateway for auth and errors. Includes a Wan 3.0 prompt-writing guide.
 ---
 
 # Atptoken video generation
@@ -9,7 +9,7 @@ Video generation is **asynchronous** and has no synchronous variant: you create 
 
 - **Base URL:** `https://api.atptoken.ai/omni/media/v1`
 - **Auth:** `Authorization: Bearer atp-...` + `Content-Type: application/json`
-- **Model:** confirm what this key may call with `GET https://api.atptoken.ai/v1/project/models` (every model the project allows, all modalities). `GET /v1/models` lists only OpenAI-dialect chat models — video models are not on it. A name missing from a list is not necessarily unusable; an unauthorized model returns `403` at create and is not billed. If unsure, use `seedance-2-0`.
+- **Model:** confirm what this key may call with `GET https://api.atptoken.ai/v1/project/models` (every model the project allows, all modalities). `GET /v1/models` lists only OpenAI-format chat models, so video models are not on it. A model missing from `GET /v1/models` may still be available; `GET /v1/project/models` decides. A model your project does not allow returns `403` at create and is not billed. If unsure, use `seedance-2-0`.
 
 **The model decides the body shape.** On the same endpoint different model families take different field names, sometimes with different casing. Never infer one model's fields from another's.
 
@@ -19,7 +19,7 @@ Video generation is **asynchronous** and has no synchronous variant: you create 
 
 **Balance gate:** create is refused with `402 insufficient_quota` when the project balance is exhausted (`credit − inflight ≤ 0`). Poll / list / cancel stay open.
 
-Two client dialects share one task store — pick the one matching your SDK.
+Two endpoints share one task store. Use the `contents/generations/tasks` endpoint for every model except `happyhorse-1.0-video-edit`, which needs the video-synthesis endpoint.
 
 ---
 
@@ -30,13 +30,13 @@ Two client dialects share one task store — pick the one matching your SDK.
 | Seedance | `seedance-2-0`, `seedance-2-0-fast`, `seedance-2-0-mini`, `seedance-2-5` | `content[]` with `role` |
 | Kling | `kling-o3-*`, `kling-v3-*` | `content[]` with `role` — **except `-v2v` / `-video-edit`: `input`** |
 | Wan 2.7 / HappyHorse | `wan-2-7-t2v`, `wan-2-7-i2v`, `wan-2-7-video`, `happyhorse-1.1-t2v` / `-i2v` / `-r2v` | `content[]` with `role` |
-| HappyHorse video edit | `happyhorse-1.0-video-edit` | DashScope-native endpoint, `input.media[]` |
+| HappyHorse video edit | `happyhorse-1.0-video-edit` | video-synthesis endpoint, `input.media[]` |
 | MiniMax | `minimax-h3` | `content[]` |
 | Wan 3.0 / spicy | `wan-3-0-video`, `wan-3-0-video-pro`, `wan-3-0-video-prime`, `wan-2-2-i2v-spicy`, `wan-2-7-i2v-spicy` | **flat**: top-level `prompt`, `first_frame`, … |
 
 ---
 
-## ModelArk-compatible dialect (BytePlus SDK drop-in)
+## `contents/generations/tasks` endpoint (`content[]` format)
 
 | Method | Path | Action |
 |---|---|---|
@@ -78,7 +78,7 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 | `seed` | int | | |
 | `camera_fixed` | bool | | |
 | `watermark` | bool | | some models reject it |
-| `service_tier` | string | | `default` / `flex` (ModelArk-compat; no output effect) |
+| `service_tier` | string | | `default` / `flex` (accepted; no effect) |
 
 **`content[]` block**: `{ "type": "text"|"image_url"|"video_url"|"audio_url", ... }`
 - `text` — the prompt text (`type: text`)
@@ -92,7 +92,7 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 | Form | Video endpoint | Image endpoint |
 |---|---|---|
 | public `https://…` URL | works — must be fetchable by the model without auth | works |
-| base64 | accepted | works |
+| base64 data URI (`data:image/jpeg;base64,…`) | images accepted in `image_url.url` on the `content[]` models; if a model answers `invalid_parameters`, use a public URL | works |
 | `asset://…` (`AssetUri` from the asset API) | works where the model accepts assets (not `seedance-2-0-fast`) | NOT SUPPORTED — fails at generation with `provider_error / generation_failed` |
 
 **`/v1/files` is not a media source.** Its `an_<ulid>` id in `image_url.url` returns `400 The parameter content[1].image_url specified in the request is not valid`; `https://api.atptoken.ai/v1/files/{id}` returns `400` too. Host the file at a public `https://` URL, or register it as an asset.
@@ -103,7 +103,7 @@ Registering an asset needs a public URL too; assets are a different reference fo
 
 1. `POST /omni/media/v1/asset-groups` — body `Name`, `Description`, `model` (optional but recommended: it guarantees the group works with that model). Groups have a quota (~50) — **reuse groups**, do not open one per asset.
 2. `POST /omni/media/v1/assets` — body `group_id`*, `url`*, `asset_type`, `name`. **Always set `asset_type`** (`Image` / `Video` / `Audio`); without it a video can be silently registered as an image. Keep `name` ≤ 64 characters: a longer name still returns 200 here, then fails in step 3 (`InvalidParameter.Name`) and a task using it gets `ATP_ASSET_FAILED`.
-3. `POST /omni/media/v1/assets/get` — body `asset_id`*. Poll until ready (`Completed`, or `Active` depending on the upstream), then read `AssetUri`. **Not optional:** a task with an unready asset returns `400` (`reason: asset_not_ready`); a failed asset returns `400` (`reason: asset_failed`).
+3. `POST /omni/media/v1/assets/get` — body `asset_id`*. Poll until ready (`Completed`, or `Active`, depending on the provider), then read `AssetUri`. **Not optional:** a task with an unready asset returns `400` (`reason: asset_not_ready`); a failed asset returns `400` (`reason: asset_failed`).
 4. Pass the `AssetUri` unchanged as `content[].image_url.url`.
 
 - **Queued registration:** for some models each group accepts one creation every 20 seconds, so the upload returns immediately with an `asset-q-<ULID>` id (`AssetUri` `asset://asset-q-<ULID>`), status `Processing`, and a `Retry-After` estimate. Poll to `Completed` before use. Different groups queue independently.
@@ -121,7 +121,7 @@ Registering an asset needs a public URL too; assets are a different reference fo
 
 Check a group with `GET /omni/media/v1/asset-groups/{id}` (returns `group_type`).
 
-**Idempotency** (retry-safe create): send one of `Idempotency-Key`, `X-Idempotency-Key`, `X-Thankyou-Task-Id`. The same key returns the original task id without creating a duplicate (no double charge). No key → a fresh task every call. Use a separate key per media surface: a key reused across image and video returns `409`.
+**Idempotency** (retry-safe create): send one of `Idempotency-Key`, `X-Idempotency-Key`, `X-Thankyou-Task-Id`. The same key returns the original task id without creating a duplicate (no double charge). No key → a fresh task every call. Use a separate key per media surface: a key reused across image and video returns `409`. A key whose first request is still being processed also returns `409`: wait, then resend with the **same** key.
 
 **Response `202`:** `{ "id": "cgt_01JABCDEF..." }` — use `id` to poll / cancel.
 
@@ -145,7 +145,7 @@ Check a group with `GET /omni/media/v1/asset-groups/{id}` (returns `group_type`)
 
 - `status` ∈ `queued | running | succeeded | failed | expired | cancelled`; the last four are terminal — exit the loop on all four, not only `succeeded`.
 - `content.video_url` — signed URL (24 h); `null` + `"expired": true` once it expires (status stays `succeeded`)
-- `usage.source` — `actual` (upstream-reported) or `formula`; video `input` tokens are always 0
+- `usage.source` — `actual` (reported by the model) or `formula`; video `input` tokens are always 0
 - `status: "failed"` → an `error: { "code": ..., "message": ... }` block explains the failure
 - `404` — not found, or not your task
 
@@ -153,7 +153,7 @@ Check a group with `GET /omni/media/v1/asset-groups/{id}` (returns `group_type`)
 `{ "items": [ <task>, ... ] }` — tasks belonging to your api key's project/org only.
 
 ### Cancel — `DELETE .../tasks/{id}`
-`200 {}` when queued (→ cancelled) or terminal (record deleted); **`409`** if the task is already `running` (can't cancel a running task); `404` if not found / not yours.
+`200 {}` when queued (→ cancelled) or terminal (record deleted); **`409`** if the task is already `running` (can't cancel it) or its charge is still being settled (retry later); `404` if not found / not yours. **`503`** means the cancellation did not go through: the task still runs and is billed. Retry the cancel; don't treat it as cancelled.
 
 ---
 
@@ -164,7 +164,7 @@ Check a group with `GET /omni/media/v1/asset-groups/{id}` (returns `group_type`)
 | `seedance-2-0` | `480p` `720p` `1080p` `4k` (default `480p`) | 4–15 (default 4) | public URL or asset | first frame; first+last; reference image; ref image + ref audio; reference video; image+video+audio |
 | `seedance-2-0-fast` | `480p` `720p` | same | **public URL only** | first frame; first+last; reference image |
 | `seedance-2-0-mini` | `480p` `720p` | same | first frame and refs: public URL; first+last: asset | first frame; first+last; up to 3 reference images |
-| `seedance-2-5` | `480p` `720p` `1080p` | `-1` (model default; usually follows the input video), or 4–30 | asset (public URL also documented) | reference audio only; first+last; reference image; ref image + ref audio; reference video |
+| `seedance-2-5` | `480p` `720p` `1080p` | `-1` (model default; usually follows the input video), or 4–30 | asset or public URL | reference audio only; first+last; reference image; ref image + ref audio; reference video |
 
 - Media limits: `seedance-2-0` / `-fast` / `-mini` — 9 images, 3 videos, 3 audio (audio **not alone**). `seedance-2-5` — 30 images, 10 videos, 10 audio (audio alone OK).
 - `ratio` defaults to `16:9`; `generate_audio` defaults to `false`. `seedance-2-5` also takes `output_format` (`mp4` / `mov`).
@@ -229,7 +229,7 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 - `resolution`: `720p` / `1080p` (lowercase) only; `480p` is treated as not sent (model default, ~1080P, billed at 1080P). `ratio`, `duration`, `watermark`, `seed`; `audio_setting` only on `-video-edit`.
 - Roles by suffix: `-i2v` → one `first_frame`; `-r2v` → 1–9 `reference_image` (refer to them in the prompt as `[Image 1]`, `[Image 2]`, … — render one short low-resolution clip and inspect it before batching).
 - `wan-2-7-t2v`, `wan-2-7-i2v`, `happyhorse-1.1-t2v` (and `happyhorse-1.0-video-edit`) can return `404 not_found_error — upstream returned 404` at create: temporarily unavailable, not a body error, no task, no charge. For text-to-video, `wan-2-7-video` uses the same `content[]` shape.
-- `happyhorse-1.0-video-edit` is not served on this endpoint (`400` pointing you to `input.media`); use the DashScope-native dialect below.
+- `happyhorse-1.0-video-edit` is not served on this endpoint (`400` pointing you to `input.media`); use the video-synthesis endpoint below.
 
 ## Wan 3.0 / spicy — flat body, not `content[]`
 
@@ -259,7 +259,7 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 
 ---
 
-## DashScope-native dialect (Alibaba Wan SDK drop-in)
+## video-synthesis endpoint (`input.media[]` format)
 
 | Method | Path | Action |
 |---|---|---|
@@ -270,29 +270,19 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 curl https://api.atptoken.ai/omni/media/v1/services/aigc/video-generation/video-synthesis \
   -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
   -d '{
-    "model": "wan-2-6-i2v",
-    "input": { "prompt": "...", "img_url": "https://example.com/in.jpg", "negative_prompt": "blurry" },
-    "parameters": { "size": "1280*720", "duration": 5, "seed": 0, "watermark": false }
+    "model": "happyhorse-1.0-video-edit",
+    "input": {
+      "prompt": "replace the background with a snowy street",
+      "media": [
+        { "type": "video",           "url": "https://example.com/source.mp4" },
+        { "type": "reference_image", "url": "https://example.com/style.jpg" }
+      ]
+    },
+    "parameters": { "resolution": "720P", "watermark": false }
   }'
 ```
 
-**Request:** `model` (required), `input` (required — contents depend on the model, e.g. `{ prompt, img_url (i2v first frame), negative_prompt }`), `parameters` (e.g. `{ size e.g. "1280*720", duration, seed, watermark }`).
-
-**`happyhorse-1.0-video-edit`** goes here, with the video in `input.media[]`:
-
-```json
-{
-  "model": "happyhorse-1.0-video-edit",
-  "input": {
-    "prompt": "replace the background with a snowy street",
-    "media": [
-      { "type": "video",           "url": "https://example.com/source.mp4" },
-      { "type": "reference_image", "url": "https://example.com/style.jpg" }
-    ]
-  },
-  "parameters": { "resolution": "720P", "watermark": false }
-}
-```
+**Request:** `model` (required), `input` (required — contents depend on the model), `parameters`. **`happyhorse-1.0-video-edit`** goes here, with the video in `input.media[]`.
 
 A wrong body still gets `202` here; the error surfaces when polling as `InvalidParameter` (e.g. `InvalidParameter: Field required: input.media`). Output length follows the source clip.
 
@@ -306,69 +296,7 @@ A wrong body still gets `202` here; the error surfaces when polling as `InvalidP
   "usage": { "completion_tokens": 108900, "total_tokens": 108900, "source": "formula" }
 }
 ```
-`task_status` ∈ `PENDING | RUNNING | SUCCEEDED | FAILED | CANCELED`. Succeeded-but-expired → `video_url: null`. Access control, balance gate and pricing are identical to the ModelArk-compatible endpoint.
-
----
-
-## Wan 2.6 / 2.2 model-specific payloads
-
-Use the ATP ModelArk-compatible endpoint above. ATP keeps the model name and task lifecycle while forwarding the model-specific fields.
-
-**Wan 2.6 text-to-video**
-
-```json
-{
-  "model": "wan-2-6-t2v",
-  "content": [
-    { "type": "text", "text": "Waves crashing against rocks, cinematic tracking shot" }
-  ],
-  "size": "1280*720",
-  "duration": 10,
-  "negative_prompt": "blurry, low quality",
-  "prompt_extend": true,
-  "shot_type": "multi",
-  "audio": true,
-  "seed": 42
-}
-```
-
-Supported durations are `5`, `10`, or `15` seconds. `size` accepts the published
-720P/1080P dimensions. `shot_type` is `single` or `multi` and only takes effect
-when `prompt_extend` is enabled. A custom `audio_url` (WAV/MP3, 3–30 seconds,
-up to 15 MB) overrides automatic audio.
-
-**Wan 2.6 image-to-video**
-
-```json
-{
-  "model": "wan-2-6-i2v",
-  "content": [
-    { "type": "text", "text": "The camera rises slowly while the cat looks up" }
-  ],
-  "input": {
-    "image": "https://example.com/first-frame.jpg"
-  },
-  "resolution": "720P",
-  "duration": 5,
-  "prompt_extend": true,
-  "audio": false
-}
-```
-
-For this model, put the required first frame in `input.image` (public URL or
-base64). Accepted files are JPEG/JPG/PNG without transparency, BMP, or WEBP;
-each side must be 360–2000 px and the file must be at most 10 MB. Optional
-`last_frame` uses the same URL/base64 form.
-
-**Wan 2.2 text-to-video plus**
-
-Use `wan-2-2-t2v-plus` with `duration: 5`. It outputs 30 fps and accepts:
-
-- 480P: `832*480`, `480*832`, `624*624`
-- 1080P: `1920*1080`, `1080*1920`, `1440*1440`, `1632*1248`, `1248*1632`
-
-Availability is project-specific. Do not hard-code this list as entitlement;
-check `GET /v1/project/models` with the same `atp-` key before creating a task.
+`task_status` ∈ `PENDING | RUNNING | SUCCEEDED | FAILED | CANCELED`. Succeeded-but-expired → `video_url: null`. Access control, balance gate and pricing are identical to the `contents/generations/tasks` endpoint.
 
 ---
 
@@ -387,10 +315,10 @@ Settled after the task is terminal, on actual usage: `(in_dur + out_dur) × W ×
 | `402` `insufficient_quota` | balance exhausted | **no** — top up first |
 | `403` `permission_denied` | the model is **gated** (whitelist-only) and your project isn't enabled — not a key or balance problem | switch model or ask your Atptoken admin |
 | `404` | at create: `upstream returned 404` — model temporarily unavailable; at poll: not found / not yours | switch model or retry later |
-| `409` | `Idempotency-Key` already used on another media surface; or cancelling a `running` task | use a new key |
+| `409` | at create: a request with this `Idempotency-Key` is still being processed, or the key belongs to another task; at cancel: the task is `running`, or its charge is still being settled | still processing: wait, resend with the **same** key; key belongs to another task: use a new key; still settling: retry later; `running`: can't be cancelled |
 | `422` | wrong outer shape / role (`The parameter combination is not supported.`), asset not usable by this model (`this asset's upstream does not serve the requested model`), or no capacity | follow the model's shape; use a public URL instead of an asset |
 | `429` | rate limited | back off and retry |
 | `502` | create failed — the idempotency reservation is released | yes |
-| `503` | enqueue failed, or `balance_check_unavailable` (balance could not be read — not insufficient; nothing charged) | yes, after `Retry-After` |
+| `503` | at create: enqueue failed, or `balance_check_unavailable` (balance could not be read — not insufficient; nothing charged); at cancel: the cancellation did not go through and the task is still billed | yes, after `Retry-After` |
 
 A failed task reports `status: failed` with the reason in `error`. Video model gating is independent of chat permissions. For image or audio generation see the **atptoken-image** / **atptoken-audio** skills; for auth and the cross-surface error table see **atptoken-gateway**.

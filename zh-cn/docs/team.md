@@ -2,7 +2,7 @@
 
 > Source: https://atptoken.ai/zh-cn/docs/team/
 
-Team 组织可以加人，并在工作区或项目（project）层级指派角色。
+团队组织可以邀请成员，并按工作区或项目（project）分配角色。
 
 ## 角色
 
@@ -10,16 +10,16 @@ Team 组织可以加人，并在工作区或项目（project）层级指派角�
 
 | 角色 | 可以做什么 |
 |---|---|
-| Owner | 完整控制权。在 UI 中为唯读，且无法被移除。 |
-| Admin | 管理成员、资源、密钥与点数分配。 |
-| Member | 读取并使用自己有权限的部分。 |
+| 所有者（Owner） | 拥有全部权限。这个角色在界面里只读，不能移除。 |
+| 管理员（Admin） | 管理成员、资源、密钥与点数分配。 |
+| 成员（Member） | 查看和使用自己有权限的资源。 |
 
-## 加入成员
+## 添加成员
 
-**以 email 邀请** 会寄出一封需对方接受的邀请；**加入既有使用者** 则会立即挂上一个已存在的账号。Personal 组织没有团队，会显示一段说明取代成员面板。
+在控制台的“团队”点击“邀请成员”，填写对方的 email，选好角色和工作区或项目，再输入验证器 App 上的 6 位数代码。对方会收到邀请邮件，接受后才加入。个人组织没有团队成员。
 
 ## 下一步
 
-- [工作区与项目](https://atptoken.ai/zh-cn/docs/resources/) — 建立要指派角色的工作区与项目。
-- [建立带预算上限的团队](https://atptoken.ai/zh-cn/docs/cb-budget-caps/) — 把角色和点数分配搭在一起用。
-- [设定你的组织](https://atptoken.ai/zh-cn/docs/console-setup/) — Personal 与 Team 组织的差别。
+- [工作区与项目](https://atptoken.ai/zh-cn/docs/resources.md) — 先创建工作区和项目，再给成员分配角色。
+- [创建带预算上限的团队](https://atptoken.ai/zh-cn/docs/cb-budget-caps.md) — 角色和点数分配怎么配合使用。
+- [设置组织](https://atptoken.ai/zh-cn/docs/console-setup.md) — 个人组织和团队组织有什么区别。
