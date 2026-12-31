@@ -28,7 +28,7 @@
 
 > **Some models may be temporarily unavailable**
 >
-> `wan-2-7-t2v`, `wan-2-7-i2v` and `happyhorse-1.1-t2v` can return `404 not_found_error — upstream returned 404` at create. The model is temporarily unavailable; the request is not wrong. No task is created and nothing is billed. For text-to-video, use `wan-2-7-video` (same `content[]` shape) or try again later.
+> `wan-2-7-t2v`, `wan-2-7-i2v` and `happyhorse-1.1-t2v` can return `404 not_found_error — upstream returned 404` at create. The model is temporarily unavailable; the request is not wrong. No task is created and nothing is billed. Try again later, or use `wan-3-0-video` (its body is `input.payload`).
 
 > **wan-2-7 defaults to 1080P**
 >
@@ -117,9 +117,9 @@ curl https://api.atptoken.ai/omni/media/v1/tasks/cgt_... -H "Authorization: Bear
 - **Prompt length**: 5,000 characters (2,500 Chinese characters on HappyHorse).
 - These models do not support `generate_audio` yet.
 
-## Wan 3.0 and spicy: flat requests
+## Wan 3.0 pro / prime and spicy: flat requests
 
-`wan-3-0-video, wan-3-0-video-pro, wan-3-0-video-prime, wan-2-2-i2v-spicy` and `wan-2-7-i2v-spicy` **do not take `content[]`**; `prompt` and media go at the top level. A `content` array is dropped, and a body left empty returns `missing_prompt_or_image`.
+`wan-3-0-video-pro, wan-3-0-video-prime, wan-2-2-i2v-spicy` and `wan-2-7-i2v-spicy` **do not take `content[]`**; `prompt` and media go at the top level. A `content` array is dropped, and a body left empty returns `missing_prompt_or_image`.
 
 ```bash
 KEY=$(uuidgen)  # one key per task; reuse it only to resend this request
@@ -127,7 +127,7 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
   -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
   -H "Idempotency-Key: $KEY" \
   -d '{
-    "model": "wan-3-0-video",
+    "model": "wan-3-0-video-prime",
     "prompt": "a paper boat drifting on still water",
     "first_frame": "https://example.com/first-frame.png",
     "resolution": "480P",
@@ -158,10 +158,11 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 - Sending `aspect_ratio`, `generate_audio`, `watermark` or `media` returns `400 Extra inputs are not permitted`.
 
   `content` is dropped and `input` is flattened into the top level; use neither.
-- The two spicy models use the same flat shape and field-name rules as `wan-3-0-video*`.
-- **On `wan-3-0-video-pro`, `480P` and `720P` are billed at the `1080P` price.** The default is `480P`, so leaving `resolution` out costs the same as `1080P`.
+- The two spicy models use the same flat shape and field-name rules as `wan-3-0-video-pro` / `-prime`.
+- **On `wan-3-0-video-pro`, `480P` and `720P` are billed at the `1080P` price.**
+- The default is `480P`, so leaving `resolution` out costs the same as `1080P`.
 - On the same model, a second of `4K` costs more than a second of `2K`; see its [model page](https://atptoken.ai/models/wan-3-0-video-pro/).
-- On `wan-3-0-video` and `wan-3-0-video-prime`, the seconds of a reference video are billed too.
+- On `wan-3-0-video-prime`, the seconds of a reference video are billed too.
 
 ## Payload ids: Wan 3.0 Standard and Prime, HappyWan 1.0, Wan 2.x Vivid
 
@@ -169,13 +170,14 @@ The model IDs below take their fields inside `input.payload`, not in `content[]`
 
 | Model ID | Mode | Output |
 | --- | --- | --- |
+| `wan-3-0-video` | text, first/last frame, references | `480P`, `720P`, `1080P` |
 | `wan-3-0-stand`, `wan-3-0-prime` | text-to-video | `480P`, `720P`, `1080P` |
 | `wan-3-0-stand-480p-sr`, `wan-3-0-prime-480p-sr` and their 720p / 1080p variants | text-to-video, rendered at the tier in the id and upscaled | the next tiers up, to 4K |
 | `happywan-1.0`, `happywan-1.0-prime` and their `-480p-sr` / `-720p-sr` / `-1080p-sr` variants | reference video to video | as above |
 | `wan-2-5-i2v-preview`, `wan-2-6-i2v-flash` | image-to-video (first frame in `img_url`) | see each model on the [pricing page](https://atptoken.ai/pricing/) |
 | `wan-2-7-r2v` | reference-video-to-video (clip in `media` as `reference_video`) | 720P / 1080P; the reference clip's seconds are billed too |
-| `w2.2_vivid`, `w2.2_i2v_lora` | image-to-video (first frame in `image`) | 480p / 720p |
-| `w2.7_vivid` | image-to-video (first frame in `first_frame`) | `720P`, `1080P` |
+| `wan-2-2-vivid`, `wan-2-2-i2v-lora` | image-to-video (first frame in `image`) | 480p / 720p |
+| `wan-2-7-vivid` | image-to-video (first frame in `first_frame`) | `720P`, `1080P` |
 | `wan-2-7-video-edit` | video edit | `720P`, `1080P` |
 
 ```bash
@@ -195,14 +197,14 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 | Field (inside `input.payload`) | Values | Notes |
 | --- | --- | --- |
 | `prompt` | string | required |
-| `image` | public HTTPS image URL | first frame for `w2.2_vivid` and `w2.2_i2v_lora`; the task fails with `key 'image' is required` when it is missing. `wan-2-5-i2v-preview` and `wan-2-6-i2v-flash` refuse it at create with `400` `image is not supported by this model` |
-| `img_url` | public HTTPS image URL | first frame for `wan-2-5-i2v-preview` and `wan-2-6-i2v-flash` |
-| `first_frame` | public HTTPS image URL | first frame for `w2.7_vivid`; the task fails with `key 'first_frame' is required` when it is missing |
-| `media` | `[{ "type": "first_frame", "url": "https://…png" }]` | reference clip for `wan-2-7-r2v` (as `reference_video`); the pooled `wan-2-7-i2v` / `happyhorse-1.1-i2v` use `content[]` above, not `input.payload` |
+| `image` | public HTTPS image URL | first frame for `wan-2-2-vivid` and `wan-2-2-i2v-lora`; the task fails with `key 'image' is required` when it is missing |
+| `img_url` | public HTTPS image URL | first frame for `wan-2-5-i2v-preview` and `wan-2-6-i2v-flash`; sending `image` returns `400` at create |
+| `first_frame` | public HTTPS image URL | first frame for `wan-2-7-vivid`; the task fails with `key 'first_frame' is required` when it is missing |
 | `media` | `[{ "type": "reference_video", "url": "https://…mp4" }]` | the reference clip for `wan-2-7-r2v`; a flat `video` or `reference_video` key is refused with `… is not supported by this model`. The clip's seconds are added to the billed seconds |
-| `resolution` | 480P, 720P, 1080P, 2K, 4K | the **output** tier: on the `-sr` ids this is the upscaled size, and it sets the price. The letter case follows the model: the Wan 3.0 ids take uppercase (480P); `w2.2_vivid` takes lowercase (480p) and fails on poll with `'resolution' is not one of [720p, 480p]` otherwise; `w2.7_vivid` takes uppercase (720P) |
+| `resolution` | 480P, 720P, 1080P, 2K, 4K | the **output** tier: on the `-sr` ids this is the upscaled size, and it sets the price. The letter case follows the model: the Wan 3.0 ids take uppercase (480P); `wan-2-2-vivid` takes lowercase (480p) and fails on poll with `'resolution' is not one of [720p, 480p]` otherwise; `wan-2-7-vivid` takes uppercase (720P) |
 | `duration` | whole seconds | the allowed values differ by model; an unsupported value is refused at create with `duration has an unsupported value for this model` |
 
+- The pooled `wan-2-7-i2v` / `happyhorse-1.1-i2v` use `content[]` above, not `input.payload`.
 - Everything else in `input.payload` is forwarded to the model as sent.
 - Billing follows the delivered clip: video tokens = width × height × seconds × 25 ÷ 1024 at the output resolution's rate. A 480P request may render at 832×480 or 854×480, so the charge can differ slightly from the per-second price. On `happywan-1.0-prime`, the reference clip's seconds are billed too.
 - Poll and download exactly as for the other video models: `GET /omni/media/v1/contents/generations/tasks/{id}` → `content.video_url`.
@@ -212,3 +214,56 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 - [Video generation](https://atptoken.ai/docs/media-video.md) — Create, poll, download, billing and errors for every video model.
 - [Seedance](https://atptoken.ai/docs/seedance-2-0.md) — The Seedance family.
 - [Model discovery](https://atptoken.ai/docs/models.md) — List the models this key can use.
+
+### wan-3-0-video fields
+
+`wan-3-0-video` used to take a flat body. It now takes `input.payload`, and the old shape fails.
+
+```json
+{
+  "model": "wan-3-0-video",
+  "input": { "payload": {
+    "prompt": "a paper boat drifting on still water",
+    "media": [ { "type": "first_frame", "url": "https://example.com/first-frame.png" } ],
+    "resolution": "480P",
+    "ratio": "16:9",
+    "duration": 4,
+    "audio": false,
+    "prompt_extend": false
+  } }
+}
+```
+
+| Field (inside `input.payload`) | Values | Default |
+| --- | --- | --- |
+| `prompt` | string | `prompt` or `media` is required |
+| `media` | `[{ "type": …, "url": … }]`; see the table below for `type` | — |
+| `resolution` | `480P, 720P, 1080P` | `1080P` |
+| `ratio` | `21:9, 16:9, 4:3, 1:1, 3:4, 9:16, adaptive` | `adaptive` |
+| `duration` | `-1`, or 2–30 seconds | `5` |
+| `audio` | boolean | `true` |
+| `seed` | `-1` to `2147483647` | `-1` |
+| `watermark` | boolean | `false` |
+| `prompt_extend`, `prompt_extend_pro` | boolean | `true`, `false` |
+
+Frame mode and reference mode cannot be mixed, and `last_frame` needs `first_frame`.
+
+Up to 10 reference images, 5 reference videos and 5 reference audio files; reference video totals at most 15 seconds, and input plus output at most 30 seconds. Leaving out `resolution` means `1080P`, so set it to control cost. With a reference video, its seconds are billed too.
+
+| Old top-level field | New `media` item `type` |
+| --- | --- |
+| `first_frame` | `first_frame` |
+| `last_frame` | `last_frame` |
+| `reference_images` | `reference_image` |
+| `reference_videos` | `reference_video` |
+| `reference_audios` | `reference_audio` |
+
+Every other field moves into `input.payload`. `media` also accepts `file` and `link`.
+
+| Default when omitted | Old shape | Now |
+| --- | --- | --- |
+| `resolution` | `480P` | `1080P` |
+| `duration` | `4` | `5` |
+| `ratio` | `16:9` | `adaptive` |
+| `audio` | `false` | `true` |
+| `prompt_extend` | `false` | `true` |

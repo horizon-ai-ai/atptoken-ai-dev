@@ -29,10 +29,11 @@ Two endpoints share one task store. Use the `contents/generations/tasks` endpoin
 |---|---|---|
 | Seedance | `seedance-2-0`, `seedance-2-0-fast`, `seedance-2-0-mini`, `seedance-2-5` | `content[]` with `role` |
 | Kling | `kling-o3-*`, `kling-v3-*` | `content[]` with `role` — **except `-v2v` / `-video-edit`: `input`** |
-| Wan 2.7 / HappyHorse | `wan-2-7-t2v`, `wan-2-7-i2v`, `wan-2-7-video`, `happyhorse-1.1-t2v` / `-i2v` / `-r2v` | `content[]` with `role` |
+| Wan 2.7 / HappyHorse | `wan-2-7-t2v`, `wan-2-7-i2v`, `happyhorse-1.1-t2v` / `-i2v` / `-r2v` | `content[]` with `role` |
 | HappyHorse video edit | `happyhorse-1.0-video-edit` | video-synthesis endpoint, `input.media[]` |
 | MiniMax | `minimax-h3` | `content[]` |
-| Wan 3.0 / spicy | `wan-3-0-video`, `wan-3-0-video-pro`, `wan-3-0-video-prime`, `wan-2-2-i2v-spicy`, `wan-2-7-i2v-spicy` | **flat**: top-level `prompt`, `first_frame`, … |
+| Wan 3.0 / spicy | `wan-3-0-video-pro`, `wan-3-0-video-prime`, `wan-2-2-i2v-spicy`, `wan-2-7-i2v-spicy` | **flat**: top-level `prompt`, `first_frame`, … |
+| Wan 3.0 (`input.payload`) | `wan-3-0-video` | `input.payload`, media in `media[]` |
 
 ---
 
@@ -228,16 +229,16 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 
 - `resolution`: `720p` / `1080p` (lowercase) only; `480p` is treated as not sent (model default, ~1080P, billed at 1080P). `ratio`, `duration`, `watermark`, `seed`; `audio_setting` only on `-video-edit`.
 - Roles by suffix: `-i2v` → one `first_frame`; `-r2v` → 1–9 `reference_image` (refer to them in the prompt as `[Image 1]`, `[Image 2]`, … — render one short low-resolution clip and inspect it before batching).
-- `wan-2-7-t2v`, `wan-2-7-i2v`, `happyhorse-1.1-t2v` (and `happyhorse-1.0-video-edit`) can return `404 not_found_error — upstream returned 404` at create: temporarily unavailable, not a body error, no task, no charge. For text-to-video, `wan-2-7-video` uses the same `content[]` shape.
+- `wan-2-7-t2v`, `wan-2-7-i2v`, `happyhorse-1.1-t2v` (and `happyhorse-1.0-video-edit`) can return `404 not_found_error — upstream returned 404` at create: temporarily unavailable, not a body error, no task, no charge. For text-to-video you can use `wan-3-0-video` (its body is `input.payload`).
 - `happyhorse-1.0-video-edit` is not served on this endpoint (`400` pointing you to `input.media`); use the video-synthesis endpoint below.
 
-## Wan 3.0 / spicy — flat body, not `content[]`
+## Wan 3.0 pro / prime and spicy — flat body, not `content[]`
 
-`wan-3-0-video`, `wan-3-0-video-pro`, `wan-3-0-video-prime`, `wan-2-2-i2v-spicy`, `wan-2-7-i2v-spicy`.
+`wan-3-0-video-pro`, `wan-3-0-video-prime`, `wan-2-2-i2v-spicy`, `wan-2-7-i2v-spicy`.
 
 ```json
 {
-  "model": "wan-3-0-video",
+  "model": "wan-3-0-video-prime",
   "prompt": "a paper boat drifting on still water",
   "first_frame": "https://example.com/first-frame.png",
   "resolution": "480P",
@@ -252,6 +253,59 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 - Frame mode (`first_frame` / `last_frame`) **or** reference mode (`reference_images` ≤ 10, `reference_videos` ≤ 5, `reference_audios` ≤ 5), never both.
 - A `content` array is dropped; a body left empty returns `missing_prompt_or_image`. `input` is flattened into the top level — use neither. Sending `aspect_ratio`, `generate_audio`, `watermark` or `media` returns `400 Extra inputs are not permitted`.
 - **Writing the prompt:** see `references/wan-3-prompting.md` (https://atptoken.ai/skills/atptoken-video/references/wan-3-prompting.md): action before style, one camera move per shot, 3–5 identity anchors repeated in every shot, one job per reference, the fix for each common failure, and a full example.
+
+## wan-3-0-video — `input.payload`
+
+`wan-3-0-video` used to take a flat body. It now takes `input.payload`, and the old shape fails.
+
+```json
+{
+  "model": "wan-3-0-video",
+  "input": { "payload": {
+    "prompt": "a paper boat drifting on still water",
+    "media": [ { "type": "first_frame", "url": "https://example.com/first-frame.png" } ],
+    "resolution": "480P",
+    "ratio": "16:9",
+    "duration": 4,
+    "audio": false,
+    "prompt_extend": false
+  } }
+}
+```
+
+| Field (inside `input.payload`) | Values | Default |
+| --- | --- | --- |
+| `prompt` | string | `prompt` or `media` is required |
+| `media` | `[{ "type": …, "url": … }]`; see the table below for `type` | — |
+| `resolution` | `480P, 720P, 1080P` | `1080P` |
+| `ratio` | `21:9, 16:9, 4:3, 1:1, 3:4, 9:16, adaptive` | `adaptive` |
+| `duration` | `-1`, or 2–30 seconds | `5` |
+| `audio` | boolean | `true` |
+| `seed` | `-1` to `2147483647` | `-1` |
+| `watermark` | boolean | `false` |
+| `prompt_extend`, `prompt_extend_pro` | boolean | `true`, `false` |
+
+Frame mode and reference mode cannot be mixed, and `last_frame` needs `first_frame`.
+
+Up to 10 reference images, 5 reference videos and 5 reference audio files; reference video totals at most 15 seconds, and input plus output at most 30 seconds. Leaving out `resolution` means `1080P`, so set it to control cost. With a reference video, its seconds are billed too.
+
+| Old top-level field | New `media` item `type` |
+| --- | --- |
+| `first_frame` | `first_frame` |
+| `last_frame` | `last_frame` |
+| `reference_images` | `reference_image` |
+| `reference_videos` | `reference_video` |
+| `reference_audios` | `reference_audio` |
+
+Every other field moves into `input.payload`. `media` also accepts `file` and `link`.
+
+| Default when omitted | Old shape | Now |
+| --- | --- | --- |
+| `resolution` | `480P` | `1080P` |
+| `duration` | `4` | `5` |
+| `ratio` | `16:9` | `adaptive` |
+| `audio` | `false` | `true` |
+| `prompt_extend` | `false` | `true` |
 
 ## MiniMax H3
 

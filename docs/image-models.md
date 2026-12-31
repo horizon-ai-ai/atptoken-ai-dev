@@ -103,7 +103,7 @@ curl https://api.atptoken.ai/omni/media/v1/images/generations/tasks \
 # → 202 { "id": "img_..." }
 ```
 
-Text-to-image needs only `prompt`; other fields in `input.payload` are forwarded to the model as sent. Each of these ids is billed at one price per image, regardless of output size, so `meters` reports a size tier but the tier does not change the charge. `qwen_image_edit_vivid` and `qwen_image2.1_edit_vivid` are the editing ids of this group (one to three reference images, also inside `input.payload`).
+Text-to-image needs only `prompt`; other fields in `input.payload` are forwarded to the model as sent. Each of these ids is billed at one price per image, regardless of output size, so `meters` reports a size tier but the tier does not change the charge. `qwen-image-edit-vivid` and `qwen-image-2.1-edit-vivid` are the editing ids of this group (one to three reference images, also inside `input.payload`).
 
 ## Editing: where the input image goes
 

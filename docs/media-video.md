@@ -27,11 +27,11 @@ If unsure, use `seedance-2-0`. First find the model's family: **the family decid
 | --- | --- | --- |
 | Seedance | `seedance-2-0`, `seedance-2-0-fast`, `seedance-2-0-mini`, `seedance-2-5` | `content[]`; see [Seedance](https://atptoken.ai/docs/seedance-2-0.md) |
 | Kling | `kling-o3-*`, `kling-v3-*` | `content[]`; except `-v2v` and `-video-edit`, which use `input` |
-| Wan 2.7, HappyHorse | `wan-2-7-t2v, wan-2-7-i2v, wan-2-7-video, happyhorse-1.1-t2v` / `-i2v` / `-r2v` | `content[]` |
+| Wan 2.7, HappyHorse | `wan-2-7-t2v, wan-2-7-i2v, happyhorse-1.1-t2v` / `-i2v` / `-r2v` | `content[]` |
 | HappyHorse video edit | `happyhorse-1.0-video-edit` | a separate endpoint, `input.media[]` |
 | MiniMax | `minimax-h3` | `content[]` |
-| Wan 3.0, spicy | `wan-3-0-video`, `wan-3-0-video-pro`, `wan-3-0-video-prime`, `wan-2-2-i2v-spicy`, `wan-2-7-i2v-spicy` | **flat**: `prompt` and media at the top level |
-| Wan 3.0 Standard / Prime, HappyWan 1.0, Wan 2.x Vivid | `wan-3-0-stand*`, `wan-3-0-prime*`, `happywan-1.0*` and the Wan 2.x payload ids | `input.payload`; see [Wan and HappyHorse](https://atptoken.ai/docs/wan.md) |
+| Wan 3.0, spicy | `wan-3-0-video-pro`, `wan-3-0-video-prime`, `wan-2-2-i2v-spicy`, `wan-2-7-i2v-spicy` | **flat**: `prompt` and media at the top level |
+| Wan 3.0 Standard / Prime, HappyWan 1.0, Wan 2.x Vivid | `wan-3-0-video`, `wan-3-0-stand*`, `wan-3-0-prime*`, `happywan-1.0*` and the Wan 2.x payload ids | `input.payload`; see [Wan and HappyHorse](https://atptoken.ai/docs/wan.md) |
 
 > **Check which models this key can use**
 >

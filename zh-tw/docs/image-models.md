@@ -103,7 +103,7 @@ curl https://api.atptoken.ai/omni/media/v1/images/generations/tasks \
 # → 202 { "id": "img_..." }
 ```
 
-文生圖只需要 `prompt`；`input.payload` 裡的其他欄位原樣轉給模型。這組 id 按張計價，不管輸出尺寸多大，單價都不變；`meters` 雖然會回一個尺寸檔位，但不影響扣款。`qwen_image_edit_vivid`、`qwen_image2.1_edit_vivid` 是這組的改圖 id（1–3 張參考圖，同樣放 `input.payload`）。
+文生圖只需要 `prompt`；`input.payload` 裡的其他欄位原樣轉給模型。這組 id 按張計價，不管輸出尺寸多大，單價都不變；`meters` 雖然會回一個尺寸檔位，但不影響扣款。`qwen-image-edit-vivid`、`qwen-image-2.1-edit-vivid` 是這組的改圖 id（1–3 張參考圖，同樣放 `input.payload`）。
 
 ## 改圖：輸入圖放哪裡
 

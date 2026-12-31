@@ -73,7 +73,7 @@ Most gateways speak the OpenAI format. If some services use the Anthropic SDK (C
 
 ### 5. Which models and modalities?
 
-As of December 2026, OpenRouter's pricing page lists 700+ models from 100+ providers. ATP Token lists 139 on its [models page](https://atptoken.ai/models/), including video models such as [Seedance 2.0](https://atptoken.ai/models/seedance-2-0/) and [Kling V3 Pro](https://atptoken.ai/models/kling-v3-pro/) and image models such as [Nano Banana Pro](https://atptoken.ai/models/nano-banana-pro/) ([media models](https://atptoken.ai/docs/media)). If you only need a handful of frontier LLMs, catalog size matters less than the other questions.
+As of December 2026, OpenRouter's pricing page lists 700+ models from 100+ providers. ATP Token lists 138 on its [models page](https://atptoken.ai/models/), including video models such as [Seedance 2.0](https://atptoken.ai/models/seedance-2-0/) and [Kling V3 Pro](https://atptoken.ai/models/kling-v3-pro/) and image models such as [Nano Banana Pro](https://atptoken.ai/models/nano-banana-pro/) ([media models](https://atptoken.ai/docs/media)). If you only need a handful of frontier LLMs, catalog size matters less than the other questions.
 
 ### 6. What do the logs keep, and for how long?
 

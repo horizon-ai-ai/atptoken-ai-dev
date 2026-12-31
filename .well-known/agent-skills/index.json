@@ -48,7 +48,7 @@
       "type": "skill-md",
       "description": "Generate video (text-to-video / image-to-video / video edit) through the Atptoken LLM Gateway media surface at /omni/media/v1. Video is asynchronous — create a task, poll until it is terminal, then download a signed URL within 24 hours. The model decides the body shape. Most models use the contents/generations/tasks endpoint (content[] format); happyhorse-1.0-video-edit uses the video-synthesis endpoint (input.media[] format). Use for Seedance / Kling / Wan / HappyHorse / MiniMax video models via Atptoken with an atp- key. See atptoken-gateway for auth and errors. Includes a Wan 3.0 prompt-writing guide.",
       "url": "/.well-known/agent-skills/atptoken-video/SKILL.md",
-      "digest": "sha256:022127de19e1f3fa469dece1d6f1c6e3ca3f099b80e36fa58a3b19427a4b8759"
+      "digest": "sha256:a82c8cf47006f5a062061428a600d55be0ac49f8fb24c078f40c81c57a63dc9d"
     },
     {
       "name": "atptoken-audio",

@@ -44,7 +44,9 @@ curl https://api.atptoken.ai/v1/project/models \
 
 It holds every model the project allows: chat, image, video, audio, embeddings, decision and prompt. Each entry has only an `id`, so the list tells you *what* you may call, not *where*. Copy the id verbatim.
 
-`GET /v1/models` is a different, narrower list. It is the OpenAI-format list endpoint, so it shows only the chat models served on `/v1/chat/completions` and `/v1/responses`. `claude-*` models are not on it (they use `/v1/messages`), Gemini models are on `/v1beta/models`, and media and embedding models are only on `GET /v1/project/models`. Tools that read a model list automatically read this one, so their pickers show only OpenAI-format chat models.
+`GET /v1/models` is a different, narrower list. It is the OpenAI-format list endpoint, so it shows only the chat models served on `/v1/chat/completions` and `/v1/responses`.
+
+`claude-*` models are not on it (they use `/v1/messages`), Gemini models are on `/v1beta/models`, and media and embedding models are only on `GET /v1/project/models`. Tools that read a model list automatically read this one, so their pickers show only OpenAI-format chat models.
 
 Not being on `GET /v1/models` doesn't mean a model is unavailable: it may be served on another endpoint. If it isn't on `GET /v1/project/models` either, the project hasn't enabled it, and the request returns `403` without a charge. Enable the model in the Console under Resources. If you call it on the wrong endpoint, you get `422` naming the right one.
 

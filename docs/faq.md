@@ -18,7 +18,9 @@ No. The official OpenAI, Anthropic, and Google GenAI (`google-genai`) SDKs work 
 
 `https://api.atptoken.ai` for the Anthropic and Gemini formats (Gemini also needs `apiVersion: "v1beta"`), and `https://api.atptoken.ai/v1` for the OpenAI format. Each SDK page shows the exact value.
 
-Valid paths start with `/v1`, `/v1beta`, `/omni`, `/typesafe`, or `/upload`; any other path, or a base URL without `/v1` in the OpenAI format, returns a `403` HTML page.
+Valid paths start with `/v1`, `/v1beta`, `/omni`, `/typesafe`, or `/upload`.
+
+Any other path, or a base URL without `/v1` in the OpenAI format, returns a `403` HTML page.
 
 ### Can I stream responses?
 

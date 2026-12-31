@@ -28,7 +28,7 @@
 
 > **有些模型可能暂时不可用**
 >
-> `wan-2-7-t2v`、`wan-2-7-i2v`、`happyhorse-1.1-t2v` 可能在创建时就返回 `404 not_found_error — upstream returned 404`。这是模型暂时不可用，不是请求写错了；不会创建任务，也不收费。需要文生视频时可以改用 `wan-2-7-video`（同样的 `content[]` 写法），或稍后再试。
+> `wan-2-7-t2v`、`wan-2-7-i2v`、`happyhorse-1.1-t2v` 可能在创建时就返回 `404 not_found_error — upstream returned 404`。这是模型暂时不可用，不是请求写错了；不会创建任务，也不收费。需要文生视频时可以改用 `wan-3-0-video`（请求用 `input.payload`），或稍后再试。
 
 > **wan-2-7 默认输出 1080P**
 >
@@ -117,9 +117,9 @@ curl https://api.atptoken.ai/omni/media/v1/tasks/cgt_... -H "Authorization: Bear
 - **提示词长度**：最多 5,000 字符（HappyHorse 中文最多 2,500 字）。
 - 这些模型暂不支持 `generate_audio`。
 
-## Wan 3.0 与 spicy：扁平请求
+## Wan 3.0 pro／prime 与 spicy：扁平请求
 
-`wan-3-0-video, wan-3-0-video-pro, wan-3-0-video-prime, wan-2-2-i2v-spicy, wan-2-7-i2v-spicy` **不支持 `content[]`**，`prompt` 和素材都放在顶层。`content` 数组会被忽略，请求内容变空，返回 `missing_prompt_or_image`。
+`wan-3-0-video-pro, wan-3-0-video-prime, wan-2-2-i2v-spicy, wan-2-7-i2v-spicy` **不支持 `content[]`**，`prompt` 和素材都放在顶层。`content` 数组会被忽略，请求内容变空，返回 `missing_prompt_or_image`。
 
 ```bash
 KEY=$(uuidgen)  # one key per task; reuse it only to resend this request
@@ -127,7 +127,7 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
   -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
   -H "Idempotency-Key: $KEY" \
   -d '{
-    "model": "wan-3-0-video",
+    "model": "wan-3-0-video-prime",
     "prompt": "a paper boat drifting on still water",
     "first_frame": "https://example.com/first-frame.png",
     "resolution": "480P",
@@ -158,10 +158,11 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 - 传 `aspect_ratio`、`generate_audio`、`watermark` 或 `media` 会返回 `400 Extra inputs are not permitted`。
 
   `content` 会被忽略，`input` 会被展开到顶层，两个都不要用。
-- 两个 spicy 模型和 `wan-3-0-video*` 用同一种扁平格式，字段名规则相同。
-- **`wan-3-0-video-pro` 的 `480P` 和 `720P` 都按 `1080P` 的价格计费。** 默认是 `480P`，所以不填 `resolution` 也按 `1080P` 的价格付费。
+- 两个 spicy 模型和 `wan-3-0-video-pro`／`-prime` 用同一种扁平格式，字段名规则相同。
+- **`wan-3-0-video-pro` 的 `480P` 和 `720P` 都按 `1080P` 的价格计费。**
+- 默认是 `480P`，所以不填 `resolution` 也按 `1080P` 的价格付费。
 - 同一个模型，`4K` 每秒比 `2K` 贵，价格见[模型页](https://atptoken.ai/zh-cn/models/wan-3-0-video-pro/)。
-- `wan-3-0-video` 和 `wan-3-0-video-prime` 带参考视频时，参考视频的秒数也计费。
+- `wan-3-0-video-prime` 带参考视频时，参考视频的秒数也计费。
 
 ## input.payload 格式：Wan 3.0 Standard 与 Prime、HappyWan 1.0、Wan 2.x Vivid
 
@@ -169,13 +170,14 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 
 | 模型 ID | 模式 | 输出 |
 | --- | --- | --- |
+| `wan-3-0-video` | 文生、首尾帧、参考素材生视频 | `480P`、`720P`、`1080P` |
 | `wan-3-0-stand`、`wan-3-0-prime` | 文生视频 | `480P`、`720P`、`1080P` |
 | `wan-3-0-stand-480p-sr`、`wan-3-0-prime-480p-sr` 及各自的 720p、1080p 版本 | 文生视频，先按模型 ID 里的分辨率生成，再超分 | 更高的档位，最高 4K |
 | `happywan-1.0`、`happywan-1.0-prime` 及各自的 `-480p-sr`、`-720p-sr`、`-1080p-sr` | 参考视频生视频 | 同上 |
 | `wan-2-5-i2v-preview`、`wan-2-6-i2v-flash` | 图生视频（首帧放 `img_url`） | 各模型见[价格页](https://atptoken.ai/zh-cn/pricing/) |
 | `wan-2-7-r2v` | 参考视频生视频（视频放 `media`，type `reference_video`） | 720P、1080P；参考视频的秒数也计费 |
-| `w2.2_vivid`、`w2.2_i2v_lora` | 图生视频（首帧放 `image`） | 480p、720p |
-| `w2.7_vivid` | 图生视频（首帧放 `first_frame`） | `720P`、`1080P` |
+| `wan-2-2-vivid`、`wan-2-2-i2v-lora` | 图生视频（首帧放 `image`） | 480p、720p |
+| `wan-2-7-vivid` | 图生视频（首帧放 `first_frame`） | `720P`、`1080P` |
 | `wan-2-7-video-edit` | 视频编辑 | `720P`、`1080P` |
 
 ```bash
@@ -195,14 +197,14 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 | 字段（在 `input.payload` 内） | 可用值 | 说明 |
 | --- | --- | --- |
 | `prompt` | 字符串 | 必填 |
-| `image` | 公开的 HTTPS 图片 URL | `w2.2_vivid`、`w2.2_i2v_lora` 的首帧；没传时任务会失败，返回 `key 'image' is required`。`wan-2-5-i2v-preview`、`wan-2-6-i2v-flash` 不支持这个字段，创建时就返回 `400` `image is not supported by this model` |
-| `img_url` | 公开的 HTTPS 图片 URL | `wan-2-5-i2v-preview`、`wan-2-6-i2v-flash` 的首帧 |
-| `first_frame` | 公开的 HTTPS 图片 URL | `w2.7_vivid` 的首帧；没传时任务会失败，返回 `key 'first_frame' is required` |
-| `media` | `[{ "type": "first_frame", "url": "https://…png" }]` | `wan-2-7-r2v` 的参考视频（`reference_video`）；`wan-2-7-i2v`、`happyhorse-1.1-i2v` 走前面的 `content[]` 写法，不用 `input.payload` |
+| `image` | 公开的 HTTPS 图片 URL | `wan-2-2-vivid`、`wan-2-2-i2v-lora` 的首帧；没传时任务会失败，返回 `key 'image' is required` |
+| `img_url` | 公开的 HTTPS 图片 URL | `wan-2-5-i2v-preview`、`wan-2-6-i2v-flash` 的首帧；传 `image` 会在创建时返回 `400` |
+| `first_frame` | 公开的 HTTPS 图片 URL | `wan-2-7-vivid` 的首帧；没传时任务会失败，返回 `key 'first_frame' is required` |
 | `media` | `[{ "type": "reference_video", "url": "https://…mp4" }]` | `wan-2-7-r2v` 的参考视频；直接写 `video` 或 `reference_video` 键会被拒绝，返回 `… is not supported by this model`。参考视频的秒数计入计费秒数 |
-| `resolution` | 480P、720P、1080P、2K、4K | 指**输出**档位：`-sr` 模型填超分后的分辨率，价格也按它算。大小写因模型而异：Wan 3.0 各模型用大写（480P），`w2.2_vivid` 用小写（480p），写错会在轮询时失败，返回 `'resolution' is not one of [720p, 480p]`；`w2.7_vivid` 用大写（720P） |
+| `resolution` | 480P、720P、1080P、2K、4K | 指**输出**档位：`-sr` 模型填超分后的分辨率，价格也按它算。大小写因模型而异：Wan 3.0 各模型用大写（480P），`wan-2-2-vivid` 用小写（480p），写错会在轮询时失败，返回 `'resolution' is not one of [720p, 480p]`；`wan-2-7-vivid` 用大写（720P） |
 | `duration` | 整数秒 | 各模型支持的值不同；不支持的值在创建时就被拒绝，返回 `duration has an unsupported value for this model` |
 
+- `wan-2-7-i2v`、`happyhorse-1.1-i2v` 走前面的 `content[]` 写法，不用 `input.payload`。
 - `input.payload` 里的其他字段会原样转发给模型。
 - 按最终生成的视频计费：视频 token = 宽 × 高 × 秒数 × 25 ÷ 1024，再乘以输出分辨率的单价。480P 的实际输出可能是 832×480 或 854×480，所以扣费和每秒价格会略有出入。`happywan-1.0-prime` 的参考视频秒数也计费。
 - 轮询和下载与其他视频模型相同：`GET /omni/media/v1/contents/generations/tasks/{id}` → `content.video_url`。
@@ -212,3 +214,56 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 - [视频生成](https://atptoken.ai/zh-cn/docs/media-video.md) — 所有视频模型的创建、轮询、下载、计费与错误。
 - [Seedance](https://atptoken.ai/zh-cn/docs/seedance-2-0.md) — Seedance 系列模型。
 - [模型查询](https://atptoken.ai/zh-cn/docs/models.md) — 列出这把密钥能用的模型。
+
+### wan-3-0-video 的字段
+
+`wan-3-0-video` 原来是扁平请求，现在改用 `input.payload`。旧写法会失败。
+
+```json
+{
+  "model": "wan-3-0-video",
+  "input": { "payload": {
+    "prompt": "a paper boat drifting on still water",
+    "media": [ { "type": "first_frame", "url": "https://example.com/first-frame.png" } ],
+    "resolution": "480P",
+    "ratio": "16:9",
+    "duration": 4,
+    "audio": false,
+    "prompt_extend": false
+  } }
+}
+```
+
+| 字段（在 `input.payload` 内） | 可用值 | 默认 |
+| --- | --- | --- |
+| `prompt` | 字符串 | `prompt` 和 `media` 至少要有一个 |
+| `media` | `[{ "type": …, "url": … }]`；`type` 见下表 | — |
+| `resolution` | `480P, 720P, 1080P` | `1080P` |
+| `ratio` | `21:9, 16:9, 4:3, 1:1, 3:4, 9:16, adaptive` | `adaptive` |
+| `duration` | `-1` 或 2–30 秒 | `5` |
+| `audio` | 布尔值 | `true` |
+| `seed` | `-1` 到 `2147483647` | `-1` |
+| `watermark` | 布尔值 | `false` |
+| `prompt_extend`、`prompt_extend_pro` | 布尔值 | `true`、`false` |
+
+首尾帧和参考素材不能混用；`last_frame` 要和 `first_frame` 一起用。
+
+参考图最多 10 张，参考视频与参考音频各最多 5 个；参考视频总长最多 15 秒，输入加输出最多 30 秒。`resolution` 不填是 `1080P`，想节省费用请明确指定。带参考视频时，参考视频的秒数也计费。
+
+| 旧字段（顶层） | 新写法（`media` 的 `type`） |
+| --- | --- |
+| `first_frame` | `first_frame` |
+| `last_frame` | `last_frame` |
+| `reference_images` | `reference_image` |
+| `reference_videos` | `reference_video` |
+| `reference_audios` | `reference_audio` |
+
+其他字段原样移进 `input.payload`。`media` 另外支持 `file` 和 `link`。
+
+| 不填时的默认值 | 旧写法 | 现在 |
+| --- | --- | --- |
+| `resolution` | `480P` | `1080P` |
+| `duration` | `4` | `5` |
+| `ratio` | `16:9` | `adaptive` |
+| `audio` | `false` | `true` |
+| `prompt_extend` | `false` | `true` |

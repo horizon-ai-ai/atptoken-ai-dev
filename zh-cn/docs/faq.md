@@ -18,7 +18,9 @@ ATP Token 常见问题：怎么连接 Gateway、能调用哪些模型、用量�
 
 Anthropic 与 Gemini 格式填 `https://api.atptoken.ai`（Gemini 还要设置 `apiVersion: "v1beta"`），OpenAI 格式填 `https://api.atptoken.ai/v1`。具体写法见各 SDK 页。
 
-可用的路径以 `/v1`、`/v1beta`、`/omni`、`/typesafe` 或 `/upload` 开头，请求其他路径，或 OpenAI 格式的 base URL 少了 `/v1`，会返回 `403` 和一个 HTML 页面。
+可用的路径以 `/v1`、`/v1beta`、`/omni`、`/typesafe` 或 `/upload` 开头。
+
+请求其他路径，或 OpenAI 格式的 base URL 少了 `/v1`，会返回 `403` 和一个 HTML 页面。
 
 ### 支持流式输出吗？
 

@@ -41,7 +41,9 @@ On `/v1/messages`, use a `document` block with `source.type` set to `"file"`; an
 }
 ```
 
-A model that can't use the `id` returns `404` with `file an_… is not available on the upstream serving this model`. Embed the file in the request instead. A model that usually works can also return this `404` after a particular upload: upload the file again, or embed it. On `/v1/messages`, keep the `document` block and change its `source`:
+A model that can't use the `id` returns `404` with `file an_… is not available on the upstream serving this model`. Embed the file in the request instead.
+
+A model that usually works can also return this `404` after a particular upload: upload the file again, or embed it. On `/v1/messages`, keep the `document` block and change its `source`:
 
 ```json
 { "type": "document", "source": {

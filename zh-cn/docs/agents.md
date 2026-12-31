@@ -46,7 +46,9 @@ curl https://api.atptoken.ai/v1/project/models \
 
 这份清单包含项目允许的所有模型，文本、图像、视频、语音、向量、决策、提示词都在里面。每条只有 `id`，所以它只告诉你能用哪些模型，不会说明要调用哪个端点。id 请原样复制。
 
-`GET /v1/models` 是另一份清单，范围更小。它是 OpenAI 格式的模型列表端点，只列 `/v1/chat/completions` 与 `/v1/responses` 支持的对话模型。`claude-*` 不在里面（它们用 `/v1/messages`），Gemini 模型在 `/v1beta/models`，媒体与向量模型只出现在 `GET /v1/project/models`。能自动读取模型清单的工具，读的就是这一份，所以菜单里只有 OpenAI 格式的对话模型。
+`GET /v1/models` 是另一份清单，范围更小。它是 OpenAI 格式的模型列表端点，只列 `/v1/chat/completions` 与 `/v1/responses` 支持的对话模型。
+
+`claude-*` 不在里面（它们用 `/v1/messages`），Gemini 模型在 `/v1beta/models`，媒体与向量模型只出现在 `GET /v1/project/models`。能自动读取模型清单的工具，读的就是这一份，所以菜单里只有 OpenAI 格式的对话模型。
 
 `GET /v1/models` 里没有，不代表不能用，可能要用别的端点。`GET /v1/project/models` 里也没有，才是项目没有启用，请求会返回 `403`，不收费，到控制台的“资源”启用即可。请求了错误的端点则返回 `422`，报错信息会给出正确的端点。
 

@@ -18,7 +18,9 @@
 
 Anthropic 與 Gemini 格式用 `https://api.atptoken.ai`（Gemini 另外要設 `apiVersion: "v1beta"`），OpenAI 格式用 `https://api.atptoken.ai/v1`。各 SDK 頁會列出確切值。
 
-可用的路徑開頭有 `/v1`、`/v1beta`、`/omni`、`/typesafe` 和 `/upload`。呼叫其他路徑，或 OpenAI 格式的 base URL 少了 `/v1`，會收到 `403` 和一個 HTML 頁面。
+可用的路徑開頭有 `/v1`、`/v1beta`、`/omni`、`/typesafe` 和 `/upload`。
+
+呼叫其他路徑，或 OpenAI 格式的 base URL 少了 `/v1`，會收到 `403` 和一個 HTML 頁面。
 
 ### 可以串流回應嗎？
 

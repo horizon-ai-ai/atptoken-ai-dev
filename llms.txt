@@ -27,7 +27,7 @@ To connect the person's Claude Code, Codex or other coding agent to ATP Token, r
 - Sign-in: create the account with a work email, then sign in with Google (including Google Workspace accounts) or GitHub.
 
 ## Models
-Browse the catalog (139 public models; text: 56, image: 20, video: 53, audio: 1, embedding: 6, prompt: 2, decision: 1):
+Browse the catalog (138 public models; text: 56, image: 20, video: 52, audio: 1, embedding: 6, prompt: 2, decision: 1):
 - [Model catalog](https://atptoken.ai/models/)
 - [Model price table](https://atptoken.ai/models/?view=table): every model's price, filterable by type, provider and positioning
 - [Pricing: how credits work](https://atptoken.ai/pricing/)
@@ -109,7 +109,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 
 - [/v1/chat/completions](https://atptoken.ai/docs/chat.md): Use this endpoint with any OpenAI SDK client. Covers parameters, images and files, tool calls, JSON output and /v1/responses.
 - [/v1/messages](https://atptoken.ai/docs/messages.md): POST /v1/messages takes Anthropic Messages requests. Use the official anthropic SDK with base_url set to https://api.atptoken.ai.
-- [/v1/models/{model}:generateContent](https://atptoken.ai/docs/gemini.md): Call Gemini models with generateContent, streamGenerateContent or countTokens. Point the google-genai SDK at https://api.atptoken.ai with apiVersion v1beta.
+- [/v1/models/{model}:generateContent](https://atptoken.ai/docs/gemini.md): Call Gemini models with generateContent, streamGenerateContent or countTokens. Point google-genai at https://api.atptoken.ai with apiVersion v1beta.
 - [/v1/files](https://atptoken.ai/docs/files.md): Upload a file and reference it by id on /v1/messages, or embed a PDF as base64 in a /v1/chat/completions request.
 - [/v1/embeddings](https://atptoken.ai/docs/embeddings.md): Turn text, images, audio or video into vectors with one synchronous call. It follows OpenAI's embeddings schema, and only input tokens are billed.
 - [/typesafe/v1/systemone](https://atptoken.ai/docs/decision.md): Ask typed questions about a piece of text and get answers with probabilities. One synchronous call, billed on input tokens only.
@@ -149,6 +149,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 ### Models · Image
 
 - [Image models](https://atptoken.ai/docs/image-models.md): Request parameters for each image model family (nano-banana, qwen-image, gpt-image-2, face-swap), and where to put the input image when editing.
+- [Model fields](https://atptoken.ai/docs/media-fields.md): The fields, allowed values and defaults of every image, video and prompt model that takes input.payload.
 
 ### Models · Audio
 
@@ -164,7 +165,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 
 ### Integrations · Agents
 
-- [Coding agents](https://atptoken.ai/docs/agents.md): Connect Claude Code, Codex, or any agent that uses the Anthropic, OpenAI or Gemini format with a base URL, an atp- project key, and an enabled model id.
+- [Coding agents](https://atptoken.ai/docs/agents.md): Connect Claude Code, Codex, or any Anthropic, OpenAI or Gemini format agent with a base URL, an atp- project key, and an enabled model id.
 - [MCP server](https://atptoken.ai/docs/mcp.md): Add https://mcp.atptoken.ai/mcp to Claude, ChatGPT, Cursor, Codex and other AI tools so they can look up and check ATP API calls. No key needed.
 - [Agent Skills](https://atptoken.ai/docs/agent-skills.md): ATP Agent Skills are public Markdown instruction files that teach Codex, Claude Code, and other agents that support SKILL.md how to call the ATP API.
 
@@ -184,6 +185,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 ## Changelog
 Dated updates to models, API behavior, docs and console, newest first. Full list: [Changelog](https://atptoken.ai/changelog/)
 
+- [2026-12-31 · wan-3-0-video now takes input.payload](https://atptoken.ai/docs/wan/)
 - [2026-12-31 · Antigravity CLI support](https://atptoken.ai/docs/agents/)
 - [2026-12-26 · Sign in with Google or GitHub now creates your account](https://atptoken.ai/docs/auth/)
 - [2026-12-17 · Prompt generation models are now supported](https://atptoken.ai/docs/prompt/)
@@ -193,7 +195,6 @@ Dated updates to models, API behavior, docs and console, newest first. Full list
 - [2026-12-15 · Decision model Jev is now supported](https://atptoken.ai/docs/decision/)
 - [2026-11-11 · Failure reasons in request logs and task history](https://atptoken.ai/console/logs/)
 - 2026-11-05 · Task history in Studio
-- [2026-11-01 · Look up the docs from your AI tool (MCP)](https://atptoken.ai/docs/mcp/)
 
 ## Articles
 Articles on AI costs, key management and gateway architecture.

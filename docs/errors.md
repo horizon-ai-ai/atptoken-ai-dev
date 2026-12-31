@@ -158,7 +158,9 @@ On `/v1/chat/completions`, `finish_reason` is then `length` or `max_output_token
 
 Raise `max_tokens` so it covers the model's thinking budget plus your expected output, or turn extended thinking off. Always check `finish_reason` / `stop_reason` before assuming text exists.
 
-A `200` also does not prove the model saw everything you sent. A request missing a message is still valid and still `200`. A message in a format that doesn't belong to the endpoint can also be ignored: if you send OpenAI's `role: "tool"` to `/v1/messages`, some models return `400`, and others return `200` but ignore the message. There, send tool results as `tool_result` in a `user` message.
+A `200` also does not prove the model saw everything you sent. A request missing a message is still valid and still `200`.
+
+A message in a format that doesn't belong to the endpoint can also be ignored: if you send OpenAI's `role: "tool"` to `/v1/messages`, some models return `400`, and others return `200` but ignore the message. There, send tool results as `tool_result` in a `user` message.
 
 To confirm content arrived, put a value the model cannot guess in the message and ask for it back.
 

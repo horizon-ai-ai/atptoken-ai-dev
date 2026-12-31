@@ -41,7 +41,9 @@ Gateway 会把 `purpose` 和其他表单字段原样转发给供应商，不补�
 }
 ```
 
-不能用这个 `id` 的模型会返回 `404`，报错信息是 `file an_… is not available on the upstream serving this model`。这时请把文件直接放进请求。平时能用的模型，偶尔也会在某次上传后返回这个 `404`：重新上传一次，或直接放进请求。在 `/v1/messages`，仍然用 `document` 内容块，只改 `source`：
+不能用这个 `id` 的模型会返回 `404`，报错信息是 `file an_… is not available on the upstream serving this model`。这时请把文件直接放进请求。
+
+平时能用的模型，偶尔也会在某次上传后返回这个 `404`：重新上传一次，或直接放进请求。在 `/v1/messages`，仍然用 `document` 内容块，只改 `source`：
 
 ```json
 { "type": "document", "source": {

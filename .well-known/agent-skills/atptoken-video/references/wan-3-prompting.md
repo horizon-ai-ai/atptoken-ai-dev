@@ -142,15 +142,21 @@ Before the final render, check: the subject and goal read within three seconds; 
 
 ## 10. A full example
 
+This body is for `wan-3-0-video`. `wan-3-0-video-pro` and `-prime` take the same fields at the top level, without `input.payload`.
+
 ```json
 {
   "model": "wan-3-0-video",
-  "prompt": "A restrained vertical micro-drama on an almost empty suburban train platform at blue hour. 0–5s: a courier in a rust-red jacket watches the last train doors close, then notices one unheard voicemail on a scratched phone; the train leaves left to right. 5–12s: over-the-shoulder close shot as the voicemail plays in natural English, an older sibling's voice saying, \"Don't come to the house. Meet me where we buried the blue tin.\" The courier does not speak; their thumb stops above the call button and their expression turns from irritation to concern. 12–18s: they look across the tracks toward a dark community garden, pocket the phone and run down the stairs as the platform clock reaches 21:40. End on the delivery bag left beside the bench. Sound: departing train, compressed voicemail audio, one station chime, footsteps. Keep the face, jacket, phone damage, bag, platform layout, train direction, clock and eyeline the same throughout. No subtitles, readable notifications, extra passengers, teleporting, camera-axis reversal or logos.",
-  "resolution": "720P",
-  "ratio": "9:16",
-  "duration": 18,
-  "audio": true,
-  "prompt_extend": false
+  "input": {
+    "payload": {
+      "prompt": "A restrained vertical micro-drama on an almost empty suburban train platform at blue hour. 0–5s: a courier in a rust-red jacket watches the last train doors close, then notices one unheard voicemail on a scratched phone; the train leaves left to right. 5–12s: over-the-shoulder close shot as the voicemail plays in natural English, an older sibling's voice saying, \"Don't come to the house. Meet me where we buried the blue tin.\" The courier does not speak; their thumb stops above the call button and their expression turns from irritation to concern. 12–18s: they look across the tracks toward a dark community garden, pocket the phone and run down the stairs as the platform clock reaches 21:40. End on the delivery bag left beside the bench. Sound: departing train, compressed voicemail audio, one station chime, footsteps. Keep the face, jacket, phone damage, bag, platform layout, train direction, clock and eyeline the same throughout. No subtitles, readable notifications, extra passengers, teleporting, camera-axis reversal or logos.",
+      "resolution": "720P",
+      "ratio": "9:16",
+      "duration": 18,
+      "audio": true,
+      "prompt_extend": false
+    }
+  }
 }
 ```
 
