@@ -31,7 +31,7 @@ If unsure, use `seedance-2-0`. First find the model's family: **the family decid
 | HappyHorse video edit | `happyhorse-1.0-video-edit` | a separate endpoint, `input.media[]` |
 | MiniMax | `minimax-h3` | `content[]` |
 | Wan 3.0, spicy | `wan-3-0-video`, `wan-3-0-video-pro`, `wan-3-0-video-prime`, `wan-2-2-i2v-spicy`, `wan-2-7-i2v-spicy` | **flat**: `prompt` and media at the top level |
-| Wan 3.0 Standard / Prime, HappyWan 1.0, Wan 2.x Vivid | `wan3.0-stand*`, `wan3.0-prime*`, `happywan1.0*`, `hh-1.1-i2v` and the Wan 2.x payload ids | `input.payload`; see [Wan and HappyHorse](https://atptoken.ai/docs/wan.md) |
+| Wan 3.0 Standard / Prime, HappyWan 1.0, Wan 2.x Vivid | `wan-3-0-stand*`, `wan-3-0-prime*`, `happywan-1.0*` and the Wan 2.x payload ids | `input.payload`; see [Wan and HappyHorse](https://atptoken.ai/docs/wan.md) |
 
 > **Check which models this key can use**
 >

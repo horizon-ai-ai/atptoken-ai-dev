@@ -90,14 +90,14 @@ These ids take their fields inside `input.payload`. A top-level `prompt` is acce
 
 - `qwen-image-2.0`, `qwen-image-2.0-pro`
 - `qwen-image-2.1-pro`, `qwen-image-2.1-turbo`
-- `wan2.7-image`, `wan2.7-image-pro`
-- `zimage_vivid`, `z_image_vivid_pro`
+- `wan-2-7-image`, `wan-2-7-image-pro`
+- `z-image-vivid`, `z-image-vivid-pro`
 
 ```bash
 curl https://api.atptoken.ai/omni/media/v1/images/generations/tasks \
   -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
   -d '{
-    "model": "zimage_vivid",
+    "model": "z-image-vivid",
     "input": { "payload": { "prompt": "a small paper boat on a pond, watercolor" } }
   }'
 # → 202 { "id": "img_..." }

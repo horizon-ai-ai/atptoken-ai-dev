@@ -31,7 +31,7 @@
 | HappyHorse 视频编辑 | `happyhorse-1.0-video-edit` | 用另一个端点，放在 `input.media[]` |
 | MiniMax | `minimax-h3` | `content[]` |
 | Wan 3.0、spicy | `wan-3-0-video`、`wan-3-0-video-pro`、`wan-3-0-video-prime`、`wan-2-2-i2v-spicy`、`wan-2-7-i2v-spicy` | **扁平结构**：`prompt` 与素材放在顶层 |
-| Wan 3.0 Standard、Prime、HappyWan 1.0、Wan 2.x Vivid | `wan3.0-stand*`、`wan3.0-prime*`、`happywan1.0*`、`hh-1.1-i2v` 与 Wan 2.x 的 payload id | `input.payload`，见 [Wan 与 HappyHorse](https://atptoken.ai/zh-cn/docs/wan.md) |
+| Wan 3.0 Standard、Prime、HappyWan 1.0、Wan 2.x Vivid | `wan-3-0-stand*`、`wan-3-0-prime*`、`happywan-1.0*` 与 Wan 2.x 的 payload id | `input.payload`，见 [Wan 与 HappyHorse](https://atptoken.ai/zh-cn/docs/wan.md) |
 
 > **先确认这把密钥能用哪些模型**
 >

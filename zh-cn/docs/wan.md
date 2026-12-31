@@ -165,25 +165,24 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 
 ## input.payload 格式：Wan 3.0 Standard 与 Prime、HappyWan 1.0、Wan 2.x Vivid
 
-下表的模型把字段放在 `input.payload` 里，不用 `content[]`，也不放在顶层。请求里没有 `input.payload` 时返回 `400 invalid_request_error`。注意写法：这里的 `wan2.7-i2v` 和前面的 `wan-2-7-i2v` 是不同的模型 ID，请求格式也不同。
+下表的模型把字段放在 `input.payload` 里，不用 `content[]`，也不放在顶层。请求里没有 `input.payload` 时返回 `400 invalid_request_error`。
 
 | 模型 ID | 模式 | 输出 |
 | --- | --- | --- |
-| `wan3.0-stand`、`wan3.0-prime` | 文生视频 | `480P`、`720P`、`1080P` |
-| `wan3.0-stand480p-sr`、`wan3.0-prime480p-sr` 及各自的 720p、1080p 版本 | 文生视频，先按模型 ID 里的分辨率生成，再超分 | 更高的档位，最高 4K |
-| `happywan1.0`、`happywan1.0-prime` 及各自的 `-480p-sr`、`-720p-sr`、`-1080p-sr` | 参考视频生视频 | 同上 |
-| `hh-1.1-i2v`、`wan2.7-i2v` | 图生视频（首帧放 `media`） | 各模型见[价格页](https://atptoken.ai/zh-cn/pricing/) |
-| `wan2.5-i2v-preview`、`wan2.6-i2v-flash` | 图生视频（首帧放 `img_url`） | 各模型见[价格页](https://atptoken.ai/zh-cn/pricing/) |
-| `wan2.7-r2v` | 参考视频生视频（视频放 `media`，type `reference_video`） | 720P、1080P；参考视频的秒数也计费 |
+| `wan-3-0-stand`、`wan-3-0-prime` | 文生视频 | `480P`、`720P`、`1080P` |
+| `wan-3-0-stand-480p-sr`、`wan-3-0-prime-480p-sr` 及各自的 720p、1080p 版本 | 文生视频，先按模型 ID 里的分辨率生成，再超分 | 更高的档位，最高 4K |
+| `happywan-1.0`、`happywan-1.0-prime` 及各自的 `-480p-sr`、`-720p-sr`、`-1080p-sr` | 参考视频生视频 | 同上 |
+| `wan-2-5-i2v-preview`、`wan-2-6-i2v-flash` | 图生视频（首帧放 `img_url`） | 各模型见[价格页](https://atptoken.ai/zh-cn/pricing/) |
+| `wan-2-7-r2v` | 参考视频生视频（视频放 `media`，type `reference_video`） | 720P、1080P；参考视频的秒数也计费 |
 | `w2.2_vivid`、`w2.2_i2v_lora` | 图生视频（首帧放 `image`） | 480p、720p |
 | `w2.7_vivid` | 图生视频（首帧放 `first_frame`） | `720P`、`1080P` |
-| `wan2.7-videoedit` | 视频编辑 | `720P`、`1080P` |
+| `wan-2-7-video-edit` | 视频编辑 | `720P`、`1080P` |
 
 ```bash
 curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
   -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
   -d '{
-    "model": "wan3.0-stand",
+    "model": "wan-3-0-stand",
     "input": { "payload": {
       "prompt": "a paper boat drifting on still water",
       "resolution": "480P",
@@ -196,16 +195,16 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 | 字段（在 `input.payload` 内） | 可用值 | 说明 |
 | --- | --- | --- |
 | `prompt` | 字符串 | 必填 |
-| `image` | 公开的 HTTPS 图片 URL | `w2.2_vivid`、`w2.2_i2v_lora` 的首帧；没传时任务会失败，返回 `key 'image' is required`。`hh-1.1-i2v` 和 `wan2.x` 的图生视频模型不支持这个字段，创建时就返回 `400` `image is not supported by this model` |
-| `img_url` | 公开的 HTTPS 图片 URL | `wan2.5-i2v-preview`、`wan2.6-i2v-flash` 的首帧 |
+| `image` | 公开的 HTTPS 图片 URL | `w2.2_vivid`、`w2.2_i2v_lora` 的首帧；没传时任务会失败，返回 `key 'image' is required`。`wan-2-5-i2v-preview`、`wan-2-6-i2v-flash` 不支持这个字段，创建时就返回 `400` `image is not supported by this model` |
+| `img_url` | 公开的 HTTPS 图片 URL | `wan-2-5-i2v-preview`、`wan-2-6-i2v-flash` 的首帧 |
 | `first_frame` | 公开的 HTTPS 图片 URL | `w2.7_vivid` 的首帧；没传时任务会失败，返回 `key 'first_frame' is required` |
-| `media` | `[{ "type": "first_frame", "url": "https://…png" }]` | `hh-1.1-i2v`、`wan2.7-i2v` 的首帧 |
-| `media` | `[{ "type": "reference_video", "url": "https://…mp4" }]` | `wan2.7-r2v` 的参考视频；直接写 `video` 或 `reference_video` 键会被拒绝，返回 `… is not supported by this model`。参考视频的秒数计入计费秒数 |
+| `media` | `[{ "type": "first_frame", "url": "https://…png" }]` | `wan-2-7-r2v` 的参考视频（`reference_video`）；`wan-2-7-i2v`、`happyhorse-1.1-i2v` 走前面的 `content[]` 写法，不用 `input.payload` |
+| `media` | `[{ "type": "reference_video", "url": "https://…mp4" }]` | `wan-2-7-r2v` 的参考视频；直接写 `video` 或 `reference_video` 键会被拒绝，返回 `… is not supported by this model`。参考视频的秒数计入计费秒数 |
 | `resolution` | 480P、720P、1080P、2K、4K | 指**输出**档位：`-sr` 模型填超分后的分辨率，价格也按它算。大小写因模型而异：Wan 3.0 各模型用大写（480P），`w2.2_vivid` 用小写（480p），写错会在轮询时失败，返回 `'resolution' is not one of [720p, 480p]`；`w2.7_vivid` 用大写（720P） |
 | `duration` | 整数秒 | 各模型支持的值不同；不支持的值在创建时就被拒绝，返回 `duration has an unsupported value for this model` |
 
 - `input.payload` 里的其他字段会原样转发给模型。
-- 按最终生成的视频计费：视频 token = 宽 × 高 × 秒数 × 25 ÷ 1024，再乘以输出分辨率的单价。480P 的实际输出可能是 832×480 或 854×480，所以扣费和每秒价格会略有出入。`happywan1.0-prime` 的参考视频秒数也计费。
+- 按最终生成的视频计费：视频 token = 宽 × 高 × 秒数 × 25 ÷ 1024，再乘以输出分辨率的单价。480P 的实际输出可能是 832×480 或 854×480，所以扣费和每秒价格会略有出入。`happywan-1.0-prime` 的参考视频秒数也计费。
 - 轮询和下载与其他视频模型相同：`GET /omni/media/v1/contents/generations/tasks/{id}` → `content.video_url`。
 
 ## 下一步

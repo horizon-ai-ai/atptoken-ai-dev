@@ -165,25 +165,24 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 
 ## Payload ids: Wan 3.0 Standard and Prime, HappyWan 1.0, Wan 2.x Vivid
 
-The model IDs below take their fields inside `input.payload`, not in `content[]` or at the top level. A body without `input.payload` returns `400 invalid_request_error`. Watch the spelling: `wan2.7-i2v` here and `wan-2-7-i2v` above are different model IDs with different request formats.
+The model IDs below take their fields inside `input.payload`, not in `content[]` or at the top level. A body without `input.payload` returns `400 invalid_request_error`.
 
 | Model ID | Mode | Output |
 | --- | --- | --- |
-| `wan3.0-stand`, `wan3.0-prime` | text-to-video | `480P`, `720P`, `1080P` |
-| `wan3.0-stand480p-sr`, `wan3.0-prime480p-sr` and their 720p / 1080p variants | text-to-video, rendered at the tier in the id and upscaled | the next tiers up, to 4K |
-| `happywan1.0`, `happywan1.0-prime` and their `-480p-sr` / `-720p-sr` / `-1080p-sr` variants | reference video to video | as above |
-| `hh-1.1-i2v`, `wan2.7-i2v` | image-to-video (first frame in `media`) | see each model on the [pricing page](https://atptoken.ai/pricing/) |
-| `wan2.5-i2v-preview`, `wan2.6-i2v-flash` | image-to-video (first frame in `img_url`) | see each model on the [pricing page](https://atptoken.ai/pricing/) |
-| `wan2.7-r2v` | reference-video-to-video (clip in `media` as `reference_video`) | 720P / 1080P; the reference clip's seconds are billed too |
+| `wan-3-0-stand`, `wan-3-0-prime` | text-to-video | `480P`, `720P`, `1080P` |
+| `wan-3-0-stand-480p-sr`, `wan-3-0-prime-480p-sr` and their 720p / 1080p variants | text-to-video, rendered at the tier in the id and upscaled | the next tiers up, to 4K |
+| `happywan-1.0`, `happywan-1.0-prime` and their `-480p-sr` / `-720p-sr` / `-1080p-sr` variants | reference video to video | as above |
+| `wan-2-5-i2v-preview`, `wan-2-6-i2v-flash` | image-to-video (first frame in `img_url`) | see each model on the [pricing page](https://atptoken.ai/pricing/) |
+| `wan-2-7-r2v` | reference-video-to-video (clip in `media` as `reference_video`) | 720P / 1080P; the reference clip's seconds are billed too |
 | `w2.2_vivid`, `w2.2_i2v_lora` | image-to-video (first frame in `image`) | 480p / 720p |
 | `w2.7_vivid` | image-to-video (first frame in `first_frame`) | `720P`, `1080P` |
-| `wan2.7-videoedit` | video edit | `720P`, `1080P` |
+| `wan-2-7-video-edit` | video edit | `720P`, `1080P` |
 
 ```bash
 curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
   -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
   -d '{
-    "model": "wan3.0-stand",
+    "model": "wan-3-0-stand",
     "input": { "payload": {
       "prompt": "a paper boat drifting on still water",
       "resolution": "480P",
@@ -196,16 +195,16 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 | Field (inside `input.payload`) | Values | Notes |
 | --- | --- | --- |
 | `prompt` | string | required |
-| `image` | public HTTPS image URL | first frame for `w2.2_vivid` and `w2.2_i2v_lora`; the task fails with `key 'image' is required` when it is missing. `hh-1.1-i2v` and the `wan2.x` image-to-video ids refuse it at create with `400` `image is not supported by this model` |
-| `img_url` | public HTTPS image URL | first frame for `wan2.5-i2v-preview` and `wan2.6-i2v-flash` |
+| `image` | public HTTPS image URL | first frame for `w2.2_vivid` and `w2.2_i2v_lora`; the task fails with `key 'image' is required` when it is missing. `wan-2-5-i2v-preview` and `wan-2-6-i2v-flash` refuse it at create with `400` `image is not supported by this model` |
+| `img_url` | public HTTPS image URL | first frame for `wan-2-5-i2v-preview` and `wan-2-6-i2v-flash` |
 | `first_frame` | public HTTPS image URL | first frame for `w2.7_vivid`; the task fails with `key 'first_frame' is required` when it is missing |
-| `media` | `[{ "type": "first_frame", "url": "https://…png" }]` | first frame for `hh-1.1-i2v` and `wan2.7-i2v` |
-| `media` | `[{ "type": "reference_video", "url": "https://…mp4" }]` | the reference clip for `wan2.7-r2v`; a flat `video` or `reference_video` key is refused with `… is not supported by this model`. The clip's seconds are added to the billed seconds |
+| `media` | `[{ "type": "first_frame", "url": "https://…png" }]` | reference clip for `wan-2-7-r2v` (as `reference_video`); the pooled `wan-2-7-i2v` / `happyhorse-1.1-i2v` use `content[]` above, not `input.payload` |
+| `media` | `[{ "type": "reference_video", "url": "https://…mp4" }]` | the reference clip for `wan-2-7-r2v`; a flat `video` or `reference_video` key is refused with `… is not supported by this model`. The clip's seconds are added to the billed seconds |
 | `resolution` | 480P, 720P, 1080P, 2K, 4K | the **output** tier: on the `-sr` ids this is the upscaled size, and it sets the price. The letter case follows the model: the Wan 3.0 ids take uppercase (480P); `w2.2_vivid` takes lowercase (480p) and fails on poll with `'resolution' is not one of [720p, 480p]` otherwise; `w2.7_vivid` takes uppercase (720P) |
 | `duration` | whole seconds | the allowed values differ by model; an unsupported value is refused at create with `duration has an unsupported value for this model` |
 
 - Everything else in `input.payload` is forwarded to the model as sent.
-- Billing follows the delivered clip: video tokens = width × height × seconds × 25 ÷ 1024 at the output resolution's rate. A 480P request may render at 832×480 or 854×480, so the charge can differ slightly from the per-second price. On `happywan1.0-prime`, the reference clip's seconds are billed too.
+- Billing follows the delivered clip: video tokens = width × height × seconds × 25 ÷ 1024 at the output resolution's rate. A 480P request may render at 832×480 or 854×480, so the charge can differ slightly from the per-second price. On `happywan-1.0-prime`, the reference clip's seconds are billed too.
 - Poll and download exactly as for the other video models: `GET /omni/media/v1/contents/generations/tasks/{id}` → `content.video_url`.
 
 ## Next steps

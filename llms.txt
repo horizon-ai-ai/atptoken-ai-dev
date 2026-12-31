@@ -27,7 +27,7 @@ To connect the person's Claude Code, Codex or other coding agent to ATP Token, r
 - Sign-in: create the account with a work email, then sign in with Google (including Google Workspace accounts) or GitHub.
 
 ## Models
-Browse the catalog (141 public models; text: 56, image: 20, video: 55, audio: 1, embedding: 6, prompt: 2, decision: 1):
+Browse the catalog (139 public models; text: 56, image: 20, video: 53, audio: 1, embedding: 6, prompt: 2, decision: 1):
 - [Model catalog](https://atptoken.ai/models/)
 - [Model price table](https://atptoken.ai/models/?view=table): every model's price, filterable by type, provider and positioning
 - [Pricing: how credits work](https://atptoken.ai/pricing/)
