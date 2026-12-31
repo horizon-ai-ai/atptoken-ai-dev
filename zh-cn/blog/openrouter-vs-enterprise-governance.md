@@ -23,7 +23,7 @@ OpenRouter 用一个 API 就能调用多家模型，也有组织、工作区预�
 | 达到上限时 | 拒绝请求 | 拒绝请求 | HTTP 402（软上限） | 项目余额用完返回 HTTP 402 |
 | 模型权限 | 对成员或密钥设置 guardrails | 按密钥或团队设置 access group | 限制整个团队可用的模型或供应商（另外收费） | 按项目设置，请求发往供应商之前检查（403） |
 | API 格式 | OpenAI 兼容、Anthropic Messages | OpenAI Chat 与 Responses、Anthropic Messages、Google generateContent | AI SDK、OpenAI Chat 与 Responses、Anthropic | OpenAI、Anthropic、Gemini |
-| 模型目录 | 700 多个模型、100 多家供应商 | 你配置的任何供应商 | 文本、图像、视频、语音、向量 | [模型目录](https://atptoken.ai/zh-cn/models/)里有 138 个模型，涵盖文本、图像、视频、语音和向量 |
+| 模型目录 | 700 多个模型、100 多家供应商 | 你配置的任何供应商 | 文本、图像、视频、语音、向量 | [模型目录](https://atptoken.ai/zh-cn/models/)里有 140 个模型，涵盖文本、图像、视频、语音和向量 |
 
 资料来源：[OpenRouter 定价](https://openrouter.ai/pricing)、[OpenRouter guardrails](https://openrouter.ai/docs/guides/features/guardrails)、[LiteLLM 预算](https://docs.litellm.ai/docs/proxy/budgets)、[Vercel AI Gateway 预算](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets)、[ATP 运作方式](https://atptoken.ai/zh-cn/docs/how-it-works)。
 
@@ -85,7 +85,7 @@ OpenRouter 不在 token 价格上加价，官方的说法是按供应商的价�
 - 费用：按公开价格表上各模型的价格，对输入和输出 token 计费，从点数里扣除，不收平台费。1 点 = 0.01 美元，充值 5 美元起，按量付费的点数不会过期（[点数如何运作](https://atptoken.ai/zh-cn/docs/credits)、[充值与钱包](https://atptoken.ai/zh-cn/docs/topup)、[定价](https://atptoken.ai/zh-cn/pricing)）。
 - 管控：点数从组织分配到工作区，再分配到项目；每次请求都从项目分到的额度里扣点，用完后返回 402。每个项目单独设置可用模型，调用其他模型会直接返回 403，不会发给供应商（[运作方式](https://atptoken.ai/zh-cn/docs/how-it-works)）。
 - 格式：OpenAI、Anthropic、Google GenAI 官方 SDK 都能直接使用，只需更换 base URL、密钥和模型 ID。Claude 用 Anthropic SDK 调用，Gemini 文本模型用 Google GenAI SDK 调用（[OpenAI SDK](https://atptoken.ai/zh-cn/docs/sdk-openai)、[Anthropic SDK](https://atptoken.ai/zh-cn/docs/sdk-anthropic)、[Google GenAI SDK](https://atptoken.ai/zh-cn/docs/sdk-google)）。
-- 需要注意：模型目录比 OpenRouter 小（ATP 的[模型目录](https://atptoken.ai/zh-cn/models/)里有 138 个模型，OpenRouter 有 700 多个）。点数不支持退款。请求记录保留 7 天，月度复盘需要的数据请提前导出。
+- 需要注意：模型目录比 OpenRouter 小（ATP 的[模型目录](https://atptoken.ai/zh-cn/models/)里有 140 个模型，OpenRouter 有 700 多个）。点数不支持退款。请求记录保留 7 天，月度复盘需要的数据请提前导出。
 
 “OpenRouter 替代方案”这类清单里也常见到 Portkey 和 Helicone，这两家的对比见 [AI 网关怎么选](https://atptoken.ai/zh-cn/blog/ai-gateway-comparison-2026)。
 

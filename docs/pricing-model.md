@@ -147,6 +147,7 @@ Text: cost = input tokens × input rate + cache-read tokens × cache-read rate +
 | --- | --- | --- | --- |
 | `gpt-5.4-pro` | 30 | — | 180 |
 | `claude-fable-5` | 10 | 1 | 50 |
+| `claude-opus-5-6` | 4 | 0.2 | 20 |
 | `claude-opus-5-5` | 4 | 0.2 | 20 |
 | `claude-fable-5-1` | 10 | 0.25 | 50 |
 | `claude-haiku-5-5` (tier ≤100K) | 0.1 | 0.01 | 0.5 |
@@ -162,6 +163,7 @@ Text: cost = input tokens × input rate + cache-read tokens × cache-read rate +
 | `claude-opus-4-8` | 5 | 0.5 | 25 |
 | `claude-opus-4-7` | 5 | 0.5 | 25 |
 | `claude-opus-4-6` | 5 | 0.5 | 25 |
+| `claude-sonnet-5-6` | 2 | 0.1 | 10 |
 | `claude-sonnet-5-5` | 2 | 0.1 | 10 |
 | `claude-sonnet-5` | 2 | 0.2 | 10 |
 | `gpt-5.6-terra` | 2 | 0.2 | 12 |

@@ -73,7 +73,7 @@ AI 网关架在应用和模型供应商之间：代码只接一个 API 就能调
 
 ### 5. 需要哪些模型和模态？
 
-截至 2026 年 12 月，OpenRouter 定价页列出 100 多家供应商、700 多个模型。ATP Token 的[模型目录](https://atptoken.ai/zh-cn/models/)里有 138 个模型，包括 [Seedance 2.0](https://atptoken.ai/zh-cn/models/seedance-2-0/)、[Kling V3 Pro](https://atptoken.ai/zh-cn/models/kling-v3-pro/) 等视频模型，以及 [Nano Banana Pro](https://atptoken.ai/zh-cn/models/nano-banana-pro/) 等图像模型（[媒体模型](https://atptoken.ai/zh-cn/docs/media)）。如果只用得到几个前沿大模型，目录大小就没那么重要，先看其他几个问题。
+截至 2026 年 12 月，OpenRouter 定价页列出 100 多家供应商、700 多个模型。ATP Token 的[模型目录](https://atptoken.ai/zh-cn/models/)里有 140 个模型，包括 [Seedance 2.0](https://atptoken.ai/zh-cn/models/seedance-2-0/)、[Kling V3 Pro](https://atptoken.ai/zh-cn/models/kling-v3-pro/) 等视频模型，以及 [Nano Banana Pro](https://atptoken.ai/zh-cn/models/nano-banana-pro/) 等图像模型（[媒体模型](https://atptoken.ai/zh-cn/docs/media)）。如果只用得到几个前沿大模型，目录大小就没那么重要，先看其他几个问题。
 
 ### 6. 日志保留什么、保留多久？
 
