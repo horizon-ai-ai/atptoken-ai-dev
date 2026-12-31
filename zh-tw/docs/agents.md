@@ -2,9 +2,9 @@
 
 > Source: https://atptoken.ai/zh-tw/docs/agents/
 
-支援 Anthropic 或 OpenAI wire format 的 Agent，都能用專案（project）金鑰連上 ATP。要填的只有三個值：Gateway 的 base URL、一把 `atp-` 開頭的金鑰，以及專案已啟用的模型 ID。
+支援 Anthropic、OpenAI 或 Gemini wire format 的 Agent，都能用專案（project）金鑰連上 ATP。要填的只有三個值：Gateway 的 base URL、一把 `atp-` 開頭的金鑰，以及專案已啟用的模型 ID。
 
-Claude Code、Codex CLI、Hermes Agent 和 OpenClaw 的步驟寫在下面。其他工具大多只要填這三個值，Aider、Cline、Roo Code 和 OpenCode 要多設一兩項。
+Claude Code、Codex CLI、Antigravity CLI、Hermes Agent 和 OpenClaw 的步驟寫在下面。其他工具大多只要填這三個值，Aider、Cline、Roo Code 和 OpenCode 要多設一兩項。
 
 Agent 也可以保留原本的模型，改加上 ATP 的 MCP 伺服器 `atptoken-api-docs`：它提供 API 文件、即時查模型、送影片任務前的檢查。加上它不需要金鑰，只有「即時查模型」要帶金鑰。裝進一個 Agent 之後，它的 `atptoken_install` 工具可以再幫你裝到別的 Agent：
 
@@ -14,6 +14,9 @@ claude mcp add --transport http --scope user atptoken-api-docs https://mcp.atpto
 
 # Codex
 codex mcp add atptoken-api-docs --url https://mcp.atptoken.ai/mcp
+
+# Antigravity CLI
+agy mcp add atptoken-api-docs https://mcp.atptoken.ai/mcp
 ```
 
 Claude 應用程式、ChatGPT、Cursor 等工具的設定見[加入 ATP MCP 伺服器](https://atptoken.ai/zh-tw/docs/mcp.md)。[connect.md](https://atptoken.ai/connect.md) 會帶 Agent 走完這兩種接法。
@@ -96,6 +99,31 @@ codex
 ```
 
 兩個工具都用 `Authorization: Bearer atp-…` 驗證。模型必須在該金鑰所屬專案已啟用，否則 Gateway 回傳 `403`。
+
+### Antigravity CLI
+
+Antigravity CLI（`agy`）用的是 Gemini 格式。把下面這段放進 `~/.gemini/antigravity-cli/settings.json`，原本的設定保留。`modelName` 是 `GET /v1beta/models` 回傳的 id；`label` 是你用來挑它的名字。
+
+```json
+{
+  "modelProvider": "gemini",
+  "customModelsConfig": {
+    "customModels": {
+      "atp": { "modelName": "<model from GET /v1beta/models>", "label": "ATP" }
+    }
+  }
+}
+```
+
+接著設好金鑰與 base URL（不加 `/v1beta`），用這個模型啟動：
+
+```bash
+export GEMINI_API_KEY="atp-..."
+export GOOGLE_GEMINI_BASE_URL="https://api.atptoken.ai"
+agy --model ATP
+```
+
+用 `--model` 或 `/model` 選你的 ATP 模型。內建的模型名稱是 `agy` 自己的，專案沒啟用的話會收到 `403`。
 
 ### Hermes Agent
 
@@ -199,7 +227,7 @@ curl -fsSL https://atptoken.ai/skills/install.sh | sh -s -- both
 
 ## 疑難排解
 
-- **`401 token_revoked`**：金鑰沒送、打錯或已撤銷，都會回這個錯誤。先確認工具真的有送出 header（`Authorization: Bearer` 或 `x-api-key`）。
+- **`401 token_revoked`**：金鑰沒送、打錯或已撤銷，都會回這個錯誤。先確認工具真的有送出 header（`Authorization: Bearer`、`x-api-key` 或 `x-goog-api-key`）。
 - **`403`，內容是 JSON**：金鑰所屬的專案沒有啟用這個模型。到主控台的「資源」啟用即可。這是最常見的失敗，不收費。
 - **`403`，內容是 HTML 頁面**：網址錯了，通常是 base URL 少了 `/v1`。
 - **`422`**：這個模型要用別的端點，不是工具呼叫的那一個；訊息會寫出正確的端點。例如 `claude-*` 要用 Anthropic 格式的供應商，不能用 OpenAI 相容供應商。

@@ -4,7 +4,7 @@
 
 `POST /v1/models/{model}:generateContent`
 
-`/v1` 和 `/v1beta` 都支持 Gemini REST 风格的 `generateContent` 与 `streamGenerateContent` 路由。
+`/v1` 和 `/v1beta` 都支持 Gemini REST 风格的 `generateContent`、`streamGenerateContent` 与 `countTokens` 路由。
 
 请用 `google-genai` SDK（Python 或 Node），不要用已弃用的 `google-generativeai`。base URL 填 `https://api.atptoken.ai`，`apiVersion` 设为 `"v1beta"`。
 
@@ -18,6 +18,8 @@
 | POST | `/v1beta/models/{model}:streamGenerateContent` | Server-Sent Events |
 | POST | `/v1/models/{model}:generateContent` | 同 `/v1beta` |
 | POST | `/v1/models/{model}:streamGenerateContent` | 同 `/v1beta` |
+| POST | `/v1beta/models/{model}:countTokens` | 计算输入 token 数；不收费 |
+| POST | `/v1/models/{model}:countTokens` | 同 `/v1beta` |
 
 模型写在 **URL** 里，不写在请求体里。`{model}` 是 `GET /v1beta/models` 返回的 id，清单里列的就是这些路由支持的模型，例如 `gemini-3-5-flash-lite`。项目的完整清单见 [GET /v1/project/models](https://atptoken.ai/zh-cn/docs/models.md)。
 

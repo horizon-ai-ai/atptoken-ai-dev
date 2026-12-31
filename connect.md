@@ -38,11 +38,11 @@ programmer. Do the steps yourself; ask the person only for what is marked
 
 ## The three values
 
-| Value | Claude Code | Codex and OpenAI-compatible tools |
-|---|---|---|
-| Base URL | `https://api.atptoken.ai` (no `/v1`) | `https://api.atptoken.ai/v1` |
-| API key | an `atp-…` project key | the same key |
-| Model | an id from `GET /v1/project/models` | an id from `GET /v1/models` |
+| Value | Claude Code | Codex and OpenAI-compatible tools | Antigravity CLI |
+|---|---|---|---|
+| Base URL | `https://api.atptoken.ai` (no `/v1`) | `https://api.atptoken.ai/v1` | `https://api.atptoken.ai` (no `/v1beta`) |
+| API key | an `atp-…` project key | the same key | the same key |
+| Model | an id from `GET /v1/project/models` | an id from `GET /v1/models` | an id from `GET /v1beta/models` |
 
 ## 1. Get the key
 
@@ -93,6 +93,8 @@ Path B goes to **3m** (and **3d** when it uses a key). For path A:
 
 - Claude Code (you can run the `claude` command): **3a**.
 - Codex (CLI, IDE extension or desktop app; settings in `~/.codex/config.toml`): **3b**.
+- Antigravity CLI (you can run the `agy` command; settings in
+  `~/.gemini/antigravity-cli/settings.json`): **3g**.
 - Anything else: **3c**.
 
 Keep the person's unrelated settings. Edit only the keys named here.
@@ -161,12 +163,41 @@ person's shell startup file (`~/.zshrc` on macOS, `~/.bashrc` on most Linux),
 or on Windows run `setx ATP_API_KEY "KEY"`. New terminals and new sessions of
 you pick it up; for this session, use the key directly.
 
+### 3g. Antigravity CLI
+
+Merge this into `~/.gemini/antigravity-cli/settings.json` (create it if
+missing). Put an id from `GET https://api.atptoken.ai/v1beta/models` in place
+of `MODEL`:
+
+```json
+{
+  "modelProvider": "gemini",
+  "customModelsConfig": {
+    "customModels": {
+      "atp": { "modelName": "MODEL", "label": "ATP" }
+    }
+  }
+}
+```
+
+Add these to the person's shell startup file, as in 3d, with the key in place
+of `KEY`:
+
+```sh
+export GEMINI_API_KEY="KEY"
+export GOOGLE_GEMINI_BASE_URL="https://api.atptoken.ai"
+```
+
+**Person:** ask them to open a new terminal, start `agy --model ATP` and send
+any short message.
+
 ### 3m. Add the ATP MCP server
 
 No key is needed for this.
 
 - Claude Code: `claude mcp add --transport http --scope user atptoken-api-docs https://mcp.atptoken.ai/mcp`
 - Codex: `codex mcp add atptoken-api-docs --url https://mcp.atptoken.ai/mcp`
+- Antigravity CLI: `agy mcp add atptoken-api-docs https://mcp.atptoken.ai/mcp`
 - Claude app (web, desktop), ChatGPT, Cursor, Cline, Gemini CLI and other
   tools: follow your tool's section in https://atptoken.ai/docs/mcp.md. In
   short, add the remote (Streamable HTTP) MCP URL `https://mcp.atptoken.ai/mcp`.

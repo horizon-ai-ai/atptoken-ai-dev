@@ -109,7 +109,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 
 - [/v1/chat/completions](https://atptoken.ai/docs/chat.md): Use this endpoint with any OpenAI SDK client. Covers parameters, images and files, tool calls, JSON output and /v1/responses.
 - [/v1/messages](https://atptoken.ai/docs/messages.md): POST /v1/messages takes Anthropic Messages requests. Use the official anthropic SDK with base_url set to https://api.atptoken.ai.
-- [/v1/models/{model}:generateContent](https://atptoken.ai/docs/gemini.md): Call Gemini models with generateContent or streamGenerateContent. Point the google-genai SDK at https://api.atptoken.ai with apiVersion v1beta.
+- [/v1/models/{model}:generateContent](https://atptoken.ai/docs/gemini.md): Call Gemini models with generateContent, streamGenerateContent or countTokens. Point the google-genai SDK at https://api.atptoken.ai with apiVersion v1beta.
 - [/v1/files](https://atptoken.ai/docs/files.md): Upload a file and reference it by id on /v1/messages, or embed a PDF as base64 in a /v1/chat/completions request.
 - [/v1/embeddings](https://atptoken.ai/docs/embeddings.md): Turn text, images, audio or video into vectors with one synchronous call. It follows OpenAI's embeddings schema, and only input tokens are billed.
 - [/typesafe/v1/systemone](https://atptoken.ai/docs/decision.md): Ask typed questions about a piece of text and get answers with probabilities. One synchronous call, billed on input tokens only.
@@ -164,7 +164,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 
 ### Integrations · Agents
 
-- [Coding agents](https://atptoken.ai/docs/agents.md): Connect Claude Code, Codex, or any agent that uses the Anthropic or OpenAI format with a base URL, an atp- project key, and an enabled model id.
+- [Coding agents](https://atptoken.ai/docs/agents.md): Connect Claude Code, Codex, or any agent that uses the Anthropic, OpenAI or Gemini format with a base URL, an atp- project key, and an enabled model id.
 - [MCP server](https://atptoken.ai/docs/mcp.md): Add https://mcp.atptoken.ai/mcp to Claude, ChatGPT, Cursor, Codex and other AI tools so they can look up and check ATP API calls. No key needed.
 - [Agent Skills](https://atptoken.ai/docs/agent-skills.md): ATP Agent Skills are public Markdown instruction files that teach Codex, Claude Code, and other agents that support SKILL.md how to call the ATP API.
 
@@ -184,6 +184,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 ## Changelog
 Dated updates to models, API behavior, docs and console, newest first. Full list: [Changelog](https://atptoken.ai/changelog/)
 
+- [2026-12-31 · Antigravity CLI support](https://atptoken.ai/docs/agents/)
 - [2026-12-26 · Sign in with Google or GitHub now creates your account](https://atptoken.ai/docs/auth/)
 - [2026-12-17 · Prompt generation models are now supported](https://atptoken.ai/docs/prompt/)
 - [2026-12-17 · Prompt studio in the console](https://atptoken.ai/console/studio/prompt/)
@@ -193,7 +194,6 @@ Dated updates to models, API behavior, docs and console, newest first. Full list
 - [2026-11-11 · Failure reasons in request logs and task history](https://atptoken.ai/console/logs/)
 - 2026-11-05 · Task history in Studio
 - [2026-11-01 · Look up the docs from your AI tool (MCP)](https://atptoken.ai/docs/mcp/)
-- [2026-08-23 · Automatic top-up](https://atptoken.ai/console/billing/)
 
 ## Articles
 Articles on AI costs, key management and gateway architecture.

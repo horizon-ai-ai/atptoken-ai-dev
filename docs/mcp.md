@@ -116,6 +116,14 @@ Add this to `cline_mcp_settings.json` (MCP Servers → Configure). Set `type` ex
 }
 ```
 
+### Antigravity CLI
+
+Add the server from the command line:
+
+```bash
+agy mcp add atptoken-api-docs https://mcp.atptoken.ai/mcp
+```
+
 ### Gemini CLI
 
 ```bash

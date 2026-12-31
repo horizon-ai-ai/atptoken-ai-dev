@@ -17,6 +17,7 @@ Point the `google-genai` SDK (Python `from google import genai`, Node `@google/g
 |----------|---------|
 | `POST /v1beta/models/{model}:generateContent` | Single (non-streaming) generation. |
 | `POST /v1beta/models/{model}:streamGenerateContent` | Streaming generation. |
+| `POST /v1beta/models/{model}:countTokens` | Count input tokens; not billed. |
 
 (The `/v1/models/{model}:generateContent` form is also accepted.)
 

@@ -4,7 +4,7 @@
 
 `POST /v1/models/{model}:generateContent`
 
-Gemini REST-style `generateContent` and `streamGenerateContent` routes are supported under both `/v1` and `/v1beta`.
+Gemini REST-style `generateContent`, `streamGenerateContent` and `countTokens` routes are supported under both `/v1` and `/v1beta`.
 
 Use the `google-genai` SDK (Python or Node), not the deprecated `google-generativeai`. Point its base URL at `https://api.atptoken.ai` and set `apiVersion` to `"v1beta"`.
 
@@ -18,6 +18,8 @@ A client pinned to `apiVersion: "v1"` works too: `/v1/models` carries the Gemini
 | POST | `/v1beta/models/{model}:streamGenerateContent` | Server-Sent Events |
 | POST | `/v1/models/{model}:generateContent` | same as `/v1beta` |
 | POST | `/v1/models/{model}:streamGenerateContent` | same as `/v1beta` |
+| POST | `/v1beta/models/{model}:countTokens` | counts input tokens; not billed |
+| POST | `/v1/models/{model}:countTokens` | same as `/v1beta` |
 
 The model goes in the **URL**, not in the body. `{model}` is an id from `GET /v1beta/models`, which lists what these routes accept, for example `gemini-3-5-flash-lite`. The full list for your project is [GET /v1/project/models](https://atptoken.ai/docs/models.md).
 

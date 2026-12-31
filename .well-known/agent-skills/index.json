@@ -34,7 +34,7 @@
       "type": "skill-md",
       "description": "Call the Atptoken LLM Gateway using the Google Gemini SDK or Gemini-compatible HTTP API — generateContent and streamGenerateContent. Use when the user has Google GenAI / Gemini-format code and wants it to run against Atptoken (api.atptoken.ai) with an atp- API key. See atptoken-gateway for base URL, auth, models, and errors.",
       "url": "/.well-known/agent-skills/atptoken-gemini/SKILL.md",
-      "digest": "sha256:1fd6db88cc340788a707418ee1b154370fa6d64938a0ef9dab072a1352a6161c"
+      "digest": "sha256:71b7195867f741de44da1eb990e5b1c2ff614ebfe2a3f523f5b7811ecee45e20"
     },
     {
       "name": "atptoken-image",

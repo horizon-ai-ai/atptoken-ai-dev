@@ -116,6 +116,14 @@ Team 與 Enterprise 方案由擁有者在 `Organization settings → Connectors`
 }
 ```
 
+### Antigravity CLI
+
+用指令加入伺服器：
+
+```bash
+agy mcp add atptoken-api-docs https://mcp.atptoken.ai/mcp
+```
+
 ### Gemini CLI
 
 ```bash

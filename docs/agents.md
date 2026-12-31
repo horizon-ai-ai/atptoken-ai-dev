@@ -2,9 +2,9 @@
 
 > Source: https://atptoken.ai/docs/agents/
 
-Agents that use the Anthropic or OpenAI wire format can connect with a project key. You need three values: the Gateway base URL, an `atp-` key, and a model id the project has enabled.
+Agents that use the Anthropic, OpenAI or Gemini wire format can connect with a project key. You need three values: the Gateway base URL, an `atp-` key, and a model id the project has enabled.
 
-Claude Code, Codex CLI, Hermes Agent and OpenClaw have full steps below. Most other tools need only those three values; Aider, Cline, Roo Code, and OpenCode need one or two more settings.
+Claude Code, Codex CLI, Antigravity CLI, Hermes Agent and OpenClaw have full steps below. Most other tools need only those three values; Aider, Cline, Roo Code, and OpenCode need one or two more settings.
 
 An agent can also keep its own model and add ATP's MCP server, `atptoken-api-docs`, which gives it the API guide, a live model check, and a video-request checker. You don't need a key to add it; only the live model check asks for one. Once one agent has it, its `atptoken_install` tool can add it to another:
 
@@ -14,6 +14,9 @@ claude mcp add --transport http --scope user atptoken-api-docs https://mcp.atpto
 
 # Codex
 codex mcp add atptoken-api-docs --url https://mcp.atptoken.ai/mcp
+
+# Antigravity CLI
+agy mcp add atptoken-api-docs https://mcp.atptoken.ai/mcp
 ```
 
 [Add the ATP MCP server](https://atptoken.ai/docs/mcp.md) has setup steps for the Claude app, ChatGPT, Cursor, and other tools. [connect.md](https://atptoken.ai/connect.md) walks an agent through both ways.
@@ -94,6 +97,31 @@ codex
 ```
 
 Both tools authenticate with `Authorization: Bearer atp-…`. The model must be enabled for the key's project, or the Gateway returns `403`.
+
+### Antigravity CLI
+
+Antigravity CLI (`agy`) uses the Gemini format. Put this in `~/.gemini/antigravity-cli/settings.json`, keeping any settings already there. `modelName` is an id from `GET /v1beta/models`; `label` is the name you pick it by.
+
+```json
+{
+  "modelProvider": "gemini",
+  "customModelsConfig": {
+    "customModels": {
+      "atp": { "modelName": "<model from GET /v1beta/models>", "label": "ATP" }
+    }
+  }
+}
+```
+
+Then set the key and the base URL (no `/v1beta`) and start it with that model:
+
+```bash
+export GEMINI_API_KEY="atp-..."
+export GOOGLE_GEMINI_BASE_URL="https://api.atptoken.ai"
+agy --model ATP
+```
+
+Choose your ATP model with `--model` or `/model`. The built-in model names are `agy`'s own, and a project that has not enabled one gets `403`.
 
 ### Hermes Agent
 
@@ -197,7 +225,7 @@ curl -fsSL https://atptoken.ai/skills/install.sh | sh -s -- both
 
 ## Troubleshooting
 
-- **`401 token_revoked`**: the key is missing, wrong, or revoked. First check that the tool actually sends the header (`Authorization: Bearer` or `x-api-key`).
+- **`401 token_revoked`**: the key is missing, wrong, or revoked. First check that the tool actually sends the header (`Authorization: Bearer`, `x-api-key` or `x-goog-api-key`).
 - **`403` with a JSON body**: the model is not enabled for the key's project. Turn it on in the Console under Resources. This is the most common failure, and it is not billed.
 - **`403` with an HTML page**: the URL is wrong, usually a base URL without `/v1`.
 - **`422`**: the model is served on a different endpoint than the one the tool calls; the message names the right one. For example, `claude-*` models need an Anthropic-format provider, not an OpenAI-compatible one.
