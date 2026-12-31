@@ -45,6 +45,43 @@ const r = await ai.models.generateContent({
 console.log(r.text);
 ```
 
+## Antigravity SDK
+
+The Antigravity SDK, `google-antigravity`, runs an agent on your machine and calls the model through the Gateway. It needs Python 3.10 or later: `pip install google-antigravity`.
+
+```Python
+import asyncio
+
+from google.antigravity import Agent, CapabilitiesConfig, GeminiAPIEndpoint, LocalAgentConfig, ModelTarget
+from google.antigravity.types import BuiltinTools
+
+KEY = "atp-..."
+config = LocalAgentConfig(
+    api_key=KEY,
+    capabilities=CapabilitiesConfig(disabled_tools=[BuiltinTools.GENERATE_IMAGE]),
+    model=ModelTarget(
+        name="<model from GET /v1beta/models>",
+        endpoint=GeminiAPIEndpoint(api_key=KEY, base_url="https://api.atptoken.ai"),
+    ),
+)
+
+
+async def main():
+    async with Agent(config) as agent:
+        response = await agent.chat("hi")
+        print(await response.text())
+
+
+asyncio.run(main())
+```
+
+- Set `base_url` to the host only. The SDK adds `/v1beta` itself.
+- Pass the key twice, to `LocalAgentConfig` and to `GeminiAPIEndpoint`. With the key on the endpoint alone, the agent does not start.
+- The agent has its own tools and can read files in the folder you run it from.
+- Keep the image tool disabled, as in the example. It calls `gemini-3.1-flash-lite-image`, which the Gateway does not serve, so it returns `403`. To generate images, use the [Image API](https://atptoken.ai/docs/media-image.md).
+
+For the `agy` command line tool, see [Antigravity CLI](https://atptoken.ai/docs/agents.md#antigravity-cli).
+
 ## Supported routes
 
 The `generateContent` and `streamGenerateContent` routes work under both `/v1` and `/v1beta`. The model goes in the URL, not the body. There is no `stream` field: to stream, call `:streamGenerateContent`. Full endpoint reference: [/v1/models/{model}:generateContent](https://atptoken.ai/docs/gemini.md).

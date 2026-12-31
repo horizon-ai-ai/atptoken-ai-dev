@@ -45,6 +45,43 @@ const r = await ai.models.generateContent({
 console.log(r.text);
 ```
 
+## Antigravity SDK
+
+Antigravity SDK（套件名 `google-antigravity`）在你的電腦上跑 Agent，模型呼叫走 Gateway。需要 Python 3.10 以上：`pip install google-antigravity`。
+
+```Python
+import asyncio
+
+from google.antigravity import Agent, CapabilitiesConfig, GeminiAPIEndpoint, LocalAgentConfig, ModelTarget
+from google.antigravity.types import BuiltinTools
+
+KEY = "atp-..."
+config = LocalAgentConfig(
+    api_key=KEY,
+    capabilities=CapabilitiesConfig(disabled_tools=[BuiltinTools.GENERATE_IMAGE]),
+    model=ModelTarget(
+        name="<model from GET /v1beta/models>",
+        endpoint=GeminiAPIEndpoint(api_key=KEY, base_url="https://api.atptoken.ai"),
+    ),
+)
+
+
+async def main():
+    async with Agent(config) as agent:
+        response = await agent.chat("hi")
+        print(await response.text())
+
+
+asyncio.run(main())
+```
+
+- `base_url` 只填網域，`/v1beta` 由 SDK 自己加。
+- 金鑰要給兩次：`LocalAgentConfig` 和 `GeminiAPIEndpoint` 都要。只給 endpoint，Agent 不會啟動。
+- Agent 自帶工具，讀得到你執行它的資料夾裡的檔案。
+- 生圖工具請像範例一樣關掉。它呼叫的是 `gemini-3.1-flash-lite-image`，Gateway 沒有提供這個模型，會回 `403`。要生圖請用[影像 API](https://atptoken.ai/zh-tw/docs/media-image.md)。
+
+命令列工具 `agy` 的設定見 [Antigravity CLI](https://atptoken.ai/zh-tw/docs/agents.md#antigravity-cli)。
+
 ## 支援的路由
 
 `generateContent` 與 `streamGenerateContent` 在 `/v1` 與 `/v1beta` 底下都能用。模型放在網址裡，不放在 body。這裡沒有 `stream` 欄位：要串流就改用 `:streamGenerateContent`。完整端點規格：[/v1/models/{model}:generateContent](https://atptoken.ai/zh-tw/docs/gemini.md)。
