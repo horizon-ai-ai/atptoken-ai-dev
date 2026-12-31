@@ -229,7 +229,6 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 
 - `resolution`: `720p` / `1080p` (lowercase) only; `480p` is treated as not sent (model default, ~1080P, billed at 1080P). `ratio`, `duration`, `watermark`, `seed`; `audio_setting` only on `-video-edit`.
 - Roles by suffix: `-i2v` → one `first_frame`; `-r2v` → 1–9 `reference_image` (refer to them in the prompt as `[Image 1]`, `[Image 2]`, … — render one short low-resolution clip and inspect it before batching).
-- `wan-2-7-t2v`, `wan-2-7-i2v`, `happyhorse-1.1-t2v` (and `happyhorse-1.0-video-edit`) can return `404 not_found_error — upstream returned 404` at create: temporarily unavailable, not a body error, no task, no charge. For text-to-video you can use `wan-3-0-video` (its body is `input.payload`).
 - `happyhorse-1.0-video-edit` is not served on this endpoint (`400` pointing you to `input.media`); use the video-synthesis endpoint below.
 
 ## Wan 3.0 pro / prime and spicy — flat body, not `content[]`

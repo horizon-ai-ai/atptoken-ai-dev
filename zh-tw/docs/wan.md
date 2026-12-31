@@ -26,10 +26,6 @@
 | `seed` | 整數 | |
 | `audio_setting` | | 只有 `-video-edit` |
 
-> **有些模型可能暫時無法服務**
->
-> `wan-2-7-t2v`、`wan-2-7-i2v`、`happyhorse-1.1-t2v` 可能在建立時就回 `404 not_found_error — upstream returned 404`。這是模型暫時無法服務，不是寫錯；不會建立任務，也不收費。要文字生影片可改用 `wan-3-0-video`（請求用 `input.payload`），或稍後再試。
-
 > **wan-2-7 預設是 1080P**
 >
 > `wan-2-7-t2v`／`wan-2-7-i2v` 請求 `720p`，就以 720P 輸出和計費。沒寫 `resolution` 會輸出 1080P，也按 1080P 費率計費。要 720P 的價位，就自己寫上 `720p`。
@@ -107,7 +103,6 @@ curl https://api.atptoken.ai/omni/media/v1/tasks/cgt_... -H "Authorization: Bear
 - **寫錯時建立仍回 `202`**，錯誤要等輪詢才以 `InvalidParameter` 出現，例如 `InvalidParameter: Field required: input.media`。建立成功不代表內容正確。
 - 來源影片與每一張參考圖都必須能免登入直接下載；任一個抓不到時任務會以 `FAILED`＋`Failed to download …` 結束且不計費。
 - 這個端點回自己的格式（`output.task_status`、`output.video_url`）；過期後是 `SUCCEEDED` + `video_url: null`。輸出長度依來源影片，不是 `parameters.duration`。
-- 這個模型也可能在建立時回 `404 not_found_error — upstream returned 404`，意思同上：暫時無法服務，不收費。
 - 權限、餘額與計費規則跟統一端點完全相同。
 
 ## 其他模型特性

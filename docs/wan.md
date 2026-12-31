@@ -26,10 +26,6 @@
 | `seed` | integer | |
 | `audio_setting` | | `-video-edit` only |
 
-> **Some models may be temporarily unavailable**
->
-> `wan-2-7-t2v`, `wan-2-7-i2v` and `happyhorse-1.1-t2v` can return `404 not_found_error — upstream returned 404` at create. The model is temporarily unavailable; the request is not wrong. No task is created and nothing is billed. Try again later, or use `wan-3-0-video` (its body is `input.payload`).
-
 > **wan-2-7 defaults to 1080P**
 >
 > `wan-2-7-t2v` / `wan-2-7-i2v` render and bill at 720P when the request says `720p`. Leave `resolution` out and you get a 1080P clip, billed at the 1080P rate. Send `720p` when you want 720P pricing.
@@ -107,7 +103,6 @@ curl https://api.atptoken.ai/omni/media/v1/tasks/cgt_... -H "Authorization: Bear
 - **A wrong body still gets `202` at create.** The error shows up only when you poll, as `InvalidParameter`, for example `InvalidParameter: Field required: input.media`. A successful create does not mean the body is right.
 - The source video and every reference image must be directly downloadable without auth; if any one cannot be fetched, the task ends `FAILED` with `Failed to download …` and is not billed.
 - This endpoint returns its own shape (`output.task_status`, `output.video_url`); after expiry it reports `SUCCEEDED` with `video_url: null`. Output length follows the source clip, not `parameters.duration`.
-- This model can also return `404 not_found_error — upstream returned 404` at create: temporarily unavailable, not billed.
 - Access, balance and billing rules are identical to the unified endpoint.
 
 ## Other model notes
