@@ -23,7 +23,7 @@ OpenRouter puts many AI models behind one API, and it already has organizations,
 | At the limit | Requests rejected | Requests rejected | HTTP 402 (soft cap) | HTTP 402 when the project balance is used up |
 | Model allowlist | Guardrails per member or key | Access groups per key or team | Team-wide model or provider restriction (paid add-on) | Per project, enforced before any provider (403) |
 | API formats | OpenAI-compatible, Anthropic Messages | OpenAI Chat and Responses, Anthropic Messages, Google generateContent | AI SDK, OpenAI Chat and Responses, Anthropic | OpenAI, Anthropic, Gemini |
-| Catalog | 700+ models, 100+ providers | Any provider you configure | Text, image, video, speech, embeddings | 140 models on the [models page](https://atptoken.ai/models/), covering text, image, video, audio and embeddings |
+| Catalog | 700+ models, 100+ providers | Any provider you configure | Text, image, video, speech, embeddings | 145 models on the [models page](https://atptoken.ai/models/), covering text, image, video, audio and embeddings |
 
 Sources: [OpenRouter pricing](https://openrouter.ai/pricing), [OpenRouter guardrails](https://openrouter.ai/docs/guides/features/guardrails), [LiteLLM budgets](https://docs.litellm.ai/docs/proxy/budgets), [Vercel AI Gateway budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets), [ATP how it works](https://atptoken.ai/docs/how-it-works).
 
@@ -85,7 +85,7 @@ Common reasons, each tied to a documented difference:
 - Pricing: usage is metered on input and output tokens at each model's price on the public price list and paid from credits, with no platform fee. 1 credit = $0.01, top-ups start at $5, and pay-as-you-go credits don't expire ([credits](https://atptoken.ai/docs/credits), [top up](https://atptoken.ai/docs/topup), [pricing](https://atptoken.ai/pricing)).
 - Controls: credits flow from organization to workspace to project, and a project spends from what it was allocated. When the balance is used up, requests return 402. Each project has an allowed-model list; a request for any other model returns 403 before it reaches a provider ([how it works](https://atptoken.ai/docs/how-it-works)).
 - Formats: the official OpenAI, Anthropic and Google GenAI SDKs work as they are; you change the base URL, the key and the model id. Claude models are called with the Anthropic SDK and Gemini text models with the Google GenAI SDK ([OpenAI SDK](https://atptoken.ai/docs/sdk-openai), [Anthropic SDK](https://atptoken.ai/docs/sdk-anthropic), [Google GenAI SDK](https://atptoken.ai/docs/sdk-google)).
-- Watch out for: a smaller catalog than OpenRouter (140 models on the [models page](https://atptoken.ai/models/), against 700+). Credits are non-refundable. Request logs are kept for 7 days, so export what you need for monthly reviews.
+- Watch out for: a smaller catalog than OpenRouter (145 models on the [models page](https://atptoken.ai/models/), against 700+). Credits are non-refundable. Request logs are kept for 7 days, so export what you need for monthly reviews.
 
 Portkey and Helicone are also common names on "OpenRouter alternatives" lists; they are covered in the [LLM gateway comparison](https://atptoken.ai/blog/ai-gateway-comparison-2026).
 

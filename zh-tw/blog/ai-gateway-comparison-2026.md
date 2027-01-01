@@ -73,7 +73,7 @@ LLM 閘道架在應用程式和模型供應商之間：程式只接一個 API �
 
 ### 5. 需要哪些模型？會用到影片或圖像嗎？
 
-截至 2026 年 12 月，OpenRouter 定價頁列出 100+ 家供應商、700+ 個模型。ATP Token 的[目錄頁](https://atptoken.ai/zh-tw/models/)上有 140 個模型。影片有 [Seedance 2.0](https://atptoken.ai/zh-tw/models/seedance-2-0/)、[Kling V3 Pro](https://atptoken.ai/zh-tw/models/kling-v3-pro/) 等，圖像有 [Nano Banana Pro](https://atptoken.ai/zh-tw/models/nano-banana-pro/) 等（[媒體模型](https://atptoken.ai/zh-tw/docs/media)）。如果只需要幾個前沿 LLM，目錄大小就不如其他幾題重要。
+截至 2026 年 12 月，OpenRouter 定價頁列出 100+ 家供應商、700+ 個模型。ATP Token 的[目錄頁](https://atptoken.ai/zh-tw/models/)上有 145 個模型。影片有 [Seedance 2.0](https://atptoken.ai/zh-tw/models/seedance-2-0/)、[Kling V3 Pro](https://atptoken.ai/zh-tw/models/kling-v3-pro/) 等，圖像有 [Nano Banana Pro](https://atptoken.ai/zh-tw/models/nano-banana-pro/) 等（[媒體模型](https://atptoken.ai/zh-tw/docs/media)）。如果只需要幾個前沿 LLM，目錄大小就不如其他幾題重要。
 
 ### 6. 紀錄保留什麼、保留多久？
 

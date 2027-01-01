@@ -23,7 +23,7 @@ OpenRouter 用一個 API 就能呼叫多家模型，也有組織、工作區預�
 | 到達上限時 | 拒絕請求 | 拒絕請求 | HTTP 402（軟上限） | 專案餘額用完回傳 HTTP 402 |
 | 模型允許清單 | 對成員或金鑰設 guardrails | 依金鑰或團隊設 access group | 全團隊的模型或供應商限制（付費加購） | 每個專案一份，在送到供應商前檢查（403） |
 | API 格式 | OpenAI 相容、Anthropic Messages | OpenAI Chat 與 Responses、Anthropic Messages、Google generateContent | AI SDK、OpenAI Chat 與 Responses、Anthropic | OpenAI、Anthropic、Gemini |
-| 模型目錄 | 700+ 模型、100+ 供應商 | 你設定的任何供應商 | 文字、圖像、影片、語音、嵌入 | [目錄頁](https://atptoken.ai/zh-tw/models/)上的 140 個模型，文字、圖像、影片、語音與嵌入都有 |
+| 模型目錄 | 700+ 模型、100+ 供應商 | 你設定的任何供應商 | 文字、圖像、影片、語音、嵌入 | [目錄頁](https://atptoken.ai/zh-tw/models/)上的 145 個模型，文字、圖像、影片、語音與嵌入都有 |
 
 資料來源：[OpenRouter 定價](https://openrouter.ai/pricing)、[OpenRouter guardrails](https://openrouter.ai/docs/guides/features/guardrails)、[LiteLLM 預算](https://docs.litellm.ai/docs/proxy/budgets)、[Vercel AI Gateway 預算](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets)、[ATP 運作方式](https://atptoken.ai/zh-tw/docs/how-it-works)。
 
@@ -85,7 +85,7 @@ OpenRouter 不在 token 價格上加價，官方說法是照供應商的價格�
 - 費用：依輸入與輸出 token 計費，各模型價格列在公開價格表，從點數扣抵，不收平台費。1 點 = 0.01 美元，儲值 5 美元起，隨用隨付的點數不會過期（[點數如何運作](https://atptoken.ai/zh-tw/docs/credits)、[儲值與錢包](https://atptoken.ai/zh-tw/docs/topup)、[價格頁](https://atptoken.ai/zh-tw/pricing)）。
 - 控管：點數由組織往下撥到工作區、再到專案，專案從撥到的額度扣點，用完回傳 402。每個專案有自己的模型允許清單，呼叫清單外的模型會在送到供應商之前回傳 403（[運作方式](https://atptoken.ai/zh-tw/docs/how-it-works)）。
 - 格式：OpenAI、Anthropic、Google GenAI 官方 SDK 都能原樣使用，只要換 base URL、金鑰與模型 id。Claude 用 Anthropic SDK 呼叫，Gemini 文字模型用 Google GenAI SDK 呼叫（[OpenAI SDK](https://atptoken.ai/zh-tw/docs/sdk-openai)、[Anthropic SDK](https://atptoken.ai/zh-tw/docs/sdk-anthropic)、[Google GenAI SDK](https://atptoken.ai/zh-tw/docs/sdk-google)）。
-- 要注意：模型目錄比 OpenRouter 小（ATP [目錄頁](https://atptoken.ai/zh-tw/models/)上的 140 個模型，OpenRouter 700+）。點數不可退款。請求紀錄保留 7 天，月度檢討需要的資料請先匯出。
+- 要注意：模型目錄比 OpenRouter 小（ATP [目錄頁](https://atptoken.ai/zh-tw/models/)上的 145 個模型，OpenRouter 700+）。點數不可退款。請求紀錄保留 7 天，月度檢討需要的資料請先匯出。
 
 Portkey 與 Helicone 也常出現在「OpenRouter 替代方案」清單裡，放在 [LLM 閘道比較 2026](https://atptoken.ai/zh-tw/blog/ai-gateway-comparison-2026) 一起談。
 
