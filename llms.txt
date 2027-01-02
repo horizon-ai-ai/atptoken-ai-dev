@@ -185,6 +185,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 ## Changelog
 Dated updates to models, API behavior, docs and console, newest first. Full list: [Changelog](https://atptoken.ai/changelog/)
 
+- [2027-01-02 · Sign up now starts with your email](https://atptoken.ai/signup/)
 - [2026-12-31 · wan-3-0-video now takes input.payload](https://atptoken.ai/docs/wan/)
 - [2026-12-31 · Antigravity CLI support](https://atptoken.ai/docs/agents/)
 - [2026-12-26 · Sign in with Google or GitHub now creates your account](https://atptoken.ai/docs/auth/)
@@ -194,7 +195,6 @@ Dated updates to models, API behavior, docs and console, newest first. Full list
 - [2026-12-16 · TypeSafe SDK page](https://atptoken.ai/docs/sdk-typesafe/)
 - [2026-12-15 · Decision model Jev is now supported](https://atptoken.ai/docs/decision/)
 - [2026-11-11 · Failure reasons in request logs and task history](https://atptoken.ai/console/logs/)
-- 2026-11-05 · Task history in Studio
 
 ## Articles
 Articles on AI costs, key management and gateway architecture.
