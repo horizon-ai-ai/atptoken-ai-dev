@@ -1,1 +1,0 @@
-(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,71268,i=>{"use strict";i.i(52088);var o=i.i(38676),e=i.i(91395),c=i.i(45701),a=i.i(59223);i.s(["Footer",()=>e.Footer,"LocaleLink",()=>c.LocaleLink,"LocalizedNav",()=>a.LocalizedNav,"LocalizedText",()=>a.LocalizedText,"PublicNav",()=>o.PublicNav])}]);
